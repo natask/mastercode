@@ -6,7 +6,10 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 
+import * as HostProcess from "@t3tools/shared/HostProcess";
+
 import {
+  ensureSharedClaudeHome,
   makeClaudeCapabilitiesCacheKey,
   makeClaudeContinuationGroupKey,
   makeClaudeCredentialKey,
@@ -49,6 +52,39 @@ it.layer(NodeServices.layer)("ClaudeHome", (it) => {
         expect(yield* makeClaudeContinuationGroupKey({ homePath: main })).toBe(key);
         expect(yield* makeClaudeContinuationGroupKey({ homePath: second })).toBe(key);
         expect(yield* makeClaudeCredentialKey({ homePath: second })).toBe(`claude:home:${second}`);
+      }),
+    );
+
+    it.effect("links a new account home to ~/.claude and keeps what is already there", () =>
+      Effect.gen(function* () {
+        const fileSystem = yield* FileSystem.FileSystem;
+        const path = yield* Path.Path;
+        const root = yield* fileSystem.realPath(
+          yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-claude-home-" }),
+        );
+        const main = path.join(root, ".claude");
+        const account = path.join(root, ".claude_3");
+        yield* fileSystem.makeDirectory(path.join(main, "projects"), { recursive: true });
+        yield* fileSystem.writeFileString(path.join(main, "settings.json"), "{}");
+        yield* fileSystem.makeDirectory(account);
+        yield* fileSystem.writeFileString(path.join(account, "settings.json"), '{"own":1}');
+
+        const link = ensureSharedClaudeHome({ homePath: account, linkSharedHome: true }).pipe(
+          Effect.provideService(HostProcess.HomeDirectory, root),
+        );
+        yield* link;
+        yield* link;
+
+        expect(yield* fileSystem.readLink(path.join(account, "projects"))).toBe(
+          path.join(main, "projects"),
+        );
+        expect(yield* fileSystem.readFileString(path.join(account, "settings.json"))).toBe(
+          '{"own":1}',
+        );
+        expect(yield* fileSystem.exists(path.join(account, "skills"))).toBe(false);
+        expect(yield* makeClaudeContinuationGroupKey({ homePath: account })).toBe(
+          `claude:home:${main}`,
+        );
       }),
     );
 

@@ -38,7 +38,12 @@ export interface AccountPoolMember {
   readonly limitedUntilMs: number | null;
   /** Highest used percent across the windows that apply; lower means more room. */
   readonly usedPercent: number;
+  /** Earliest reset among the windows at or over the switch threshold; null when none is. */
+  readonly busyUntilMs: number | null;
 }
+
+/** Default percent of a 5-hour or 7-day window at which new turns move to another account. */
+export const DEFAULT_ACCOUNT_POOL_SWITCH_PERCENT = 90;
 
 /**
  * The accounts a pooled thread on `instanceId` can move between: enabled Claude instances
@@ -50,6 +55,7 @@ export function accountPoolMembers(
   model: string,
   nowMs: number,
   marks: ReadonlyMap<string, number> = new Map(),
+  switchPercent = DEFAULT_ACCOUNT_POOL_SWITCH_PERCENT,
 ): ReadonlyArray<AccountPoolMember> {
   const anchor = providers.find((provider) => provider.instanceId === instanceId);
   const groupKey = anchor?.continuation?.groupKey;
@@ -66,11 +72,17 @@ export function accountPoolMembers(
         (window) => window.modelIds === undefined || window.modelIds.includes(model),
       );
       let limitedUntilMs: number | null = null;
+      let busyUntilMs: number | null = null;
       let usedPercent = 0;
       for (const window of windows) {
-        usedPercent = Math.max(usedPercent, window.usedPercent);
         const resetMs = window.resetsAt === undefined ? NaN : Date.parse(window.resetsAt);
-        if (window.usedPercent >= 100 && Number.isFinite(resetMs) && resetMs > nowMs) {
+        // A window whose reset has passed is empty again, whatever the last reading said.
+        if (Number.isFinite(resetMs) && resetMs <= nowMs) continue;
+        usedPercent = Math.max(usedPercent, window.usedPercent);
+        if (window.usedPercent >= switchPercent && Number.isFinite(resetMs)) {
+          busyUntilMs = Math.min(busyUntilMs ?? Infinity, resetMs);
+        }
+        if (window.usedPercent >= 100 && Number.isFinite(resetMs)) {
           limitedUntilMs = Math.max(limitedUntilMs ?? 0, resetMs);
         }
       }
@@ -84,6 +96,7 @@ export function accountPoolMembers(
         signedIn: provider.auth.status !== "unauthenticated",
         limitedUntilMs,
         usedPercent,
+        busyUntilMs,
       };
     });
 }
@@ -93,24 +106,52 @@ export type AccountPoolPick =
   | { readonly type: "wait"; readonly untilMs: number }
   | { readonly type: "none" };
 
+export interface AccountPoolPickOptions {
+  /** Percent of any window at which the thread moves off an account. */
+  readonly switchPercent?: number;
+  /** Accounts a thread moved to within the cooldown: they keep it until a hard limit. */
+  readonly recentlyChosen?: ReadonlySet<string>;
+}
+
 /**
- * Keeps the thread's current account while it has room (Claude's prompt cache stays warm),
- * else the account with the most room, ties going to registry order. With every signed-in
- * account at its limit, waits for the earliest reset.
+ * Keeps the thread's current account while it is under the switch threshold (Claude's prompt
+ * cache stays warm), else the account with the most room, ties going to registry order. With
+ * every account over the threshold, the one whose busy window resets soonest. With every
+ * signed-in account at its limit, waits for the earliest reset.
  */
 export function pickPoolAccount(
   members: ReadonlyArray<AccountPoolMember>,
   currentInstanceId: ProviderInstanceId,
+  options: AccountPoolPickOptions = {},
 ): AccountPoolPick {
+  const switchPercent = options.switchPercent ?? DEFAULT_ACCOUNT_POOL_SWITCH_PERCENT;
   const signedIn = members.filter((member) => member.signedIn);
   const usable = signedIn.filter((member) => member.limitedUntilMs === null);
   const current = usable.find((member) => member.instanceId === currentInstanceId);
-  if (current !== undefined) return { type: "account", instanceId: current.instanceId };
-  const best = usable.reduce<AccountPoolMember | undefined>(
+  // The cooldown stops a thread bouncing between accounts that hover near the threshold.
+  if (
+    current !== undefined &&
+    (current.usedPercent < switchPercent || options.recentlyChosen?.has(current.instanceId))
+  ) {
+    return { type: "account", instanceId: current.instanceId };
+  }
+  const roomy = usable.filter((member) => member.usedPercent < switchPercent);
+  const best = roomy.reduce<AccountPoolMember | undefined>(
     (best, member) => (best === undefined || member.usedPercent < best.usedPercent ? member : best),
     undefined,
   );
   if (best !== undefined) return { type: "account", instanceId: best.instanceId };
+  const soonest = usable.reduce<AccountPoolMember | undefined>((best, member) => {
+    if (best === undefined) return member;
+    const memberReset = member.busyUntilMs ?? Infinity;
+    const bestReset = best.busyUntilMs ?? Infinity;
+    if (memberReset !== bestReset) return memberReset < bestReset ? member : best;
+    // Equal resets: stay put, else the one with more room.
+    if (best.instanceId === currentInstanceId) return best;
+    if (member.instanceId === currentInstanceId) return member;
+    return member.usedPercent < best.usedPercent ? member : best;
+  }, undefined);
+  if (soonest !== undefined) return { type: "account", instanceId: soonest.instanceId };
   const resets = signedIn.flatMap((member) =>
     member.limitedUntilMs === null ? [] : [member.limitedUntilMs],
   );

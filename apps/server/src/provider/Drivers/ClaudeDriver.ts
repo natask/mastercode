@@ -29,6 +29,7 @@ import {
 } from "../../orchestration-v2/Adapters/ClaudeAdapterV2.ts";
 import { ProviderDriverError } from "../Errors.ts";
 import { claudeUsageReader } from "./claudeUsage.ts";
+import { pollClaudeOAuthUsage } from "../claudeOAuthUsage.ts";
 import { makeClaudeScopedLimitNames, recordClaudeUsageResponse } from "../claudeUsageLimits.ts";
 import * as ClaudeResetCredits from "../claudeResetCredits.ts";
 import * as ResetCreditCoordinator from "../resetCreditCoordinator.ts";
@@ -62,6 +63,7 @@ import {
   type ProviderSnapshotSettings,
 } from "@t3tools/provider-core/server/snapshotSettings";
 import {
+  ensureSharedClaudeHome,
   makeClaudeCapabilitiesCacheKey,
   makeClaudeContinuationGroupKey,
   makeClaudeCredentialKey,
@@ -154,6 +156,14 @@ export const ClaudeDriver: ProviderDriver<ClaudeSettings, ClaudeDriverEnv, Path.
       Effect.provideService(Path.Path, path),
       Effect.provideService(HttpClient.HttpClient, httpClient),
     );
+    if (enabled) {
+      yield* ensureSharedClaudeHome(effectiveConfig).pipe(
+        Effect.provideService(FileSystem.FileSystem, fileSystem),
+        Effect.catch((cause) =>
+          Effect.logWarning("claude.shared-home.link-failed", { instanceId, cause }),
+        ),
+      );
+    }
     const continuationGroupKey = yield* makeClaudeContinuationGroupKey(effectiveConfig, processEnv);
     const configDir = yield* resolveClaudeHomePath(effectiveConfig, processEnv);
     const accountConfigPath = yield* ClaudeResetCredits.claudeAccountConfigPath(
@@ -453,6 +463,22 @@ export const ClaudeDriver: ProviderDriver<ClaudeSettings, ClaudeDriverEnv, Path.
       ),
     );
     readCurrentSnapshot = snapshot.getSnapshot;
+
+    // "Claude (auto)" needs each account's usage before a limit hits, not only after a turn.
+    if (enabled) {
+      yield* pollClaudeOAuthUsage({
+        configDir: (yield* makeClaudeEnvironment(effectiveConfig, processEnv)).CLAUDE_CONFIG_DIR,
+        apply: (update) => snapshot.applyUsageLimits(update),
+        renewToken: (snapshot.refreshUsage?.({ fresh: true }) ?? Effect.void).pipe(Effect.ignore),
+        allowed: usageAccess,
+      }).pipe(
+        Effect.provideService(HttpClient.HttpClient, httpClient),
+        Effect.provideService(ChildProcessSpawner.ChildProcessSpawner, spawner),
+        Effect.provideService(FileSystem.FileSystem, fileSystem),
+        Effect.provideService(Path.Path, path),
+        Effect.forkScoped,
+      );
+    }
 
     const auth = yield* makeClaudeAuth({
       instanceId,

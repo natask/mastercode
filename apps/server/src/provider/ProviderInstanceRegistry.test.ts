@@ -109,6 +109,7 @@ const makeClaudeConfig = (overrides: Partial<ClaudeSettings>): ClaudeSettings =>
   enabled: false,
   binaryPath: "claude",
   homePath: "",
+  linkSharedHome: false,
   customModels: [],
   launchArgs: "",
   autoCompactWindow: "",

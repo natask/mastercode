@@ -8,6 +8,11 @@ import * as TestClock from "effect/testing/TestClock";
 
 import * as ClaudeAccountPool from "./ClaudeAccountPool.ts";
 import * as ProviderRegistry from "./ProviderRegistry.ts";
+import * as ServerSettings from "../serverSettings.ts";
+
+type ServerSettingsShape = Effect.Success<
+  ServerSettings.ServerSettingsService["Service"]["getSettings"]
+>;
 
 const MAIN = ProviderInstanceId.make("claudeAgent");
 const SECOND = ProviderInstanceId.make("claude_2");
@@ -17,7 +22,14 @@ const HOUR = 60 * 60 * 1000;
 
 const account = (
   instanceId: ProviderInstanceId,
-  input: { usedPercent?: number; resetsAtMs?: number; signedOut?: boolean; groupKey?: string } = {},
+  input: {
+    usedPercent?: number;
+    resetsAtMs?: number;
+    weeklyPercent?: number;
+    weeklyResetsAtMs?: number;
+    signedOut?: boolean;
+    groupKey?: string;
+  } = {},
 ) =>
   ({
     instanceId,
@@ -38,6 +50,19 @@ const account = (
             ? {}
             : { resetsAt: DateTime.formatIso(DateTime.makeUnsafe(input.resetsAtMs)) }),
         },
+        ...(input.weeklyPercent === undefined
+          ? []
+          : [
+              {
+                id: "seven_day",
+                kind: "weekly",
+                label: "7d",
+                usedPercent: input.weeklyPercent,
+                resetsAt: DateTime.formatIso(
+                  DateTime.makeUnsafe(input.weeklyResetsAtMs ?? NOW + 72 * HOUR),
+                ),
+              },
+            ]),
       ],
     },
   }) as unknown as ServerProvider;
@@ -46,7 +71,10 @@ const pooled = (instanceId: ProviderInstanceId): ModelSelection =>
   withAccountPool({ instanceId, model: "claude-sonnet-4-5" }, true);
 
 const withPool =
-  (providers: ReadonlyArray<ServerProvider>) =>
+  (
+    providers: ReadonlyArray<ServerProvider> | (() => ReadonlyArray<ServerProvider>),
+    switchPercent?: number,
+  ) =>
   <A, E>(effect: Effect.Effect<A, E>) =>
     Effect.gen(function* () {
       yield* TestClock.setTime(NOW);
@@ -55,9 +83,20 @@ const withPool =
       Effect.provide(
         ClaudeAccountPool.layer.pipe(
           Layer.provide(
-            Layer.mock(ProviderRegistry.ProviderRegistry)({
-              getProviders: Effect.succeed(providers),
-            }),
+            Layer.mergeAll(
+              Layer.mock(ProviderRegistry.ProviderRegistry)({
+                getProviders: Effect.sync(() =>
+                  typeof providers === "function" ? providers() : providers,
+                ),
+              }),
+              switchPercent === undefined
+                ? Layer.empty
+                : Layer.mock(ServerSettings.ServerSettingsService)({
+                    getSettings: Effect.succeed({
+                      claudeAccountPoolSwitchPercent: switchPercent,
+                    } as ServerSettingsShape),
+                  }),
+            ),
           ),
         ),
       ),
@@ -126,6 +165,85 @@ describe("ClaudeAccountPool.route", () => {
       assert.equal((yield* pool.route(pooled(THIRD))).instanceId, MAIN);
     }).pipe(withPool([account(MAIN), account(SECOND), account(THIRD)])),
   );
+});
+
+describe("ClaudeAccountPool proactive switching", () => {
+  it.effect("moves new turns off an account at 90 percent of its 5-hour window", () =>
+    Effect.gen(function* () {
+      const pool = yield* ClaudeAccountPool.ClaudeAccountPool;
+      assert.equal((yield* pool.route(pooled(MAIN))).instanceId, SECOND);
+    }).pipe(
+      withPool([
+        account(MAIN, { usedPercent: 91, resetsAtMs: NOW + HOUR }),
+        account(SECOND, { usedPercent: 30 }),
+      ]),
+    ),
+  );
+
+  it.effect("moves new turns off an account at 90 percent of its weekly window", () =>
+    Effect.gen(function* () {
+      const pool = yield* ClaudeAccountPool.ClaudeAccountPool;
+      assert.equal((yield* pool.route(pooled(MAIN))).instanceId, SECOND);
+    }).pipe(
+      withPool([
+        account(MAIN, { usedPercent: 5, weeklyPercent: 95 }),
+        account(SECOND, { usedPercent: 30, weeklyPercent: 20 }),
+      ]),
+    ),
+  );
+
+  it.effect("reads the threshold from settings", () =>
+    Effect.gen(function* () {
+      const pool = yield* ClaudeAccountPool.ClaudeAccountPool;
+      assert.equal((yield* pool.route(pooled(MAIN))).instanceId, MAIN);
+    }).pipe(
+      withPool([account(MAIN, { usedPercent: 91, resetsAtMs: NOW + HOUR }), account(SECOND)], 95),
+    ),
+  );
+
+  it.effect("ignores a window whose reset has passed", () =>
+    Effect.gen(function* () {
+      const pool = yield* ClaudeAccountPool.ClaudeAccountPool;
+      assert.equal((yield* pool.route(pooled(MAIN))).instanceId, MAIN);
+    }).pipe(
+      withPool([
+        account(MAIN, { usedPercent: 99, resetsAtMs: NOW - HOUR }),
+        account(SECOND, { usedPercent: 10 }),
+      ]),
+    ),
+  );
+
+  it.effect("picks the account that resets soonest when every account is over", () =>
+    Effect.gen(function* () {
+      const pool = yield* ClaudeAccountPool.ClaudeAccountPool;
+      assert.equal((yield* pool.route(pooled(MAIN))).instanceId, THIRD);
+    }).pipe(
+      withPool([
+        account(MAIN, { usedPercent: 92, resetsAtMs: NOW + 4 * HOUR }),
+        account(SECOND, { usedPercent: 95, resetsAtMs: NOW + 3 * HOUR }),
+        account(THIRD, { usedPercent: 97, resetsAtMs: NOW + HOUR }),
+      ]),
+    ),
+  );
+
+  it.effect("keeps a thread on the account it just moved to for the cooldown", () => {
+    let providers = [
+      account(MAIN, { usedPercent: 91, resetsAtMs: NOW + HOUR }),
+      account(SECOND, { usedPercent: 40, resetsAtMs: NOW + HOUR }),
+    ];
+    return Effect.gen(function* () {
+      const pool = yield* ClaudeAccountPool.ClaudeAccountPool;
+      assert.equal((yield* pool.route(pooled(MAIN))).instanceId, SECOND);
+      // SECOND crosses the threshold while MAIN gets room back: stay put for now.
+      providers = [
+        account(MAIN, { usedPercent: 20, resetsAtMs: NOW + 5 * HOUR }),
+        account(SECOND, { usedPercent: 92, resetsAtMs: NOW + HOUR }),
+      ];
+      assert.equal((yield* pool.route(pooled(SECOND))).instanceId, SECOND);
+      yield* TestClock.adjust("6 minutes");
+      assert.equal((yield* pool.route(pooled(SECOND))).instanceId, MAIN);
+    }).pipe(withPool(() => providers));
+  });
 });
 
 describe("ClaudeAccountPool.resumeAtMs", () => {

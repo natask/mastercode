@@ -211,3 +211,46 @@ export const claudeSignedOutMessage = (input: {
       : "";
   return `Claude could not authenticate. Sign in to Claude Code in this provider's settings, or run \`claude auth login\` on this environment's machine${configuration}, then start a new thread. For API-key authentication, check this instance's configured credentials.`;
 };
+
+/** What an account home shares with ~/.claude; sign-in and account state stay per home. */
+const SHARED_CLAUDE_HOME_ITEMS = [
+  "projects",
+  "settings.json",
+  "CLAUDE.md",
+  "AGENTS.md",
+  "skills",
+  "commands",
+  "plugins",
+  "agents",
+  "keybindings.json",
+  "history.jsonl",
+] as const;
+
+/**
+ * Makes `homePath` an account home for "Claude (auto)": creates it and links each shared item to
+ * ~/.claude. Only adds missing links, so it never replaces anything already in the home.
+ */
+export const ensureSharedClaudeHome = Effect.fn("ensureSharedClaudeHome")(function* (
+  config: Pick<ClaudeSettings, "homePath" | "linkSharedHome">,
+) {
+  if (!config.linkSharedHome || config.homePath.trim().length === 0) return;
+  const fileSystem = yield* FileSystem.FileSystem;
+  const path = yield* Path.Path;
+  const accountHome = yield* resolveClaudeHomePath(config);
+  const sharedHome = path.join(yield* HostProcess.HomeDirectory, ".claude");
+  if (accountHome === sharedHome) return;
+  yield* fileSystem.makeDirectory(accountHome, { recursive: true, mode: 0o700 });
+  for (const item of SHARED_CLAUDE_HOME_ITEMS) {
+    const target = path.join(sharedHome, item);
+    const link = path.join(accountHome, item);
+    if (!(yield* fileSystem.exists(target))) continue;
+    // `exists` follows links, so a dangling link still counts as taken via readLink.
+    const taken =
+      (yield* fileSystem.exists(link)) ||
+      (yield* fileSystem.readLink(link).pipe(
+        Effect.as(true),
+        Effect.orElseSucceed(() => false),
+      ));
+    if (!taken) yield* fileSystem.symlink(target, link);
+  }
+});
