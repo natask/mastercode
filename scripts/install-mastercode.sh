@@ -1,0 +1,52 @@
+#!/bin/sh
+# Build Master Code, sign it with the local "Master Code Local" certificate, and
+# install it to /Applications.
+#
+# A stable signature keeps the app's identity the same across rebuilds, so macOS
+# Keychain "Always Allow" choices stay. An ad hoc signature changes every build,
+# and macOS then asks for the password again after each install.
+#
+# Usage: scripts/install-mastercode.sh [--skip-build]
+set -eu
+
+repo_root=$(cd "$(dirname "$0")/.." && pwd)
+identity="${MASTERCODE_SIGN_IDENTITY:-Master Code Local}"
+app_name="Master Code"
+target="/Applications/$app_name.app"
+
+export PATH="$HOME/.local/share/vite-plus/js_runtime/node/26.14.0/bin:$HOME/.local/share/vite-plus/package_manager/pnpm/12.26.0/pnpm/bin:$HOME/.local/share/vite-plus/bin:$PATH"
+
+cd "$repo_root"
+
+if [ "${1:-}" != "--skip-build" ]; then
+  pnpm run dist:desktop:dmg:arm64
+fi
+
+zip=$(ls -t release/*-arm64.zip | head -n 1)
+stage="release/install-stage"
+rm -rf "$stage"
+mkdir -p "$stage"
+ditto -x -k "$zip" "$stage"
+
+if ! security find-certificate -c "$identity" >/dev/null 2>&1; then
+  echo "Signing certificate \"$identity\" is missing from the keychain." >&2
+  echo "See docs/fork/local-signing.md to create it." >&2
+  exit 1
+fi
+
+# codesign sometimes fails once with errSecInternalComponent; a retry succeeds.
+codesign --force --deep --sign "$identity" "$stage/$app_name.app" ||
+  { sleep 2; codesign --force --deep --sign "$identity" "$stage/$app_name.app"; }
+codesign --verify --deep --strict "$stage/$app_name.app"
+
+osascript -e "quit app \"$app_name\"" >/dev/null 2>&1 || true
+sleep 3
+rm -rf "$target"
+ditto "$stage/$app_name.app" "$target"
+rm -rf "$stage"
+
+# The build can delete tracked fixtures under .repos; put them back.
+git checkout -- .repos 2>/dev/null || true
+
+open -a "$target"
+echo "Installed $target, signed by $identity."
