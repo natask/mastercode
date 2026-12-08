@@ -1,10 +1,16 @@
-import { describe, expect, it } from "vite-plus/test";
+import { describe, expect, it } from "@effect/vitest";
+import * as Clock from "effect/Clock";
+import * as Effect from "effect/Effect";
+import * as Fiber from "effect/Fiber";
+import * as TestClock from "effect/testing/TestClock";
 
 import {
   claudeKeychainService,
   claudeOAuthUsageToUpdate,
   nextClaudeUsagePollDelayMs,
   parseClaudeCredentials,
+  pollClaudeOAuthUsage,
+  type ClaudeOAuthUsageReading,
 } from "./claudeOAuthUsage.ts";
 
 describe("claudeOAuthUsage", () => {
@@ -62,4 +68,52 @@ describe("claudeOAuthUsage", () => {
     expect(nextClaudeUsagePollDelayMs(2)).toBe(240_000);
     expect(nextClaudeUsagePollDelayMs(10)).toBe(900_000);
   });
+});
+
+describe("pollClaudeOAuthUsage", () => {
+  it.effect("reads again a minute after renewing an expired token, not after a backoff", () =>
+    Effect.gen(function* () {
+      const readings: Array<ClaudeOAuthUsageReading> = [
+        { type: "failed" },
+        { type: "expired" },
+        { type: "usage", update: { windows: [] } },
+      ];
+      const readAt: Array<number> = [];
+      let renewed = 0;
+      const fiber = yield* pollClaudeOAuthUsage({
+        read: Effect.gen(function* () {
+          readAt.push(yield* Clock.currentTimeMillis);
+          return readings.shift() ?? { type: "failed" as const };
+        }),
+        apply: () => Effect.void,
+        renewToken: Effect.sync(() => {
+          renewed += 1;
+        }),
+        allowed: Effect.succeed(true),
+      }).pipe(Effect.forkChild);
+      yield* TestClock.adjust("4 minutes");
+      yield* Fiber.interrupt(fiber);
+      expect(renewed).toBe(1);
+      // failed at 0 backs off to 2 minutes; the renewal at 2 minutes resets it to 1 minute.
+      expect(readAt.slice(0, 3)).toEqual([0, 120_000, 180_000]);
+    }),
+  );
+
+  it.effect("never reads the sign-in without usage access", () =>
+    Effect.gen(function* () {
+      let reads = 0;
+      const fiber = yield* pollClaudeOAuthUsage({
+        read: Effect.sync(() => {
+          reads += 1;
+          return { type: "failed" as const };
+        }),
+        apply: () => Effect.void,
+        renewToken: Effect.void,
+        allowed: Effect.succeed(false),
+      }).pipe(Effect.forkChild);
+      yield* TestClock.adjust("5 minutes");
+      yield* Fiber.interrupt(fiber);
+      expect(reads).toBe(0);
+    }),
+  );
 });

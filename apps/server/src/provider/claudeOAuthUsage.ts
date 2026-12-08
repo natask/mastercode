@@ -144,7 +144,7 @@ export type ClaudeOAuthUsageReading =
   | { readonly type: "expired" }
   | { readonly type: "failed" };
 
-const fetchClaudeOAuthUsage = Effect.fn("fetchClaudeOAuthUsage")(function* (
+export const fetchClaudeOAuthUsage = Effect.fn("fetchClaudeOAuthUsage")(function* (
   configDir: string | undefined,
 ) {
   const token = yield* readClaudeOAuthToken(configDir);
@@ -189,11 +189,11 @@ export function nextClaudeUsagePollDelayMs(failuresInARow: number): number {
 }
 
 /**
- * Polls one account's usage for as long as the calling scope lives, so "Claude (auto)" can move
- * threads before a limit. `renewToken` runs Claude Code to renew an expired sign-in.
+ * Polls one account's usage for as long as the calling scope lives, for Settings and so failover
+ * skips accounts known to be at their limit. `renewToken` runs Claude Code to renew a sign-in.
  */
-export const pollClaudeOAuthUsage = Effect.fn("pollClaudeOAuthUsage")(function* (options: {
-  readonly configDir: string | undefined;
+export const pollClaudeOAuthUsage = Effect.fn("pollClaudeOAuthUsage")(function* <R>(options: {
+  readonly read: Effect.Effect<ClaudeOAuthUsageReading, never, R>;
   readonly apply: (
     update: ProviderUsageLimitsUpdate & { readonly checkedAt: string },
   ) => Effect.Effect<void>;
@@ -208,7 +208,7 @@ export const pollClaudeOAuthUsage = Effect.fn("pollClaudeOAuthUsage")(function* 
       yield* Effect.sleep(Duration.millis(CLAUDE_USAGE_POLL_INTERVAL_MS));
       continue;
     }
-    const reading = yield* fetchClaudeOAuthUsage(options.configDir);
+    const reading = yield* options.read;
     const nowMs = DateTime.toEpochMillis(yield* DateTime.now);
     switch (reading.type) {
       case "usage":
@@ -222,8 +222,11 @@ export const pollClaudeOAuthUsage = Effect.fn("pollClaudeOAuthUsage")(function* 
         if (nowMs - lastRenewMs >= TOKEN_RENEW_INTERVAL_MS) {
           lastRenewMs = nowMs;
           yield* options.renewToken;
+          // Read again at the normal pace with the renewed token, not after a backoff.
+          failures = 0;
+        } else {
+          failures += 1;
         }
-        failures += 1;
         break;
       case "signedOut":
         // Waiting for a sign-in: check at the normal pace, no log noise.

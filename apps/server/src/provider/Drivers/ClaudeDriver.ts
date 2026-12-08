@@ -29,7 +29,7 @@ import {
 } from "../../orchestration-v2/Adapters/ClaudeAdapterV2.ts";
 import { ProviderDriverError } from "../Errors.ts";
 import { claudeUsageReader } from "./claudeUsage.ts";
-import { pollClaudeOAuthUsage } from "../claudeOAuthUsage.ts";
+import { fetchClaudeOAuthUsage, pollClaudeOAuthUsage } from "../claudeOAuthUsage.ts";
 import { makeClaudeScopedLimitNames, recordClaudeUsageResponse } from "../claudeUsageLimits.ts";
 import * as ClaudeResetCredits from "../claudeResetCredits.ts";
 import * as ResetCreditCoordinator from "../resetCreditCoordinator.ts";
@@ -464,10 +464,12 @@ export const ClaudeDriver: ProviderDriver<ClaudeSettings, ClaudeDriverEnv, Path.
     );
     readCurrentSnapshot = snapshot.getSnapshot;
 
-    // "Claude (auto)" needs each account's usage before a limit hits, not only after a turn.
+    // Live usage for Settings, and so "Claude (auto)" failover skips accounts already at a limit.
     if (enabled) {
       yield* pollClaudeOAuthUsage({
-        configDir: (yield* makeClaudeEnvironment(effectiveConfig, processEnv)).CLAUDE_CONFIG_DIR,
+        read: fetchClaudeOAuthUsage(
+          (yield* makeClaudeEnvironment(effectiveConfig, processEnv)).CLAUDE_CONFIG_DIR,
+        ),
         apply: (update) => snapshot.applyUsageLimits(update),
         renewToken: (snapshot.refreshUsage?.({ fresh: true }) ?? Effect.void).pipe(Effect.ignore),
         allowed: usageAccess,
