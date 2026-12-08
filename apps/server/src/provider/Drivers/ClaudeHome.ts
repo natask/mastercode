@@ -158,14 +158,36 @@ export const makeClaudeContinuationGroupKey = Effect.fn("makeClaudeContinuationG
   ): Effect.fn.Return<string, never, Path.Path | FileSystem.FileSystem> {
     const fileSystem = yield* FileSystem.FileSystem;
     const resolvedHomePath = yield* resolveClaudeHomePath(config, environment);
+    const path = yield* Path.Path;
     // Two instances that reach one Claude home through a symlink share sessions, so they can resume.
     // Only the key uses the real path: the spawn keeps the literal path, which names the Keychain login.
     const canonicalHomePath = yield* fileSystem
       .realPath(resolvedHomePath)
       .pipe(Effect.orElseSucceed(() => resolvedHomePath));
-    return `claude:home:${canonicalHomePath}`;
+    // Account homes that link `projects/` to one folder share its sessions too (the account pool).
+    const projects = yield* fileSystem
+      .realPath(path.join(resolvedHomePath, "projects"))
+      .pipe(Effect.orElseSucceed(() => undefined));
+    // Keyed on the home that holds the real folder, so a lone home keeps its old key.
+    if (projects === undefined) return `claude:home:${canonicalHomePath}`;
+    return path.basename(projects) === "projects"
+      ? `claude:home:${path.dirname(projects)}`
+      : `claude:projects:${projects}`;
   },
 );
+
+/** Keys a sign-in: unlike sessions, each account home keeps its own. */
+export const makeClaudeCredentialKey = Effect.fn("makeClaudeCredentialKey")(function* (
+  config: Pick<ClaudeSettings, "homePath">,
+  environment?: NodeJS.ProcessEnv,
+): Effect.fn.Return<string, never, Path.Path | FileSystem.FileSystem> {
+  const fileSystem = yield* FileSystem.FileSystem;
+  const resolvedHomePath = yield* resolveClaudeHomePath(config, environment);
+  const canonicalHomePath = yield* fileSystem
+    .realPath(resolvedHomePath)
+    .pipe(Effect.orElseSucceed(() => resolvedHomePath));
+  return `claude:home:${canonicalHomePath}`;
+});
 
 export const makeClaudeCapabilitiesCacheKey = Effect.fn("makeClaudeCapabilitiesCacheKey")(
   function* (

@@ -131,6 +131,7 @@ import * as Schedule from "effect/Schedule";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
+import * as ClaudeAccountPool from "../provider/ClaudeAccountPool.ts";
 import * as ProjectStore from "./ProjectStore.ts";
 import * as TaskFolderStore from "../workspace/TaskFolderStore.ts";
 import {
@@ -1835,6 +1836,7 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
   const continuationRequests = yield* ProviderContinuationRequests.ProviderContinuationRequests;
   const providerSessions = yield* ProviderSessionManagerV2;
   const providerSwitchService = yield* ProviderSwitchServiceV2;
+  const claudeAccountPool = yield* ClaudeAccountPool.ClaudeAccountPool;
   const serverSettings = yield* ServerSettings.ServerSettingsService;
   const runtimePolicy = yield* RuntimePolicyV2;
   const threadForkService = yield* ThreadForkServiceV2;
@@ -7906,15 +7908,20 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
       const failure = latestRootProviderFailure(run, projection.turnItems);
       const recovery = projection.thread.limitRecovery;
       const now = yield* DateTime.now;
+      const armedAndDue =
+        recovery?.autoResume === true &&
+        recovery.requestId === command.usageLimitRecoveryRequestId &&
+        recovery.runId === run?.id &&
+        recovery.resetAt === failure?.resetAt &&
+        Date.parse(recovery.resetAt) <= DateTime.toEpochMillis(now);
+      // "Claude (auto)" continues as soon as any account has room, without waiting for this one.
+      const poolResumeAtMs = yield* claudeAccountPool.resumeAtMs(projection.thread.modelSelection);
+      const poolDue = poolResumeAtMs !== undefined && poolResumeAtMs <= DateTime.toEpochMillis(now);
       if (
         run?.id !== command.usageLimitContinuationOfRunId ||
         failure?.class !== "usage_limit" ||
         threadShellFromProjection(projection).lastErrorClass !== "usage_limit" ||
-        !recovery?.autoResume ||
-        recovery.requestId !== command.usageLimitRecoveryRequestId ||
-        recovery.runId !== run.id ||
-        recovery.resetAt !== failure.resetAt ||
-        Date.parse(recovery.resetAt) > DateTime.toEpochMillis(now) ||
+        !(armedAndDue || poolDue) ||
         projection.thread.archivedAt !== null ||
         projection.thread.deletedAt !== null ||
         projection.thread.settledOverride === "settled" ||
@@ -8145,7 +8152,11 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
       ]);
       projection = applyToProjection(projection, event);
     }
-    let modelSelection = command.modelSelection ?? projection.thread.modelSelection;
+    // A live run keeps its account: steers and queued sends must not move it mid-run.
+    const requestedSelection = command.modelSelection ?? projection.thread.modelSelection;
+    let modelSelection = hasLiveRun(projection)
+      ? requestedSelection
+      : yield* claudeAccountPool.route(requestedSelection);
     // Native goal commands must not steer an existing turn.
     const parsedGoalCommand = parseGoalCommand(command);
     const goalCommand =

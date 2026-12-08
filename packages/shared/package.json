@@ -84,6 +84,10 @@
       "types": "./src/mobileSourceMaps.ts",
       "import": "./src/mobileSourceMaps.ts"
     },
+    "./claudeAccountPool": {
+      "types": "./src/claudeAccountPool.ts",
+      "import": "./src/claudeAccountPool.ts"
+    },
     "./model": {
       "types": "./src/model.ts",
       "import": "./src/model.ts"

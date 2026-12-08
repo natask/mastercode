@@ -9,6 +9,7 @@ import * as Path from "effect/Path";
 import {
   makeClaudeCapabilitiesCacheKey,
   makeClaudeContinuationGroupKey,
+  makeClaudeCredentialKey,
   makeClaudeEnvironment,
   mergeClaudeProcessEnvironment,
   resolveClaudeHomePath,
@@ -28,6 +29,26 @@ it.layer(NodeServices.layer)("ClaudeHome", (it) => {
         expect(yield* makeClaudeCapabilitiesCacheKey({ binaryPath: "claude", homePath })).toBe(
           `claude\0${resolved}\0`,
         );
+      }),
+    );
+
+    it.effect("gives account homes that link one projects folder the same history key", () =>
+      Effect.gen(function* () {
+        const fileSystem = yield* FileSystem.FileSystem;
+        const path = yield* Path.Path;
+        const root = yield* fileSystem.realPath(
+          yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-claude-pool-" }),
+        );
+        const main = path.join(root, ".claude");
+        const second = path.join(root, ".claude_2");
+        yield* fileSystem.makeDirectory(path.join(main, "projects"), { recursive: true });
+        yield* fileSystem.makeDirectory(second);
+        yield* fileSystem.symlink(path.join(main, "projects"), path.join(second, "projects"));
+
+        const key = `claude:home:${main}`;
+        expect(yield* makeClaudeContinuationGroupKey({ homePath: main })).toBe(key);
+        expect(yield* makeClaudeContinuationGroupKey({ homePath: second })).toBe(key);
+        expect(yield* makeClaudeCredentialKey({ homePath: second })).toBe(`claude:home:${second}`);
       }),
     );
 

@@ -19,6 +19,7 @@ import {
   type OrchestrationV2DomainEvent,
   type OrchestrationV2ProviderThread,
 } from "@t3tools/contracts";
+import { withAccountPool } from "@t3tools/shared/claudeAccountPool";
 import { normalizeProjectPathForComparison } from "@t3tools/shared/path";
 import { resolveProjectSettings } from "@t3tools/shared/projectSettings";
 import * as Context from "effect/Context";
@@ -349,7 +350,11 @@ const make = Effect.gen(function* () {
             projectId: input.projectId,
             title: thread.title.trim() === "" ? "Untitled thread" : thread.title,
             providerInstanceId: thread.providerInstanceId,
-            modelSelection: { instanceId: thread.providerInstanceId, model },
+            // Claude Code history joins "Claude (auto)", so any signed-in account can continue it.
+            modelSelection: withAccountPool(
+              { instanceId: thread.providerInstanceId, model },
+              driver === "claudeAgent",
+            ),
             runtimeMode,
             interactionMode: DEFAULT_PROVIDER_INTERACTION_MODE,
             branch: outcome.worktree?.branch ?? null,

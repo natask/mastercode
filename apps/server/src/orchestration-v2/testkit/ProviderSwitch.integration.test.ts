@@ -58,6 +58,9 @@ import { userFacingDispatchErrorMessage } from "../UserFacingErrors.ts";
 import * as EffectWorker from "../EffectWorker.ts";
 import * as EffectOutbox from "../EffectOutbox.ts";
 import * as ProviderAdapterRegistry from "../ProviderAdapterRegistry.ts";
+import * as ClaudeAccountPool from "../../provider/ClaudeAccountPool.ts";
+import * as ProviderRegistry from "../../provider/ProviderRegistry.ts";
+import { withAccountPool } from "@t3tools/shared/claudeAccountPool";
 import * as ProviderSessionManager from "../ProviderSessionManager.ts";
 import { makeProviderFailure } from "@t3tools/provider-core/server/failure";
 import {
@@ -3909,6 +3912,211 @@ describe("orchestration v2 provider switching", () => {
         released ? ["First account turn", "Alternate account turn"] : ["First account turn"],
       );
       assert.lengthOf(yield* Ref.get(destinationSessions), released ? 1 : 0);
+    }),
+  );
+
+  it.live.each([
+    { name: "Claude (auto) moves the next turn to an account with room", midTurn: false },
+    {
+      name: "Claude (auto) continues a turn stopped by a usage limit on another account",
+      midTurn: true,
+    },
+  ])("$name, on the same session", ({ midTurn }) =>
+    Effect.gen(function* () {
+      const cwd = yield* checkpointWorkspace("claude-account-pool");
+      const capturedTurns = yield* Ref.make<ReadonlyArray<CapturedTurn>>([]);
+      const mainSelection = withAccountPool(CLAUDE_MODEL_SELECTION, true);
+      const secondInstanceId = ProviderInstanceId.make("claude-second");
+      const adapters = [
+        makeTestAdapter({
+          instanceId: CLAUDE_MODEL_SELECTION.instanceId,
+          driver: CLAUDE_DRIVER,
+          capabilities: ClaudeProviderCapabilitiesV2,
+          modelSelection: CLAUDE_MODEL_SELECTION,
+          responseByRunOrdinal: { 1: "Main account turn complete" },
+          capturedTurns,
+          ...(midTurn
+            ? {
+                failedRunOrdinals: new Set([1]),
+                failure: makeProviderFailure({
+                  message: "You've hit your usage limit.",
+                  class: "usage_limit",
+                  resetAt: "2099-01-01T00:00:00.000Z",
+                }),
+              }
+            : {}),
+        }),
+        makeTestAdapter({
+          instanceId: secondInstanceId,
+          driver: CLAUDE_DRIVER,
+          capabilities: ClaudeProviderCapabilitiesV2,
+          modelSelection: { ...CLAUDE_MODEL_SELECTION, instanceId: secondInstanceId },
+          responseByRunOrdinal: { 2: "Second account turn complete" },
+          capturedTurns,
+        }),
+      ];
+      const layerRegistry = Layer.succeed(
+        ProviderAdapterRegistry.ProviderAdapterRegistryV2,
+        ProviderAdapterRegistry.ProviderAdapterRegistryV2.of({
+          get: (instanceId) => {
+            const adapter = adapters.find((candidate) => candidate.instanceId === instanceId);
+            return adapter === undefined
+              ? Effect.fail(
+                  new ProviderAdapterRegistry.ProviderAdapterRegistryLookupError({ instanceId }),
+                )
+              : Effect.succeed(adapter);
+          },
+          list: () => Effect.succeed(adapters.map((adapter) => adapter.instanceId)),
+          // Both accounts link projects/ to one Claude home, so they share sessions.
+          getMetadata: () =>
+            Effect.succeed({
+              driver: CLAUDE_DRIVER,
+              continuationKey: "claude:home:/shared",
+              enabled: true,
+              capabilities: ClaudeProviderCapabilitiesV2,
+            }),
+        }),
+      );
+      const accountSnapshot = (instanceId: ProviderInstanceId) =>
+        ({
+          instanceId,
+          driver: CLAUDE_DRIVER,
+          enabled: true,
+          continuation: { groupKey: "claude:home:/shared" },
+          auth: { status: "authenticated" },
+        }) as never;
+      const layerPool = ClaudeAccountPool.layer.pipe(
+        Layer.provide(
+          Layer.mock(ProviderRegistry.ProviderRegistry)({
+            getProviders: Effect.succeed([
+              accountSnapshot(CLAUDE_MODEL_SELECTION.instanceId),
+              accountSnapshot(secondInstanceId),
+            ]),
+          }),
+        ),
+      );
+      const threadId = ThreadId.make("thread:claude-account-pool");
+      const waitForRunStatus = (runOrdinal: number, status: "completed" | "failed" = "completed") =>
+        Effect.gen(function* () {
+          const orchestrator = yield* Orchestrator.OrchestratorV2;
+          yield* orchestrator.streamStoredEvents.pipe(
+            Stream.filter(
+              (event) =>
+                event.event.type === "run.updated" &&
+                event.event.threadId === threadId &&
+                event.event.payload.ordinal === runOrdinal &&
+                event.event.payload.status === status,
+            ),
+            Stream.runHead,
+          );
+        });
+      const projection = yield* Effect.gen(function* () {
+        const orchestrator = yield* Orchestrator.OrchestratorV2;
+        const pool = yield* ClaudeAccountPool.ClaudeAccountPool;
+        yield* orchestrator.dispatch({
+          type: "thread.create",
+          createdBy: "user",
+          creationSource: "web",
+          commandId: CommandId.make("command:claude-account-pool:create"),
+          threadId,
+          projectId: ProjectId.make("project:claude-account-pool"),
+          title: "Claude (auto)",
+          modelSelection: mainSelection,
+          runtimeMode: "full-access",
+          interactionMode: "default",
+          branch: null,
+          worktreePath: cwd,
+        });
+        yield* orchestrator.dispatch({
+          type: "message.dispatch",
+          createdBy: "user",
+          creationSource: "web",
+          commandId: CommandId.make("command:claude-account-pool:first"),
+          threadId,
+          messageId: MessageId.make("message:claude-account-pool:first"),
+          text: "First turn",
+          attachments: [],
+          modelSelection: mainSelection,
+          dispatchMode: { type: "start_immediately" },
+        });
+        yield* waitForRunStatus(1, midTurn ? "failed" : "completed");
+        // The test hook: Claude main is at its limit for the next hour.
+        yield* pool.markLimited(
+          CLAUDE_MODEL_SELECTION.instanceId,
+          DateTime.toEpochMillis(yield* DateTime.now) + 60 * 60 * 1000,
+        );
+        if (midTurn) {
+          // What the limit recovery worker sends for a stopped "Claude (auto)" turn.
+          const limited = yield* orchestrator.getThreadProjection(threadId);
+          yield* orchestrator.dispatch({
+            type: "message.dispatch",
+            commandId: CommandId.make("command:claude-account-pool:continue"),
+            messageId: MessageId.make("message:claude-account-pool:continue"),
+            threadId,
+            usageLimitContinuationOfRunId: limited.runs[0]!.id,
+            text: "continue",
+            attachments: [],
+            dispatchMode: { type: "start_immediately" },
+            createdBy: "agent",
+            creationSource: "server",
+          });
+        } else {
+          yield* orchestrator.dispatch({
+            type: "message.dispatch",
+            createdBy: "user",
+            creationSource: "web",
+            commandId: CommandId.make("command:claude-account-pool:second"),
+            threadId,
+            messageId: MessageId.make("message:claude-account-pool:second"),
+            text: "Second turn",
+            attachments: [],
+            modelSelection: mainSelection,
+            dispatchMode: { type: "start_immediately" },
+          });
+        }
+        yield* waitForRunStatus(2);
+        return yield* orchestrator.getThreadProjection(threadId);
+      }).pipe(
+        Effect.provide(
+          ProviderReplayHarness.layerWithRegistry(
+            {
+              name: "claude-account-pool",
+              runtimePolicyOverride: {
+                cwd,
+                approvalPolicy: "never",
+                sandboxPolicy: {
+                  type: "readOnly",
+                  access: { type: "fullAccess" },
+                  networkAccess: false,
+                },
+              },
+            },
+            layerRegistry,
+          ).pipe(Layer.provideMerge(layerPool)),
+        ),
+      );
+      assert.deepEqual(
+        projection.runs.map((run) => [run.providerInstanceId, run.status]),
+        [
+          [CLAUDE_MODEL_SELECTION.instanceId, midTurn ? "failed" : "completed"],
+          [secondInstanceId, "completed"],
+        ],
+      );
+      assert.equal(projection.thread.providerInstanceId, secondInstanceId);
+      assert.deepEqual(projection.thread.modelSelection.options, mainSelection.options);
+      // Same native session resumed: no context handoff, one native thread across both accounts.
+      assert.lengthOf(projection.contextHandoffs, 0);
+      const nativeRefs = projection.runs.map(
+        (run) =>
+          projection.providerThreads.find((thread) => thread.id === run.providerThreadId)
+            ?.nativeThreadRef,
+      );
+      assert.isDefined(nativeRefs[0]);
+      assert.deepEqual(nativeRefs[1], nativeRefs[0]);
+      assert.deepEqual(
+        (yield* Ref.get(capturedTurns)).map((turn) => turn.text),
+        ["First turn", midTurn ? "continue" : "Second turn"],
+      );
     }),
   );
 
