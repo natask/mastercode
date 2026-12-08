@@ -1188,6 +1188,20 @@ const SETTINGS_SEARCH_ITEMS = [
     textGeneratorsOnly: true,
   },
   {
+    id: "claude-account-switch-threshold",
+    title: msg("Switch Claude accounts at"),
+    to: "/settings/providers",
+    searchTerms: [msg("claude auto account pool usage limit percent threshold rotate failover")],
+    providerSettingsOnly: true,
+  },
+  {
+    id: "add-claude-account",
+    title: msg("Add Claude account"),
+    to: "/settings/providers",
+    searchTerms: [msg("claude account sign in login second another pool multiple")],
+    providerSettingsOnly: true,
+  },
+  {
     id: "provider-health-check-interval",
     title: msg("Health check interval"),
     to: "/settings/providers",

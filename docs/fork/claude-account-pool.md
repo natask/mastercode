@@ -55,7 +55,7 @@ Risk: two accounts writing the same chat file at the same time. Only one account
 
 Decide: the order when room is equal? Default: Claude main first.
 
-Decide: switch accounts early when one is close to its limit (for example over 90 percent)? Default: no, switch only on a real limit hit.
+Decided: switch early. New turns leave an account once its 5-hour or 7-day window reaches the threshold (default 90 percent, set in Settings, Providers, Claude accounts).
 
 ## Failover mid-turn
 
@@ -94,9 +94,17 @@ What is built:
 - The thread shows "Switched from Claude main to Claude 2" above the continue message.
 - Claude Code history imported by the session importer starts on "Claude (auto)".
 
-Not built: switching early at 90 percent, failover on errors other than usage limits, a Codex pool.
+Proactive switching:
 
-Code: `packages/shared/src/claudeAccountPool.ts` (rules), `apps/server/src/provider/ClaudeAccountPool.ts` (service), `UsageLimitRecoveryWorker.ts` (failover), `apps/web/src/claudeAutoPicker.ts` (picker and header).
+- Polling follows the account's "Usage access" choice in its card. Without it, T3 never reads that sign-in. "Add Claude account" turns it on for the new account. An account added another way needs it turned on once.
+- Each enabled Claude instance polls Claude's usage endpoint (`api.anthropic.com/api/oauth/usage`, the one `/usage` in Claude Code reads) every 60 seconds. On errors it backs off, doubling up to 15 minutes. The reading updates the account's 5-hour and 7-day rows, so Settings shows live numbers and a "Checked" time.
+- The token comes from where Claude Code keeps it: on macOS the Keychain item `Claude Code-credentials` for `~/.claude`, or `Claude Code-credentials-` plus the first 8 hex of the SHA-256 of the config dir for any other `CLAUDE_CONFIG_DIR`. Elsewhere it is `.credentials.json` in the config dir. The token is only sent to api.anthropic.com. T3 never refreshes it itself. When it has expired, T3 runs Claude's own usage probe at most every 10 minutes, which lets Claude Code renew it.
+- Routing: a thread stays on its account while every window there is under the threshold. Over it, the next turn goes to the account with the most room under the threshold. If every account is over, it goes to the one whose busy window resets soonest. A window whose reset time has passed counts as empty.
+- Cooldown: an account that was just given a thread keeps it for 5 minutes, unless it hits a real limit. This stops threads bouncing between two accounts near the threshold.
+
+Not built: failover on errors other than usage limits, a Codex pool, separate thresholds per window or per account.
+
+Code: `packages/shared/src/claudeAccountPool.ts` (rules), `apps/server/src/provider/ClaudeAccountPool.ts` (service), `UsageLimitRecoveryWorker.ts` (failover), `apps/web/src/claudeAutoPicker.ts` (picker and header). `apps/server/src/provider/claudeOAuthUsage.ts` (usage polling), `ClaudeHome.ts` (`ensureSharedClaudeHome`), `apps/web/src/components/settings/ClaudeAccountPoolSettings.tsx` (threshold and Add Claude account).
 
 ## Codex
 
@@ -118,12 +126,20 @@ Decide: build the same pool for Codex accounts? Default: not now. Claude first, 
 7. The app is rebuilt, installed, and the change is pushed to natask/t3code `main`.
 8. An independent reviewer (not the agent that built it) checks the change before it ships.
 
-## Setup steps for you
+## Adding an account
 
-These need you, because they involve a sign-in:
+Settings, Providers, Claude accounts, "Add Claude account":
+
+1. Pick a name. T3 uses the first free `~/.claude_N` (N from 2).
+2. T3 adds a Claude provider instance with that home and `linkSharedHome` on. When the instance starts, it creates the folder and links each shared item to `~/.claude`. It only adds missing links and never replaces a file already there.
+3. The dialog shows the usual sign-in, which runs `claude auth login` with that `CLAUDE_CONFIG_DIR` and opens the browser.
+4. Sign in to the other account in a private window, or switch accounts on claude.ai first. A window already signed in signs in the same account again.
+5. Never run `/logout` in Claude Code to switch accounts. It revokes the saved sign-in.
+
+The same works by hand:
 
 ```bash
-CLAUDE_CONFIG_DIR=~/.claude_2 claude auth login
+CLAUDE_CONFIG_DIR=~/.claude_3 claude auth login
 ```
 
-Run it after the build makes `~/.claude_2`. Sign in to the second account in the browser.
+Ideas taken from open-source switchers: the 90 percent default, 60 second polling, cooldown, and "lands somewhere rather than stall" (realiti4/claude-swap, errhythm/ccswap); keep a thread on its account while the cache is warm (leeovery/switchboard); let Claude Code renew its own token instead of refreshing it outside (jnsdls/multi-claude); private window sign-in and the /logout warning (claude-swap).

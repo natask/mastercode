@@ -70,6 +70,7 @@ import { PROVIDER_PRESENTATION } from "../usage/usageProviders";
 import { UsageAccessReads } from "../usage/UsageAccessReads";
 import { LimitWindows } from "../usage/UsageLimits";
 import { useNowMinute } from "../../hooks/useNowMinute";
+import { formatRelativeTimeLabel } from "../../timestampFormat";
 import { SettingResetButton, SettingsRow, SettingsSection } from "./settingsLayout";
 import { AcpSessionManagementSection } from "./AcpSessionManagementSection";
 import { FoldedSettingsSection } from "./FoldedSettingsSection";
@@ -1456,13 +1457,26 @@ export function ProviderInstanceCard({
           <SettingsRow
             title={gt`Usage`}
             description={
-              <LimitWindows
-                driver={liveProvider.driver}
-                accentColor={instance.accentColor}
-                windows={usageWindows}
-                now={Date.parse(nowMinute)}
-                compact
-              />
+              <>
+                <LimitWindows
+                  driver={liveProvider.driver}
+                  accentColor={instance.accentColor}
+                  windows={usageWindows}
+                  now={Date.parse(nowMinute)}
+                  compact
+                />
+                {liveProvider.usageLimits?.checkedAt ? (
+                  <span className="mt-1 block text-xs text-muted-foreground">
+                    {gt`Checked ${{
+                      checked: formatRelativeTimeLabel(
+                        liveProvider.usageLimits.checkedAt,
+                        Date.parse(nowMinute),
+                        m,
+                      ),
+                    }}`}
+                  </span>
+                ) : null}
+              </>
             }
           />
         ) : null}

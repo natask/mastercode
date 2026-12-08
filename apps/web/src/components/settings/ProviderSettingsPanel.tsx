@@ -99,6 +99,7 @@ import { ScrollArea } from "../ui/scroll-area";
 import { Toggle, ToggleGroup } from "../ui/toggle-group";
 import { stackedThreadToast, toastManager } from "../ui/toast";
 import { AddProviderInstanceDialog } from "./AddProviderInstanceDialog";
+import { ClaudeAccountPoolRows } from "./ClaudeAccountPoolSettings";
 import { useManagedPolicy } from "~/state/managedPolicy";
 import { ExpandableText } from "./ExpandableText";
 import { IntervalSecondsField } from "./IntervalSecondsField";
@@ -1178,6 +1179,18 @@ export function EnvironmentProviderSettings({
           readOnly={readOnly}
         />
       ) : null}
+
+      <SettingsSection title={gt`Claude accounts`}>
+        <ClaudeAccountPoolRows
+          environmentId={environmentId}
+          environmentLabel={environmentLabel}
+          readOnly={readOnly || !canWriteSettings}
+          switchPercent={settings.claudeAccountPoolSwitchPercent}
+          onSwitchPercentChange={(percent, options) =>
+            updateSettings({ claudeAccountPoolSwitchPercent: percent }, options)
+          }
+        />
+      </SettingsSection>
 
       <SettingsSection title={gt`Advanced`}>
         <SettingsRow
