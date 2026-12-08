@@ -18,4 +18,15 @@ describe("nextClaudeAccountNumber", () => {
       } as never),
     ).toBe(5);
   });
+
+  it("skips a ~/.claude_N folder that exists on disk but no instance uses", () => {
+    expect(
+      nextClaudeAccountNumber({ claude_2: claude("~/.claude_2") } as never, [
+        ".claude",
+        ".claude_2",
+        ".claude_3",
+        ".claude-old",
+      ]),
+    ).toBe(4);
+  });
 });

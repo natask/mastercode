@@ -1185,10 +1185,6 @@ export function EnvironmentProviderSettings({
           environmentId={environmentId}
           environmentLabel={environmentLabel}
           readOnly={readOnly || !canWriteSettings}
-          switchPercent={settings.claudeAccountPoolSwitchPercent}
-          onSwitchPercentChange={(percent, options) =>
-            updateSettings({ claudeAccountPoolSwitchPercent: percent }, options)
-          }
         />
       </SettingsSection>
 

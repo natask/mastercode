@@ -15063,22 +15063,20 @@
       "v": "v"
     }
   ],
-  "9231a4a6ce7ea0f4": "Claude (auto) sends new turns to another account once an account's 5-hour or weekly limit reaches this percent.",
-  "b3f0ef41b11c5477": "Lower the switch threshold",
-  "9f27749c4ffe38c6": "Switch threshold in percent",
-  "06e968e98741a768": "Raise the switch threshold",
-  "d695669f0060d04c": "Sign in to another Claude account. It shares chat history and setup with your main account, so Claude (auto) can move threads to it.",
+  "4766b49435f3928a": "Sign in to another Claude account. Claude (auto) runs every thread on one account and moves them all to the next account when it hits a usage limit.",
   "564c1e888336c98c": "Add Claude account",
-  "431594cc52fdc00b": [
-    "Each account has its own sign-in in ",
+  "36629c757c0973e4": [
+    "Each account gets its own folder (",
     ["home"],
-    ". Chat history, settings, skills and plugins are shared with ~/.claude. T3 Code reads its usage to pick an account with room."
+    ") and sign-in. Chat history, settings, skills and plugins are shared with ~/.claude. T3 Code reads its usage to skip accounts at their limit."
   ],
   "518173459abbb666": "Claude account",
   "96e0b0d8c9ffbc58": "正在准备登录。",
   "a0c6dae6ffbf1450": "Shown in the provider list and on threads that run on it.",
+  "50cf8a9fea282c1b": "e.g. Claude 2 or Work",
   "70403e6595fa2855": "Add Claude account",
   "c1a620b85ac71c2f": "Sign in to the other account in a private browser window, or switch accounts on claude.ai first. A window already signed in to claude.ai signs in that account again. Never run /logout in Claude Code: it revokes the saved sign-in.",
+  "22858ae710d9eb37": "Could not check which ~/.claude_N folders exist. Try again.",
   "e2965944edd98775": "无法安装 t3",
   "53d25c6a8148e181": "无法移除 t3",
   "c5e4d388ae5d901d": "无法将 t3 添加到 PATH",
@@ -19993,9 +19991,7 @@
   "5adabd515ad931c3": "用量来源 CLIProxyAPI CLI 代理 hub 配额 订阅 限制 管理 密钥 添加 移除",
   "9064800223f7e641": "文本生成器",
   "4789486105d5b4aa": "模型 api api 密钥 openai openrouter anthropic ollama lm studio 自定义 端点 base url 会话标题 提交信息",
-  "19c72aa5255d645e": "Switch Claude accounts at",
-  "271247544c38e68b": "claude auto account pool usage limit percent threshold rotate failover",
-  "63d81eb9476e10c0": "claude account sign in login second another pool multiple",
+  "f39277dd7499d8cc": "claude account sign in login second another pool multiple failover",
   "ba742ef27be1950e": "健康检查间隔",
   "17705d2a5c2f4986": "刷新 可用性 版本 认证状态 模型 后台 探测 秒 关闭",
   "d0a704131bf21945": "工具 tools mcp 服务器 添加 编辑 移除 登录 退出 oauth 网关 连接器 令牌 撤销",

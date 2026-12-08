@@ -17623,22 +17623,20 @@
       "v": "v"
     }
   ],
-  "9231a4a6ce7ea0f4": "Claude (auto) sends new turns to another account once an account's 5-hour or weekly limit reaches this percent.",
-  "b3f0ef41b11c5477": "Lower the switch threshold",
-  "9f27749c4ffe38c6": "Switch threshold in percent",
-  "06e968e98741a768": "Raise the switch threshold",
-  "d695669f0060d04c": "Sign in to another Claude account. It shares chat history and setup with your main account, so Claude (auto) can move threads to it.",
+  "4766b49435f3928a": "Sign in to another Claude account. Claude (auto) runs every thread on one account and moves them all to the next account when it hits a usage limit.",
   "564c1e888336c98c": "Add Claude account",
-  "431594cc52fdc00b": [
-    "Each account has its own sign-in in ",
+  "36629c757c0973e4": [
+    "Each account gets its own folder (",
     ["home"],
-    ". Chat history, settings, skills and plugins are shared with ~/.claude. T3 Code reads its usage to pick an account with room."
+    ") and sign-in. Chat history, settings, skills and plugins are shared with ~/.claude. T3 Code reads its usage to skip accounts at their limit."
   ],
   "518173459abbb666": "Claude account",
   "96e0b0d8c9ffbc58": "Przygotowywanie logowania.",
   "a0c6dae6ffbf1450": "Shown in the provider list and on threads that run on it.",
+  "50cf8a9fea282c1b": "e.g. Claude 2 or Work",
   "70403e6595fa2855": "Add Claude account",
   "c1a620b85ac71c2f": "Sign in to the other account in a private browser window, or switch accounts on claude.ai first. A window already signed in to claude.ai signs in that account again. Never run /logout in Claude Code: it revokes the saved sign-in.",
+  "22858ae710d9eb37": "Could not check which ~/.claude_N folders exist. Try again.",
   "e2965944edd98775": "Nie udało się zainstalować t3",
   "53d25c6a8148e181": "Nie udało się usunąć t3",
   "c5e4d388ae5d901d": "Nie udało się dodać t3 do PATH",
@@ -22893,9 +22891,7 @@
   "5adabd515ad931c3": "użycie źródła CLIProxyAPI CLI proxy hub limit subskrypcja limity zarządzanie klucz dodaj usuń",
   "9064800223f7e641": "Generatory tekstu",
   "4789486105d5b4aa": "model api klucz api openai openrouter anthropic ollama lm studio własny punkt końcowy bazowy url tytuły wątków komunikaty commitów",
-  "19c72aa5255d645e": "Switch Claude accounts at",
-  "271247544c38e68b": "claude auto account pool usage limit percent threshold rotate failover",
-  "63d81eb9476e10c0": "claude account sign in login second another pool multiple",
+  "f39277dd7499d8cc": "claude account sign in login second another pool multiple failover",
   "ba742ef27be1950e": "Interwał sprawdzania stanu",
   "17705d2a5c2f4986": "odśwież dostępność wersje stan uwierzytelniania modele sondy w tle sekundy wyłączone",
   "d0a704131bf21945": "narzędzia tools mcp serwer dodaj edytuj usuń zaloguj wyloguj oauth brama konektor token unieważnij",

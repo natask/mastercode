@@ -14,23 +14,29 @@ import { useEnvironmentSettings } from "../../hooks/useSettings";
 import { readEnvironmentScope, useEnvironmentScope } from "../../state/session";
 import { serverEnvironment } from "../../state/server";
 import { useAtomCommand } from "../../state/use-atom-command";
+import { useAtomQueryRunner } from "../../state/use-atom-query-runner";
+import { filesystemEnvironment } from "../../state/filesystem";
 import { Alert, AlertDescription } from "../ui/alert";
 import { Button } from "../ui/button";
 import { Dialog } from "../ui/dialog";
 import { Input } from "../ui/input";
 import { WizardFooter, WizardHeader, WizardPanel, WizardPopup } from "../ui/wizard";
-import { IntervalSecondsField } from "./IntervalSecondsField";
 import { ProviderAuthenticationSection } from "./ProviderAuthenticationSection";
 import { SettingsRow } from "./settingsLayout";
 import { useSearchableSetting } from "./settingsSearch";
 
 const CLAUDE_DRIVER_KIND = ProviderDriverKind.make("claudeAgent");
 
-/** The first `~/.claude_N` (N from 2) that no Claude instance uses yet. */
+/** The first `~/.claude_N` (N from 2) that no Claude instance uses and no folder on disk has. */
 export function nextClaudeAccountNumber(
   providerInstances: UnifiedSettings["providerInstances"],
+  existingHomeNames: ReadonlyArray<string> = [],
 ): number {
   const taken = new Set<number>();
+  for (const name of existingHomeNames) {
+    const fromDisk = /^\.claude_(\d+)$/u.exec(name)?.[1];
+    if (fromDisk) taken.add(Number(fromDisk));
+  }
   for (const [id, instance] of Object.entries(providerInstances ?? {})) {
     if (instance.driver !== CLAUDE_DRIVER_KIND) continue;
     const config = instance.config as { readonly homePath?: unknown } | undefined;
@@ -48,14 +54,10 @@ export function ClaudeAccountPoolRows({
   environmentId,
   environmentLabel,
   readOnly,
-  switchPercent,
-  onSwitchPercentChange,
 }: {
   readonly environmentId: EnvironmentId;
   readonly environmentLabel: string;
   readonly readOnly: boolean;
-  readonly switchPercent: number;
-  readonly onSwitchPercentChange: (percent: number, options: { onFailed: () => void }) => void;
 }) {
   const gt = useGT();
   const searchableSetting = useSearchableSetting();
@@ -64,35 +66,9 @@ export function ClaudeAccountPoolRows({
   return (
     <>
       <SettingsRow
-        id={searchableSetting("claude-account-switch-threshold").id}
-        title={searchableSetting("claude-account-switch-threshold").title}
-        description={gt`Claude (auto) sends new turns to another account once an account's 5-hour or weekly limit reaches this percent.`}
-        control={
-          <div
-            inert={readOnly}
-            className={readOnly ? "flex items-center gap-2 opacity-50" : "flex items-center gap-2"}
-          >
-            <IntervalSecondsField
-              labels={{
-                decrease: gt`Lower the switch threshold`,
-                input: gt`Switch threshold in percent`,
-                increase: gt`Raise the switch threshold`,
-              }}
-              value={switchPercent}
-              min={50}
-              step={5}
-              onCommit={(percent, options) =>
-                onSwitchPercentChange(Math.min(100, percent), options)
-              }
-            />
-            <span className="text-xs text-muted-foreground">%</span>
-          </div>
-        }
-      />
-      <SettingsRow
         id={searchableSetting("add-claude-account").id}
         title={searchableSetting("add-claude-account").title}
-        description={gt`Sign in to another Claude account. It shares chat history and setup with your main account, so Claude (auto) can move threads to it.`}
+        description={gt`Sign in to another Claude account. Claude (auto) runs every thread on one account and moves them all to the next account when it hits a usage limit.`}
         control={
           <Button
             size="xs"
@@ -129,20 +105,35 @@ function AddClaudeAccountDialog({
   const settings = useEnvironmentSettings(environmentId);
   const providers = useAtomValue(serverEnvironment.providersValueAtom(environmentId));
   const update = useAtomCommand(serverEnvironment.updateSettings, "Add Claude account");
-  const [accountNumber] = useState(() => nextClaudeAccountNumber(settings.providerInstances));
-  const [name, setName] = useState(`Claude ${accountNumber}`);
+  const browseHome = useAtomQueryRunner(filesystemEnvironment.browse, {
+    reportFailure: false,
+    reportDefect: false,
+  });
+  const [name, setName] = useState("");
   const [instanceId, setInstanceId] = useState<ProviderInstanceId | null>(null);
   const [pending, setPending] = useState(false);
   const provider = providers?.find((candidate) => candidate.instanceId === instanceId);
   const signedIn = provider?.auth.status === "authenticated";
-  const homePath = `~/.claude_${accountNumber}`;
+  const [homePath, setHomePath] = useState<string | null>(null);
+  const [listingFailed, setListingFailed] = useState(false);
 
   const createAccount = async () => {
-    if (pending || !name.trim() || !readEnvironmentScope(environmentId, AuthProvidersManageScope))
-      return;
+    if (pending || !readEnvironmentScope(environmentId, AuthProvidersManageScope)) return;
     setPending(true);
-    // nextClaudeAccountNumber skips numbers any instance id or home already uses.
+    // A leftover ~/.claude_N keeps an old sign-in that a new login would replace, so skip it.
+    const listing = await browseHome({ environmentId, input: { partialPath: "~/.claude" } });
+    if (listing._tag !== "Success") {
+      setListingFailed(true);
+      setPending(false);
+      return;
+    }
+    const accountNumber = nextClaudeAccountNumber(
+      settings.providerInstances,
+      listing.value.entries.map((entry) => entry.name),
+    );
     const id = ProviderInstanceId.make(`claude_${accountNumber}`);
+    const accountName = name.trim() || `Claude ${accountNumber}`;
+    const accountHome = `~/.claude_${accountNumber}`;
     const result = await update({
       environmentId,
       input: {
@@ -151,17 +142,21 @@ function AddClaudeAccountDialog({
             ...settings.providerInstances,
             [id]: {
               driver: CLAUDE_DRIVER_KIND,
-              displayName: name.trim(),
+              displayName: accountName,
               enabled: true,
               // The pool reads this account's usage to move threads before a limit.
               usageAccess: "allowed",
-              config: { enabled: true, homePath, linkSharedHome: true },
+              config: { enabled: true, homePath: accountHome, linkSharedHome: true },
             },
           },
         },
       },
     });
-    if (result._tag === "Success") setInstanceId(id);
+    if (result._tag === "Success") {
+      setName(accountName);
+      setHomePath(accountHome);
+      setInstanceId(id);
+    }
     setPending(false);
   };
 
@@ -178,7 +173,7 @@ function AddClaudeAccountDialog({
       <WizardPopup size="wide">
         <WizardHeader
           title={instanceId ? name.trim() : gt`Add Claude account`}
-          description={gt`Each account has its own sign-in in ${{ home: homePath }}. Chat history, settings, skills and plugins are shared with ~/.claude. T3 Code reads its usage to pick an account with room.`}
+          description={gt`Each account gets its own folder (${{ home: homePath ?? "~/.claude_N" }}) and sign-in. Chat history, settings, skills and plugins are shared with ~/.claude. T3 Code reads its usage to skip accounts at their limit.`}
         />
         <WizardPanel>
           <div className="grid gap-3">
@@ -222,10 +217,16 @@ function AddClaudeAccountDialog({
                       aria-label={gt`Account name`}
                       value={name}
                       disabled={pending}
+                      placeholder={gt`e.g. Claude 2 or Work`}
                       onChange={(event) => setName(event.target.value)}
                     />
                   }
                 />
+                {listingFailed ? (
+                  <p className="text-xs text-destructive-foreground">
+                    <T>Could not check which ~/.claude_N folders exist. Try again.</T>
+                  </p>
+                ) : null}
               </form>
             )}
           </div>
@@ -240,7 +241,7 @@ function AddClaudeAccountDialog({
               <Button variant="outline" disabled={pending} onClick={onClose}>
                 <T>Cancel</T>
               </Button>
-              <Button type="submit" form="add-claude-account" disabled={pending || !name.trim()}>
+              <Button type="submit" form="add-claude-account" disabled={pending}>
                 {pending ? gt`Adding account…` : gt`Continue`}
               </Button>
             </>
