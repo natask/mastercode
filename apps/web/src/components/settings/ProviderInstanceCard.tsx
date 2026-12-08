@@ -68,6 +68,8 @@ import { ProviderAccentColorPicker } from "./ProviderAccentColorPicker";
 import { RedactedSensitiveText } from "./RedactedSensitiveText";
 import { PROVIDER_PRESENTATION } from "../usage/usageProviders";
 import { UsageAccessReads } from "../usage/UsageAccessReads";
+import { LimitWindows } from "../usage/UsageLimits";
+import { useNowMinute } from "../../hooks/useNowMinute";
 import { SettingResetButton, SettingsRow, SettingsSection } from "./settingsLayout";
 import { AcpSessionManagementSection } from "./AcpSessionManagementSection";
 import { FoldedSettingsSection } from "./FoldedSettingsSection";
@@ -862,6 +864,9 @@ export function ProviderInstanceCard({
     ? getProviderSummary(effectiveProvider, m)
     : { headline: gt({ context: "provider status" })`Disabled`, detail: null };
   const authEmail = liveProvider?.auth.email?.trim();
+  // Each account's limits and resets, so a "Claude (auto)" pool's state is visible here.
+  const usageWindows = enabled ? (liveProvider?.usageLimits?.windows ?? []) : [];
+  const nowMinute = useNowMinute();
   const isAuthenticated = enabled && liveProvider?.auth.status === "authenticated";
   const authLabel =
     enabled && liveProvider?.auth.status === "authenticated"
@@ -1447,6 +1452,20 @@ export function ProviderInstanceCard({
             </div>
           }
         />
+        {usageWindows.length > 0 && liveProvider ? (
+          <SettingsRow
+            title={gt`Usage`}
+            description={
+              <LimitWindows
+                driver={liveProvider.driver}
+                accentColor={instance.accentColor}
+                windows={usageWindows}
+                now={Date.parse(nowMinute)}
+                compact
+              />
+            }
+          />
+        ) : null}
         {readsUsage ? (
           <SettingsRow
             title={gt`Usage access`}

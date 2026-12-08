@@ -59,6 +59,7 @@ interface ChatHeaderProps {
   activeThreadLinkOrigin?: string | null | undefined;
   isServerThread: boolean;
   activeProject: EnvironmentProject | null;
+  activeAccount?: { readonly name: string; readonly auto: boolean } | null | undefined;
   parentThreadLink: { threadId: ThreadId; title: string } | null;
   onOpenThread: (threadId: ThreadId) => void;
   rightPanelOpen: boolean;
@@ -84,6 +85,7 @@ export const ChatHeader = memo(function ChatHeader({
   activeThreadLinkOrigin,
   isServerThread,
   activeProject,
+  activeAccount,
   parentThreadLink,
   onOpenThread,
   rightPanelOpen,
@@ -408,6 +410,20 @@ export const ChatHeader = memo(function ChatHeader({
               <WorkspaceBreadcrumbText>{activeThreadTitle}</WorkspaceBreadcrumbText>
             </SharedTooltipTrigger>
           )}
+          {renamingTitle === null && activeAccount ? (
+            <SharedTooltipTrigger
+              render={<Badge variant="outline" size="sm" />}
+              label={
+                activeAccount.auto
+                  ? gt`Claude (auto) picks an account with room for each turn.`
+                  : gt`This thread stays on this Claude account. Pick Claude (auto) to switch accounts at a usage limit.`
+              }
+            >
+              {activeAccount.auto
+                ? gt`${{ account: activeAccount.name }} · auto`
+                : activeAccount.name}
+            </SharedTooltipTrigger>
+          ) : null}
           {renamingTitle === null && activeThreadLinkOrigin ? (
             <SharedTooltipTrigger
               render={<Badge variant="info" size="sm" />}

@@ -1,3 +1,4 @@
+import { CLAUDE_AUTO_INSTANCE_ID, withClaudeAutoEntry } from "../../claudeAutoPicker";
 import type { ModelSelection, ProviderInstanceId, RuntimeMode } from "@t3tools/contracts";
 import { createModelSelection } from "@t3tools/shared/model";
 import { T, useGT, useMessages } from "gt-react";
@@ -292,8 +293,14 @@ export function ComposerModelPicker({
     options?: { focusComposer?: boolean },
   ) => void;
 }) {
+  const claudeAuto = withClaudeAutoEntry(
+    pickerProps.instanceEntries,
+    pickerProps.modelOptionsByInstance,
+    selectedModelSelection,
+  );
   const { instanceEntries, modelOptionsByInstance } = pickerProps;
   const toggleModel = (instanceId: ProviderInstanceId, model: string) => {
+    if (instanceId === CLAUDE_AUTO_INSTANCE_ID) return;
     const current = multipleModelSelections ?? [selectedModelSelection];
     const matchesModel = (selection: ModelSelection) => {
       if (selection.instanceId !== instanceId) return false;
@@ -322,6 +329,13 @@ export function ComposerModelPicker({
   return (
     <ProviderModelPicker
       {...pickerProps}
+      {...(claudeAuto === null
+        ? {}
+        : {
+            instanceEntries: claudeAuto.entries,
+            modelOptionsByInstance: claudeAuto.optionsByInstance,
+            ...(claudeAuto.activeIsAuto ? { activeInstanceId: CLAUDE_AUTO_INSTANCE_ID } : {}),
+          })}
       {...(multipleModelsEnabled
         ? {
             ...(multipleModelSelections !== null

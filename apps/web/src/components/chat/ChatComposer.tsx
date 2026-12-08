@@ -1,3 +1,4 @@
+import { keepAccountPoolOption } from "@t3tools/shared/claudeAccountPool";
 import { copySnapshot } from "./copySnapshot";
 import { VoiceInputSetup } from "./VoiceInputSetup";
 import { useComposerTypingGuard } from "./useComposerTypingGuard";
@@ -3868,11 +3869,16 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
         if (!change) return;
         useComposerDraftStore
           .getState()
-          .setProviderModelOptions(composerDraftTarget, selectedProvider, change.modelOptions, {
-            instanceId: selectedInstanceId,
-            model: selectedModel,
-            persistSticky: true,
-          });
+          .setProviderModelOptions(
+            composerDraftTarget,
+            selectedProvider,
+            keepAccountPoolOption(composerModelOptions?.[selectedInstanceId], change.modelOptions),
+            {
+              instanceId: selectedInstanceId,
+              model: selectedModel,
+              persistSticky: true,
+            },
+          );
         applyThreadModelPick(composerDraftTarget);
         if (change.prompt !== promptRef.current) {
           applyPromptReplacementStable(0, promptRef.current.length, change.prompt, {

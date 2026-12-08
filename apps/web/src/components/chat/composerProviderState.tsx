@@ -1,3 +1,4 @@
+import { CLAUDE_ACCOUNT_POOL_OPTION_ID } from "@t3tools/shared/claudeAccountPool";
 import {
   type ModelCapabilities,
   type ModelSelection,
@@ -77,6 +78,14 @@ function resolveComposerOptionSelections(
   return { caps, selections: withImplicitFastModeDefault(caps, modelOptions) };
 }
 
+function withPoolFlag(
+  dispatch: ReadonlyArray<ProviderOptionSelection> | undefined,
+  modelOptions: ReadonlyArray<ProviderOptionSelection> | null | undefined,
+): ReadonlyArray<ProviderOptionSelection> | undefined {
+  const flag = modelOptions?.find((option) => option.id === CLAUDE_ACCOUNT_POOL_OPTION_ID);
+  return flag === undefined ? dispatch : [...(dispatch ?? []), flag];
+}
+
 export function getComposerProviderState(input: ComposerProviderStateInput): ComposerProviderState {
   const {
     provider,
@@ -120,9 +129,10 @@ export function getComposerProviderState(input: ComposerProviderStateInput): Com
   return {
     provider,
     promptEffort,
-    modelOptionsForDispatch: buildExplicitProviderOptionSelectionsFromDescriptors(
-      descriptors,
-      selections,
+    // The "Claude (auto)" flag is T3's own, so no model descriptor carries it.
+    modelOptionsForDispatch: withPoolFlag(
+      buildExplicitProviderOptionSelectionsFromDescriptors(descriptors, selections),
+      modelOptions,
     ),
     ...(ultrathinkActive
       ? {

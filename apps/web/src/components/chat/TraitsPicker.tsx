@@ -1,3 +1,4 @@
+import { keepAccountPoolOption } from "@t3tools/shared/claudeAccountPool";
 import {
   buildTraitsTriggerDisplay,
   getDescriptorStringValue,
@@ -327,7 +328,8 @@ export function useTraitsSelection({
     instanceId && model ? { instanceId, model, options: modelOptions ?? [] } : null;
   const setProviderModelOptions = useComposerDraftStore((store) => store.setProviderModelOptions);
   const resolve = useMessages();
-  const updateModelOptions = (nextOptions: ProviderOptions | undefined) => {
+  const updateModelOptions = (changedOptions: ProviderOptions | undefined) => {
+    const nextOptions = keepAccountPoolOption(modelOptions, changedOptions);
     if ("onModelOptionsChange" in persistence) {
       persistence.onModelOptionsChange(nextOptions);
       return;

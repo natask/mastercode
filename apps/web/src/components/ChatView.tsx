@@ -1,3 +1,4 @@
+import { resolveActiveClaudeAccount } from "../claudeAutoPicker";
 import { m } from "../i18n/messages";
 import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
 import { useGT, useMessages, plural, part as gtPart } from "gt-react";
@@ -3897,6 +3898,11 @@ export default function ChatView(props: ChatViewProps) {
                   : (delegatedFromEnvironment?.label ?? activeThreadShell.linkOrigin.label)
               }
               activeProject={activeProject ?? null}
+              activeAccount={resolveActiveClaudeAccount(
+                providerStatuses,
+                activeRuntime?.providerInstanceId ?? activeThread.modelSelection.instanceId,
+                activeThread.modelSelection,
+              )}
               parentThreadLink={headerParentThreadLink}
               onOpenThread={onOpenRelatedThreadStable}
               rightPanelOpen={inlineRightPanelOwnsTitleBar}

@@ -1,3 +1,5 @@
+import { isAccountPoolSelection, withAccountPool } from "@t3tools/shared/claudeAccountPool";
+import { CLAUDE_AUTO_INSTANCE_ID, resolveClaudeAutoInstance } from "../../claudeAutoPicker";
 import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
 import type { UnifiedSettings } from "@t3tools/contracts";
 import { useMessages } from "gt-react";
@@ -132,11 +134,17 @@ export function useComposerSelection(input: ComposerSelectionInput) {
   );
 
   const onProviderModelSelect = (
-    instanceId: ProviderInstanceId,
+    pickedInstanceId: ProviderInstanceId,
     model: string,
     options?: { focusComposer?: boolean },
   ) => {
     if (!activeThread) return;
+    // "Claude (auto)" selects an account plus the pool flag; picking an account pins it.
+    const pooled = pickedInstanceId === CLAUDE_AUTO_INSTANCE_ID;
+    const instanceId = pooled
+      ? resolveClaudeAutoInstance(providerStatuses, activeThread.modelSelection.instanceId)
+      : pickedInstanceId;
+    if (instanceId === null) return;
     cancelHeldComposerSend(composerTargetKey(composerDraftTarget));
     const entry = providerStatuses.find((snapshot) => snapshot.instanceId === instanceId);
     const resolvedDriverKind = entry?.driver ?? null;
@@ -188,7 +196,8 @@ export function useComposerSelection(input: ComposerSelectionInput) {
       !resolvedModel ||
       (instanceId === shownInstanceId &&
         shownSelection.instanceId === instanceId &&
-        shownSelection.model === resolvedModel)
+        shownSelection.model === resolvedModel &&
+        isAccountPoolSelection(shownSelection) === pooled)
     ) {
       // Re-picking the shown model keeps its options and saves it again if that save failed.
       if (resolvedModel && !isLocalDraftThread) applyThreadModelPick(composerDraftTarget);
@@ -211,10 +220,12 @@ export function useComposerSelection(input: ComposerSelectionInput) {
             )
           ? threadSelection.options
           : undefined;
-    const nextModelSelection: ModelSelection =
+    const nextModelSelection: ModelSelection = withAccountPool(
       pickOptions !== undefined && pickOptions.length > 0
         ? { instanceId, model: resolvedModel, options: [...pickOptions] }
-        : { instanceId, model: resolvedModel };
+        : { instanceId, model: resolvedModel },
+      pooled,
+    );
     const modelChangeBlockReason = getStartedThreadModelChangeBlockReason({
       hasStartedSession: activeRuntime !== null,
       supportsProviderSwitchingViaHandoff,

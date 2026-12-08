@@ -667,11 +667,24 @@ export function ModelSwitchRow(props: {
   readonly environmentId: EnvironmentId;
   readonly modelSwitch: OrchestrationV2ModelSwitch;
 }) {
+  const gt = useGT();
   const providers =
     useAtomValue(serverEnvironment.providersValueAtom(props.environmentId)) ??
     EMPTY_SERVER_PROVIDERS;
   const change = resolveModelSwitchChange(props.modelSwitch, providers);
-  if (change === null) return null;
+  const accountName = (selection: ModelSelection) =>
+    providers.find((candidate) => candidate.instanceId === selection.instanceId)?.displayName ??
+    selection.instanceId;
+  // An account switch keeps the model, so name the accounts ("Claude (auto)" failover).
+  if (change === null) {
+    const { from, to } = props.modelSwitch;
+    if (from.instanceId === to.instanceId) return null;
+    return (
+      <TimelineSystemDivider
+        label={gt`Switched from ${{ from: accountName(from) }} to ${{ to: accountName(to) }}`}
+      />
+    );
+  }
   const describe = (selection: ModelSelection, effort: string | undefined) => {
     const provider = providers.find((candidate) => candidate.instanceId === selection.instanceId);
     const model = provider?.models.find((candidate) => candidate.slug === selection.model);
