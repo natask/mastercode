@@ -8,8 +8,6 @@ import {
   resolveOnboardingProjectId,
 } from "./projectImport.logic";
 
-const now = Date.parse("2026-08-22T12:00:00.000Z");
-
 function candidate(
   path: string,
   overrides: Partial<AgentSessionProjectCandidate> = {},
@@ -32,15 +30,18 @@ const github = (repository: string) => ({
 });
 
 describe("partitionOnboardingProjects", () => {
-  it("keeps projects older than 30 days out of the default selection", () => {
+  it("selects every project with conversations, however old", () => {
     const recent = candidate("/projects/recent");
     const older = candidate("/projects/older", {
       lastActiveAt: "2026-07-01T12:00:00.000Z",
+      git: null,
+      threadCount: 1,
     });
+    const empty = candidate("/projects/empty", { threadCount: 0 });
 
-    expect(partitionOnboardingProjects([recent, older], now)).toEqual({
-      available: [recent, older],
-      recent: [recent],
+    expect(partitionOnboardingProjects([recent, older, empty])).toEqual({
+      available: [recent, older, empty],
+      recent: [recent, older],
     });
   });
 });

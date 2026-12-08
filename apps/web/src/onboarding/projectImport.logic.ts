@@ -4,25 +4,14 @@ import {
 } from "@t3tools/client-runtime/state/projects";
 import type { AgentSessionProjectCandidate, EnvironmentId, ProjectId } from "@t3tools/contracts";
 
-const RECENT_PROJECT_WINDOW_MS = 30 * 24 * 60 * 60 * 1000;
-const DEFAULT_SELECTION_MIN_THREADS = 3;
-
 /** Treat candidates missing git as repositories for servers predating git scans. */
 export function partitionOnboardingProjects<T extends AgentSessionProjectCandidate>(
   candidates: ReadonlyArray<T>,
-  now = Date.now(),
 ) {
-  const cutoff = now - RECENT_PROJECT_WINDOW_MS;
-
   return {
     available: candidates,
-    recent: candidates.filter((candidate) => {
-      if (candidate.git === null) return false;
-      if (candidate.threadCount < DEFAULT_SELECTION_MIN_THREADS) return false;
-      if (candidate.lastActiveAt === null) return false;
-      const lastActiveAt = Date.parse(candidate.lastActiveAt);
-      return lastActiveAt >= cutoff && lastActiveAt <= now;
-    }),
+    // Fork: pre-select every project that has conversations, however old.
+    recent: candidates.filter((candidate) => candidate.threadCount > 0),
   };
 }
 
