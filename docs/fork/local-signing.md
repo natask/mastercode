@@ -16,7 +16,7 @@ Run this from the repository root:
 scripts/install-mastercode.sh
 ```
 
-It builds the app, signs it with "Master Code Local", installs it to
+It builds the app, signs it with "Personal", installs it to
 /Applications and opens it. Pass `--skip-build` to install the last build. The
 first launch after the switch asks for the password one more time. Choose
 "Always Allow".
@@ -33,7 +33,7 @@ distinguished_name = dn
 x509_extensions = ext
 prompt = no
 [dn]
-CN = Master Code Local
+CN = Personal
 [ext]
 basicConstraints = critical,CA:false
 keyUsage = critical,digitalSignature
@@ -41,9 +41,9 @@ extendedKeyUsage = critical,codeSigning
 EOF
 openssl req -x509 -newkey rsa:2048 -nodes -keyout key.pem -out cert.pem -days 3650 -config cert.cnf
 P=$(openssl rand -hex 12)
-openssl pkcs12 -export -inkey key.pem -in cert.pem -name "Master Code Local" -out id.p12 -passout pass:$P
+openssl pkcs12 -export -inkey key.pem -in cert.pem -name "Personal" -out id.p12 -passout pass:$P
 security import id.p12 -k ~/Library/Keychains/login.keychain-db -P "$P" -T /usr/bin/codesign
 rm key.pem id.p12
 ```
 
-Check it with `security find-certificate -c "Master Code Local"`.
+Check it with `security find-certificate -c "Personal"`.

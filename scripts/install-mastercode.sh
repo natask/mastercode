@@ -1,5 +1,5 @@
 #!/bin/sh
-# Build Master Code, sign it with the local "Master Code Local" certificate, and
+# Build Master Code, sign it with the shared local "Personal" certificate, and
 # install it to /Applications.
 #
 # A stable signature keeps the app's identity the same across rebuilds, so macOS
@@ -10,7 +10,7 @@
 set -eu
 
 repo_root=$(cd "$(dirname "$0")/.." && pwd)
-identity="${MASTERCODE_SIGN_IDENTITY:-Master Code Local}"
+identity="${MASTERCODE_SIGN_IDENTITY:-Personal}"
 app_name="Master Code"
 target="/Applications/$app_name.app"
 
