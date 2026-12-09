@@ -893,7 +893,8 @@ function MaintenanceSections(props: {
     key:
       | "enableProviderUpdateChecks"
       | "continueThreadsAfterServerUpdate"
-      | "keepAwakeWhileAgentsWork",
+      | "keepAwakeWhileAgentsWork"
+      | "keepAwakeAlways",
     title: string,
     description: string,
   ) => ReactNode;
@@ -937,6 +938,15 @@ function MaintenanceSections(props: {
           m(
             msg(
               "Stop the computer from sleeping while agents work. Closing a laptop lid still sleeps it.",
+            ),
+          ),
+        )}
+        {props.toggle(
+          "keepAwakeAlways",
+          m(msg("Always keep awake")),
+          m(
+            msg(
+              "Stop the computer from sleeping so this device can always reach it. Closing a laptop lid still sleeps it.",
             ),
           ),
         )}

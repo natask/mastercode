@@ -635,6 +635,9 @@ export function useSettingsRestore(onRestored?: () => void) {
     ...(settings.keepAwakeWhileAgentsWork !== DEFAULT_UNIFIED_SETTINGS.keepAwakeWhileAgentsWork
       ? [gt`Keep awake while agents work`]
       : []),
+    ...(settings.keepAwakeAlways !== DEFAULT_UNIFIED_SETTINGS.keepAwakeAlways
+      ? [gt`Always keep awake`]
+      : []),
     ...(settings.defaultThreadEnvMode !== DEFAULT_UNIFIED_SETTINGS.defaultThreadEnvMode
       ? [gt`New thread mode`]
       : []),
@@ -765,6 +768,7 @@ export function useSettingsRestore(onRestored?: () => void) {
       continueThreadsAfterServerUpdate: DEFAULT_UNIFIED_SETTINGS.continueThreadsAfterServerUpdate,
       backgroundActivity: DEFAULT_UNIFIED_SETTINGS.backgroundActivity,
       keepAwakeWhileAgentsWork: DEFAULT_UNIFIED_SETTINGS.keepAwakeWhileAgentsWork,
+      keepAwakeAlways: DEFAULT_UNIFIED_SETTINGS.keepAwakeAlways,
       backgroundActivityProfile: DEFAULT_UNIFIED_SETTINGS.backgroundActivityProfile,
       automaticGitFetchInterval: DEFAULT_UNIFIED_SETTINGS.automaticGitFetchInterval,
       providerHealthRefreshInterval: DEFAULT_UNIFIED_SETTINGS.providerHealthRefreshInterval,
@@ -2461,6 +2465,30 @@ export function MaintenanceSettingsPanel() {
                 updateSettings({ keepAwakeWhileAgentsWork: Boolean(checked) })
               }
               aria-label={gt`Keep awake while agents work`}
+            />
+          }
+        />
+        <SettingsRow
+          serverScoped
+          settingKeys={["keepAwakeAlways"]}
+          {...setting("keep-awake-always")}
+          description={gt`Stop the computer from going to sleep while Master App runs, so other devices can always reach it. Closing a laptop lid still puts it to sleep.`}
+          resetAction={
+            settings.keepAwakeAlways !== DEFAULT_UNIFIED_SETTINGS.keepAwakeAlways ? (
+              <SettingResetButton
+                ariaLabel={gt`Reset always keep awake to default`}
+                onClick={() =>
+                  updateSettings({ keepAwakeAlways: DEFAULT_UNIFIED_SETTINGS.keepAwakeAlways })
+                }
+              />
+            ) : null
+          }
+          control={
+            <ScopedSwitch
+              settingKeys={["keepAwakeAlways"]}
+              checked={settings.keepAwakeAlways}
+              onCheckedChange={(checked) => updateSettings({ keepAwakeAlways: Boolean(checked) })}
+              aria-label={gt`Always keep awake`}
             />
           }
         />

@@ -3054,6 +3054,8 @@
   "cc219dda86f357ab": "Retoma as threads interrompidas após uma atualização ou reinicialização.",
   "ed2b58aa84b4ca1c": "Manter ativo enquanto os agentes trabalham",
   "6422aaf10e826a7a": "Impede que o computador entre em repouso enquanto os agentes trabalham. Fechar a tampa do notebook ainda o coloca em repouso.",
+  "ab11b671a365eab8": "Manter sempre ativo",
+  "ec8bfe81fdadd789": "Impede que o computador entre em repouso para que este dispositivo sempre consiga acessá-lo. Fechar a tampa de um notebook ainda o coloca em repouso.",
   "b35682794f0edef1": "Conexões",
   "e629567149ce1724": "Conta T3",
   "d29aa6295b2ed960": "entrar",

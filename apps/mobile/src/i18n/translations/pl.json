@@ -3184,6 +3184,8 @@
   "cc219dda86f357ab": "Wznawiaj przerwane wątki po aktualizacji lub ponownym uruchomieniu.",
   "ed2b58aa84b4ca1c": "Nie usypiaj, gdy pracują agenci",
   "6422aaf10e826a7a": "Powstrzymuj komputer przed usypianiem, gdy pracują agenci. Zamknięcie pokrywy laptopa nadal go usypia.",
+  "ab11b671a365eab8": "Zawsze nie usypiaj",
+  "ec8bfe81fdadd789": "Nie pozwala komputerowi przejść w stan uśpienia, aby to urządzenie zawsze mogło się z nim połączyć. Zamknięcie pokrywy laptopa nadal go usypia.",
   "b35682794f0edef1": "Połączenia",
   "e629567149ce1724": "Konto T3",
   "d29aa6295b2ed960": "zaloguj się",
