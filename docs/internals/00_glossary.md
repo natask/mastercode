@@ -13,6 +13,9 @@ Shared vocabulary across Master App. Architecture and lifecycle constraints belo
 | Workspace root | The project's base filesystem directory on the environment.                                       |
 | Worktree       | A separate Git checkout a thread can use instead of the project's main checkout.                  |
 | Thread         | The durable conversation and work history for a project. Survives provider process exits.         |
+| Workstream     | A project whose folder, under the Master home, holds a `workspace.json`. Groups repos and tasks.  |
+| Task           | A folder under a workstream's `tasks/` holding `task.md` and artifacts. Threads link with a tag.  |
+| Inbox          | The project at the Master home's `Inbox/`. Each capture starts one thread there.                  |
 | Turn           | One user-to-agent cycle (a run). Provider work can end before checkpoint and diff work settles.   |
 | T3 home        | The base data directory. Runtime state normally lives under its `userdata` directory.             |
 

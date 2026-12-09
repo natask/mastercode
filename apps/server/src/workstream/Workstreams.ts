@@ -46,7 +46,7 @@ import * as ServerSettings from "../serverSettings.ts";
 const MAX_NAME_ATTEMPTS = 100;
 
 /** `MASTER_HOME` moves the folder, so dev servers and tests never touch the real one. */
-export const resolveMasterHome = (path: Path.Path): string => {
+const resolveMasterHome = (path: Path.Path): string => {
   const configured = process.env.MASTER_HOME?.trim();
   return configured ? path.resolve(configured) : path.join(NodeOS.homedir(), "Master");
 };
