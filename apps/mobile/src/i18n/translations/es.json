@@ -2604,7 +2604,7 @@
   "27c4ea0622dd8d08": "Aún no hay entornos conectados.",
   "20fb17df3ae85930": "Toca + para añadir una.",
   "30744965b7824336": "Desactivado",
-  "a0027242afc82925": "Los agentes no envían comentarios al equipo de T3.",
+  "c8e99b7bc020d7f5": "Los agentes no envían comentarios al equipo de Master App.",
   "67b629d0f2dcabdb": "Cuando lo pida",
   "0c642bfe7530bfda": "Cuando lo pides, ves un breve informe y lo envías si lo apruebas.",
   "7649181bd2173f19": "Automático",
@@ -2616,8 +2616,8 @@
   "1c1929d5704758d3": "Entornos vinculados",
   "c7bf5f50c9f01bd4": "Permite que los agentes de una máquina trabajen en tus otras máquinas, y los de ellas en esta. Actívalo en cada máquina. Mientras esté desactivado, no se inicia nada nuevo a través de un vínculo; las tareas en curso terminan.",
   "eaa192350a5a77de": "Checkout rápido de worktrees",
-  "852caba091be79ab": "En un Mac, clona los nuevos worktrees desde un checkout en caché en la carpeta de inicio de T3 en lugar de escribir cada archivo. Usa el checkout normal de Git cuando no puede. Al desactivarlo se elimina la caché.",
-  "6bcab932555ed08c": "Los informes se envían al equipo de T3. Los que solicitas se te muestran primero en una tarjeta, con un resumen de los turnos recientes. Activa «Incluir la conversación» ahí para añadir los mensajes de los turnos de los que trata el informe.",
+  "7a7f8df590f9516f": "En un Mac, clona los nuevos worktrees desde un checkout en caché en la carpeta de inicio de Master App en lugar de escribir cada archivo. Usa el checkout normal de Git cuando no puede. Al desactivarlo se elimina la caché.",
+  "1fcd3f43aaafae06": "Los informes se envían al equipo de Master App. Los que solicitas se te muestran primero en una tarjeta, con un resumen de los turnos recientes. Activa «Incluir la conversación» ahí para añadir los mensajes de los turnos de los que trata el informe.",
   "e16a9dad2a2b646f": "Conecta un entorno para probar sus betas.",
   "115808deb6cce3ae": "Beta: Comentarios de agentes",
   "0679c5c182b11ff5": ["Beta: Comentarios de agentes · ", ["label"]],
@@ -3675,8 +3675,8 @@
   "334d39ccc4da3883": "Introducir valores de forma segura",
   "60bdf5a1798475b3": "Introducir de forma segura",
   "11635de46626cc0f": "Rechazar",
-  "40a7e6fe2f6fce24": "Comentarios para el equipo de T3",
-  "04c01f2b2fd9f85e": "¿Enviar este informe al equipo de T3?",
+  "36008bc7d44dab04": "Comentarios para el equipo de Master App",
+  "4b5b79aa5b7da2d0": "¿Enviar este informe al equipo de Master App?",
   "b8cf226928423636": "Esto es todo lo que sale de tu máquina. No se envía nada hasta que toques Enviar.",
   "840a2c62208b6191": "Incluir la conversación",
   "3edaf4f782a485b3": "Solo quien pueda ejecutar agentes en esta máquina puede enviarlo o rechazarlo.",
@@ -7811,7 +7811,7 @@
   "805d4132c9755233": "No se han comprobado las versiones. Vuelve a conectar el host y comprueba las versiones.",
   "ee8f10f9673d9aa2": "Actualización pendiente. Las herramientas requeridas se instalarán automáticamente la próxima vez que se usen. El host necesita acceso a la red; no se usa una instalación anterior como alternativa.",
   "97ecf466ac79272d": "Las herramientas requeridas se instalan automáticamente cuando hacen falta. Comprobar las versiones no instala ni inicia nada.",
-  "6f99299bcc321604": "El servidor T3 de este entorno elige las versiones de las herramientas del dispositivo para sí mismo y sus hosts SSH. Actualiza ese servidor para recibir versiones más recientes; actualizar solo el navegador o la app móvil no actualiza un servidor remoto.",
+  "6cae5d674b976931": "El servidor Master App de este entorno elige las versiones de las herramientas del dispositivo para sí mismo y sus hosts SSH. Actualiza ese servidor para recibir versiones más recientes; actualizar solo el navegador o la app móvil no actualiza un servidor remoto.",
   "eb6ece736b73c30b": "No hay ningún firmante DPoP disponible para autorizar la solicitud al entorno.",
   "1cc3606699b32265": "No se pudo crear la prueba de autorización de la solicitud al entorno.",
   "b99d23b1147d1483": "No hay ningún servicio de autorización del relay disponible para la solicitud al entorno.",
@@ -9083,87 +9083,87 @@
       }
     ]
   ],
-  "f07ed192005ff2e7": [
+  "62a41f94fe6f4599": [
     [
       "status",
       "select",
       {
-        "completed": "Creó hilos de T3",
-        "declined": "Se rechazó crear hilos de T3",
-        "failed": "No se pudo crear hilos de T3",
-        "inProgress": "Creando hilos de T3",
-        "other": "Creando hilos de T3",
-        "stopped": "Se dejó de crear hilos de T3"
+        "completed": "Creó hilos de Master App",
+        "declined": "Se rechazó crear hilos de Master App",
+        "failed": "No se pudo crear hilos de Master App",
+        "inProgress": "Creando hilos de Master App",
+        "other": "Creando hilos de Master App",
+        "stopped": "Se dejó de crear hilos de Master App"
       }
     ]
   ],
-  "8cba2374c6af2325": [
+  "526597f9897d595e": [
     [
       "status",
       "select",
       {
-        "completed": "Inició un hilo de T3",
-        "declined": "Se rechazó iniciar un hilo de T3",
-        "failed": "No se pudo iniciar un hilo de T3",
-        "inProgress": "Iniciando un hilo de T3",
-        "other": "Iniciando un hilo de T3",
-        "stopped": "Se dejó de iniciar un hilo de T3"
+        "completed": "Inició un hilo de Master App",
+        "declined": "Se rechazó iniciar un hilo de Master App",
+        "failed": "No se pudo iniciar un hilo de Master App",
+        "inProgress": "Iniciando un hilo de Master App",
+        "other": "Iniciando un hilo de Master App",
+        "stopped": "Se dejó de iniciar un hilo de Master App"
       }
     ]
   ],
-  "7143e444132a8d5a": [
+  "724390bccf5e1d89": [
     [
       "status",
       "select",
       {
-        "completed": "Listó hilos de T3",
-        "declined": "Se rechazó listar hilos de T3",
-        "failed": "No se pudo listar hilos de T3",
-        "inProgress": "Listando hilos de T3",
-        "other": "Listando hilos de T3",
-        "stopped": "Se dejó de listar hilos de T3"
+        "completed": "Listó hilos de Master App",
+        "declined": "Se rechazó listar hilos de Master App",
+        "failed": "No se pudo listar hilos de Master App",
+        "inProgress": "Listando hilos de Master App",
+        "other": "Listando hilos de Master App",
+        "stopped": "Se dejó de listar hilos de Master App"
       }
     ]
   ],
-  "9361a5a94ab1a281": [
+  "06e1209a0532daa0": [
     [
       "status",
       "select",
       {
-        "completed": "Leyó un hilo de T3",
-        "declined": "Se rechazó leer un hilo de T3",
-        "failed": "No se pudo leer un hilo de T3",
-        "inProgress": "Leyendo un hilo de T3",
-        "other": "Leyendo un hilo de T3",
-        "stopped": "Se dejó de leer un hilo de T3"
+        "completed": "Leyó un hilo de Master App",
+        "declined": "Se rechazó leer un hilo de Master App",
+        "failed": "No se pudo leer un hilo de Master App",
+        "inProgress": "Leyendo un hilo de Master App",
+        "other": "Leyendo un hilo de Master App",
+        "stopped": "Se dejó de leer un hilo de Master App"
       }
     ]
   ],
-  "6a0a61799496d235": [
+  "c979906a09bf7079": [
     [
       "status",
       "select",
       {
-        "completed": "Envió a un hilo de T3",
-        "declined": "Se rechazó enviar a un hilo de T3",
-        "failed": "No se pudo enviar a un hilo de T3",
-        "inProgress": "Enviando a un hilo de T3",
-        "other": "Enviando a un hilo de T3",
-        "stopped": "Se dejó de enviar a un hilo de T3"
+        "completed": "Envió a un hilo de Master App",
+        "declined": "Se rechazó enviar a un hilo de Master App",
+        "failed": "No se pudo enviar a un hilo de Master App",
+        "inProgress": "Enviando a un hilo de Master App",
+        "other": "Enviando a un hilo de Master App",
+        "stopped": "Se dejó de enviar a un hilo de Master App"
       }
     ]
   ],
-  "3632732db1ce1416": [
+  "9a246c7514163ba6": [
     [
       "status",
       "select",
       {
-        "completed": "Esperó a un hilo de T3",
-        "declined": "Se rechazó esperar a un hilo de T3",
-        "failed": "No se pudo esperar a un hilo de T3",
-        "inProgress": "Esperando a un hilo de T3",
-        "other": "Esperando a un hilo de T3",
-        "stopped": "Se dejó de esperar a un hilo de T3"
+        "completed": "Esperó a un hilo de Master App",
+        "declined": "Se rechazó esperar a un hilo de Master App",
+        "failed": "No se pudo esperar a un hilo de Master App",
+        "inProgress": "Esperando a un hilo de Master App",
+        "other": "Esperando a un hilo de Master App",
+        "stopped": "Se dejó de esperar a un hilo de Master App"
       }
     ]
   ],
@@ -9195,17 +9195,17 @@
       }
     ]
   ],
-  "0f51af35ebc9e0b0": [
+  "6f10a343e0cb876f": [
     [
       "status",
       "select",
       {
-        "completed": "Solicitó interrumpir un hilo de T3",
-        "declined": "Se rechazó interrumpir un hilo de T3",
-        "failed": "No se pudo interrumpir un hilo de T3",
-        "inProgress": "Interrumpiendo un hilo de T3",
-        "other": "Interrumpiendo un hilo de T3",
-        "stopped": "Se dejó de interrumpir un hilo de T3"
+        "completed": "Solicitó interrumpir un hilo de Master App",
+        "declined": "Se rechazó interrumpir un hilo de Master App",
+        "failed": "No se pudo interrumpir un hilo de Master App",
+        "inProgress": "Interrumpiendo un hilo de Master App",
+        "other": "Interrumpiendo un hilo de Master App",
+        "stopped": "Se dejó de interrumpir un hilo de Master App"
       }
     ]
   ],
@@ -9853,17 +9853,17 @@
       }
     ]
   ],
-  "8b317df13b514c87": [
+  "082202f9c2cdbd15": [
     [
       "status",
       "select",
       {
-        "completed": "Actualizó los metadatos del hilo de T3",
-        "declined": "Se rechazó actualizar los metadatos del hilo de T3",
-        "failed": "No se pudo actualizar los metadatos del hilo de T3",
-        "inProgress": "Actualizando los metadatos del hilo de T3",
-        "other": "Actualizando los metadatos del hilo de T3",
-        "stopped": "Se dejó de actualizar los metadatos del hilo de T3"
+        "completed": "Actualizó los metadatos del hilo de Master App",
+        "declined": "Se rechazó actualizar los metadatos del hilo de Master App",
+        "failed": "No se pudo actualizar los metadatos del hilo de Master App",
+        "inProgress": "Actualizando los metadatos del hilo de Master App",
+        "other": "Actualizando los metadatos del hilo de Master App",
+        "stopped": "Se dejó de actualizar los metadatos del hilo de Master App"
       }
     ]
   ],
@@ -10345,10 +10345,10 @@
   "8d1fc83e061b120e": "Este enlace apunta a una pull request que Master App no puede leer.",
   "7e2a2a42f64ae9aa": "Este enlace no tiene prompt.",
   "270f2ad565077ce7": "Este enlace apunta a un repositorio que Master App no puede leer.",
-  "f6dd82054d2c8b75": [
+  "7695fa7eeff59de6": [
     "Cuando te detengas, ",
     ["environment"],
-    " envía la grabación a OpenRouter. OpenRouter elige quién ejecuta tu modelo. T3 solicita retención de datos cero; tu cuenta de OpenRouter puede permitir la retención por seguridad."
+    " envía la grabación a OpenRouter. OpenRouter elige quién ejecuta tu modelo. Master App solicita retención de datos cero; tu cuenta de OpenRouter puede permitir la retención por seguridad."
   ],
   "3dddfb8a85fbfab9": [
     "Cuando te detengas, ",
@@ -10393,15 +10393,15 @@
   "40c8e225eed10ca7": "Actualizar una tarea programada",
   "0e50139ae52e8574": "Eliminar una tarea programada",
   "426e688beafeafb5": "Pedir un secreto",
-  "65c6ae1b8c479bd9": "Crear hilos de T3",
-  "0bf893cf81f4d690": "Iniciar un hilo de T3",
-  "991645bf3b64de7e": "Listar hilos de T3",
-  "fd3ad10da61be23e": "Leer un hilo de T3",
-  "a4ec28193a956093": "Enviar a un hilo de T3",
-  "aff5dac41c1f2c66": "Esperar a un hilo de T3",
+  "34fd3041fa0ebe3a": "Crear hilos de Master App",
+  "a0c80b3cfecd1c39": "Iniciar un hilo de Master App",
+  "f427d9b310a31a1c": "Listar hilos de Master App",
+  "da743ada5139f3ca": "Leer un hilo de Master App",
+  "a1acd8c84d09aaa5": "Enviar a un hilo de Master App",
+  "e91ea03488c0de45": "Esperar a un hilo de Master App",
   "6c0f36e93d8e8707": "Detener un flujo de trabajo",
   "ad9eee7524568002": "Actualizar esperas en segundo plano",
-  "19b48fcc52328f1a": "Interrumpir un hilo de T3",
+  "fb1cd94447c36578": "Interrumpir un hilo de Master App",
   "c2df5bdda884d8bc": "Traspasar el hilo a un worktree de git",
   "d27ed5407327d529": "Obtener el estado del worktree del hilo",
   "fc504215ae399b8d": "Obtener el estado del navegador de vista previa",
@@ -10448,7 +10448,7 @@
   "b8f026420851a65e": "Buscar en el contenido de los hilos",
   "5f92fd5ae0997594": "Leer las transferencias de hilos",
   "51dba0dc3fafe4af": "Organizar un hilo",
-  "aabc7679b1936396": "Actualizar los metadatos del hilo de T3",
+  "d98bfbb47c167cdc": "Actualizar los metadatos del hilo de Master App",
   "bfe15d7f26aa7012": "Listar ramas del espacio de trabajo",
   "509b376752a0aaac": "Listar pestañas de vista previa",
   "289a225a6b746ff3": "Cerrar una pestaña de vista previa",
@@ -12519,7 +12519,7 @@
   "c8c52fccfab3ed12": "Días de inactividad",
   "bd1801b4c1402c9f": "Los valores predeterminados de resolución automática difieren",
   "a39859173ceced06": "Agrupa los hilos activos y en seguimiento en la sección En curso. Vuelven arriba de la lista cuando te necesitan. Mientras esté activado, los hilos activos se ordenan por tiempo y no se pueden mover.",
-  "3a260203f2c67208": "Los informes se envían al equipo de T3. Los que solicitas se te muestran primero en una tarjeta, con un resumen de los turnos recientes. Activa «Incluir la conversación» ahí para añadir los mensajes de los turnos de los que trata el informe.",
+  "3172d4bfe58ea712": "Los informes se envían al equipo de Master App. Los que solicitas se te muestran primero en una tarjeta, con un resumen de los turnos recientes. Activa «Incluir la conversación» ahí para añadir los mensajes de los turnos de los que trata el informe.",
   "dd96626316161779": ["¿Descargar ", ["model"], "?"],
   "99efdf5c165f63db": [
     ["environment"],
@@ -12687,7 +12687,7 @@
   ],
   "cd33167e7c49cac0": "Esta acción necesita un hilo guardado.",
   "bd011a70a5d3a000": "No se pudo hacer pull",
-  "4e0710d19dfc2e7e": "¿Enviar este informe al equipo de T3?",
+  "3212bb720956c182": "¿Enviar este informe al equipo de Master App?",
   "bddfc683c21e1362": "Esto es todo lo que sale de tu máquina. No se envía nada hasta que toques Enviar.",
   "bf19826f81484328": "Incluir la conversación",
   "ddb7e6f8ce99e657": "Solo quien pueda ejecutar agentes en esta máquina puede enviarlo o rechazarlo.",

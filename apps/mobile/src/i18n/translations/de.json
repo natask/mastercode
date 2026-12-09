@@ -2574,7 +2574,7 @@
   "27c4ea0622dd8d08": "Noch keine Umgebungen verbunden.",
   "20fb17df3ae85930": "Tippe auf +, um eine hinzuzufügen.",
   "30744965b7824336": "Aus",
-  "a0027242afc82925": "Agenten senden kein Feedback an das T3-Team.",
+  "c8e99b7bc020d7f5": "Agenten senden kein Feedback an das Master-App-Team.",
   "67b629d0f2dcabdb": "Wenn ich darum bitte",
   "0c642bfe7530bfda": "Wenn du darum bittest, siehst du einen kurzen Bericht und sendest ihn, wenn du zustimmst.",
   "7649181bd2173f19": "Automatisch",
@@ -2586,8 +2586,8 @@
   "1c1929d5704758d3": "Verknüpfte Umgebungen",
   "c7bf5f50c9f01bd4": "Lass Agenten auf einem Rechner auf deinen anderen Rechnern arbeiten und deren Agenten auf ihm. Schalte es für jeden Rechner ein. Solange es aus ist, startet nichts Neues über eine Verknüpfung; laufende Aufgaben werden beendet.",
   "eaa192350a5a77de": "Schneller Worktree-Checkout",
-  "852caba091be79ab": "Auf einem Mac neue Worktrees aus einem im T3-Home-Ordner zwischengespeicherten Checkout klonen, statt jede Datei zu schreiben. Verwendet den normalen Git-Checkout, wenn das nicht geht. Beim Ausschalten wird der Cache gelöscht.",
-  "6bcab932555ed08c": "Berichte gehen an das T3-Team. Ein von dir angeforderter Bericht wird dir zuerst in einer Karte mit einer Übersicht der letzten Runden angezeigt. Aktiviere dort „Unterhaltung mitsenden“, um die Nachrichten der Runden hinzuzufügen, um die es im Bericht geht.",
+  "7a7f8df590f9516f": "Auf einem Mac neue Worktrees aus einem im Master-App-Home-Ordner zwischengespeicherten Checkout klonen, statt jede Datei zu schreiben. Verwendet den normalen Git-Checkout, wenn das nicht geht. Beim Ausschalten wird der Cache gelöscht.",
+  "1fcd3f43aaafae06": "Berichte gehen an das Master-App-Team. Ein von dir angeforderter Bericht wird dir zuerst in einer Karte mit einer Übersicht der letzten Runden angezeigt. Aktiviere dort „Unterhaltung mitsenden“, um die Nachrichten der Runden hinzuzufügen, um die es im Bericht geht.",
   "e16a9dad2a2b646f": "Verbinde eine Umgebung, um ihre Betas auszuprobieren.",
   "115808deb6cce3ae": "Beta: Agenten-Feedback",
   "0679c5c182b11ff5": ["Beta: Agenten-Feedback · ", ["label"]],
@@ -3650,8 +3650,8 @@
   "334d39ccc4da3883": "Werte sicher eingeben",
   "60bdf5a1798475b3": "Sicher eingeben",
   "11635de46626cc0f": "Ablehnen",
-  "40a7e6fe2f6fce24": "Feedback für das T3-Team",
-  "04c01f2b2fd9f85e": "Diesen Bericht an das T3-Team senden?",
+  "36008bc7d44dab04": "Feedback für das Master-App-Team",
+  "4b5b79aa5b7da2d0": "Diesen Bericht an das Master-App-Team senden?",
   "b8cf226928423636": "Das ist alles, was deinen Rechner verlässt. Erst wenn du auf Senden tippst, wird etwas gesendet.",
   "840a2c62208b6191": "Unterhaltung mitsenden",
   "3edaf4f782a485b3": "Nur wer auf diesem Rechner Agenten ausführen kann, kann den Bericht senden oder ablehnen.",
@@ -7826,7 +7826,7 @@
   "805d4132c9755233": "Die Versionen wurden nicht geprüft. Verbinde den Host neu und prüfe die Versionen.",
   "ee8f10f9673d9aa2": "Update ausstehend. Die erforderlichen Tools werden bei der nächsten Verwendung automatisch installiert. Der Host braucht Netzwerkzugriff; eine ältere Installation wird nicht als Ersatz verwendet.",
   "97ecf466ac79272d": "Erforderliche Tools werden bei Bedarf automatisch installiert. Das Prüfen der Versionen installiert oder startet nichts.",
-  "6f99299bcc321604": "Der T3-Server dieser Umgebung wählt die Versionen der Geräte-Tools für sich und seine SSH-Hosts selbst. Aktualisiere diesen Server, um neuere Tool-Versionen zu erhalten; ein Update nur deines Browsers oder der mobilen App aktualisiert keinen Remote-Server.",
+  "6cae5d674b976931": "Der Master-App-Server dieser Umgebung wählt die Versionen der Geräte-Tools für sich und seine SSH-Hosts selbst. Aktualisiere diesen Server, um neuere Tool-Versionen zu erhalten; ein Update nur deines Browsers oder der mobilen App aktualisiert keinen Remote-Server.",
   "eb6ece736b73c30b": "Kein DPoP-Signierer verfügbar, um die Anfrage an die Umgebung zu autorisieren.",
   "1cc3606699b32265": "Der Autorisierungsnachweis für die Anfrage an die Umgebung konnte nicht erstellt werden.",
   "b99d23b1147d1483": "Kein Relay-Autorisierungsdienst für die Anfrage an die Umgebung verfügbar.",
@@ -9118,87 +9118,87 @@
       }
     ]
   ],
-  "f07ed192005ff2e7": [
+  "62a41f94fe6f4599": [
     [
       "status",
       "select",
       {
-        "completed": "T3-Threads erstellt",
-        "declined": "Erstellen von T3-Threads abgelehnt",
-        "failed": "T3-Threads konnten nicht erstellt werden",
-        "inProgress": "T3-Threads werden erstellt",
-        "other": "T3-Threads werden erstellt",
-        "stopped": "Erstellen von T3-Threads abgebrochen"
+        "completed": "Master-App-Threads erstellt",
+        "declined": "Erstellen von Master-App-Threads abgelehnt",
+        "failed": "Master-App-Threads konnten nicht erstellt werden",
+        "inProgress": "Master-App-Threads werden erstellt",
+        "other": "Master-App-Threads werden erstellt",
+        "stopped": "Erstellen von Master-App-Threads abgebrochen"
       }
     ]
   ],
-  "8cba2374c6af2325": [
+  "526597f9897d595e": [
     [
       "status",
       "select",
       {
-        "completed": "T3-Thread gestartet",
-        "declined": "Starten eines T3-Threads abgelehnt",
-        "failed": "T3-Thread konnte nicht gestartet werden",
-        "inProgress": "T3-Thread wird gestartet",
-        "other": "T3-Thread wird gestartet",
-        "stopped": "Starten eines T3-Threads abgebrochen"
+        "completed": "Master-App-Thread gestartet",
+        "declined": "Starten eines Master-App-Threads abgelehnt",
+        "failed": "Master-App-Thread konnte nicht gestartet werden",
+        "inProgress": "Master-App-Thread wird gestartet",
+        "other": "Master-App-Thread wird gestartet",
+        "stopped": "Starten eines Master-App-Threads abgebrochen"
       }
     ]
   ],
-  "7143e444132a8d5a": [
+  "724390bccf5e1d89": [
     [
       "status",
       "select",
       {
-        "completed": "T3-Threads aufgelistet",
-        "declined": "Auflisten von T3-Threads abgelehnt",
-        "failed": "T3-Threads konnten nicht aufgelistet werden",
-        "inProgress": "T3-Threads werden aufgelistet",
-        "other": "T3-Threads werden aufgelistet",
-        "stopped": "Auflisten von T3-Threads abgebrochen"
+        "completed": "Master-App-Threads aufgelistet",
+        "declined": "Auflisten von Master-App-Threads abgelehnt",
+        "failed": "Master-App-Threads konnten nicht aufgelistet werden",
+        "inProgress": "Master-App-Threads werden aufgelistet",
+        "other": "Master-App-Threads werden aufgelistet",
+        "stopped": "Auflisten von Master-App-Threads abgebrochen"
       }
     ]
   ],
-  "9361a5a94ab1a281": [
+  "06e1209a0532daa0": [
     [
       "status",
       "select",
       {
-        "completed": "T3-Thread gelesen",
-        "declined": "Lesen eines T3-Threads abgelehnt",
-        "failed": "T3-Thread konnte nicht gelesen werden",
-        "inProgress": "T3-Thread wird gelesen",
-        "other": "T3-Thread wird gelesen",
-        "stopped": "Lesen eines T3-Threads abgebrochen"
+        "completed": "Master-App-Thread gelesen",
+        "declined": "Lesen eines Master-App-Threads abgelehnt",
+        "failed": "Master-App-Thread konnte nicht gelesen werden",
+        "inProgress": "Master-App-Thread wird gelesen",
+        "other": "Master-App-Thread wird gelesen",
+        "stopped": "Lesen eines Master-App-Threads abgebrochen"
       }
     ]
   ],
-  "6a0a61799496d235": [
+  "c979906a09bf7079": [
     [
       "status",
       "select",
       {
-        "completed": "An einen T3-Thread gesendet",
-        "declined": "Senden an einen T3-Thread abgelehnt",
-        "failed": "Senden an einen T3-Thread fehlgeschlagen",
-        "inProgress": "Wird an einen T3-Thread gesendet",
-        "other": "Wird an einen T3-Thread gesendet",
-        "stopped": "Senden an einen T3-Thread abgebrochen"
+        "completed": "An einen Master-App-Thread gesendet",
+        "declined": "Senden an einen Master-App-Thread abgelehnt",
+        "failed": "Senden an einen Master-App-Thread fehlgeschlagen",
+        "inProgress": "Wird an einen Master-App-Thread gesendet",
+        "other": "Wird an einen Master-App-Thread gesendet",
+        "stopped": "Senden an einen Master-App-Thread abgebrochen"
       }
     ]
   ],
-  "3632732db1ce1416": [
+  "9a246c7514163ba6": [
     [
       "status",
       "select",
       {
-        "completed": "Auf einen T3-Thread gewartet",
-        "declined": "Warten auf einen T3-Thread abgelehnt",
-        "failed": "Warten auf einen T3-Thread fehlgeschlagen",
-        "inProgress": "Wartet auf einen T3-Thread",
-        "other": "Wartet auf einen T3-Thread",
-        "stopped": "Warten auf einen T3-Thread abgebrochen"
+        "completed": "Auf einen Master-App-Thread gewartet",
+        "declined": "Warten auf einen Master-App-Thread abgelehnt",
+        "failed": "Warten auf einen Master-App-Thread fehlgeschlagen",
+        "inProgress": "Wartet auf einen Master-App-Thread",
+        "other": "Wartet auf einen Master-App-Thread",
+        "stopped": "Warten auf einen Master-App-Thread abgebrochen"
       }
     ]
   ],
@@ -9230,17 +9230,17 @@
       }
     ]
   ],
-  "0f51af35ebc9e0b0": [
+  "6f10a343e0cb876f": [
     [
       "status",
       "select",
       {
-        "completed": "Unterbrechung eines T3-Threads angefordert",
-        "declined": "Unterbrechen eines T3-Threads abgelehnt",
-        "failed": "T3-Thread konnte nicht unterbrochen werden",
-        "inProgress": "T3-Thread wird unterbrochen",
-        "other": "T3-Thread wird unterbrochen",
-        "stopped": "Unterbrechen eines T3-Threads abgebrochen"
+        "completed": "Unterbrechung eines Master-App-Threads angefordert",
+        "declined": "Unterbrechen eines Master-App-Threads abgelehnt",
+        "failed": "Master-App-Thread konnte nicht unterbrochen werden",
+        "inProgress": "Master-App-Thread wird unterbrochen",
+        "other": "Master-App-Thread wird unterbrochen",
+        "stopped": "Unterbrechen eines Master-App-Threads abgebrochen"
       }
     ]
   ],
@@ -9888,17 +9888,17 @@
       }
     ]
   ],
-  "8b317df13b514c87": [
+  "082202f9c2cdbd15": [
     [
       "status",
       "select",
       {
-        "completed": "Metadaten des T3-Threads aktualisiert",
-        "declined": "Aktualisieren der Metadaten des T3-Threads abgelehnt",
-        "failed": "Metadaten des T3-Threads konnten nicht aktualisiert werden",
-        "inProgress": "Metadaten des T3-Threads werden aktualisiert",
-        "other": "Metadaten des T3-Threads werden aktualisiert",
-        "stopped": "Aktualisieren der Metadaten des T3-Threads abgebrochen"
+        "completed": "Metadaten des Master-App-Threads aktualisiert",
+        "declined": "Aktualisieren der Metadaten des Master-App-Threads abgelehnt",
+        "failed": "Metadaten des Master-App-Threads konnten nicht aktualisiert werden",
+        "inProgress": "Metadaten des Master-App-Threads werden aktualisiert",
+        "other": "Metadaten des Master-App-Threads werden aktualisiert",
+        "stopped": "Aktualisieren der Metadaten des Master-App-Threads abgebrochen"
       }
     ]
   ],
@@ -10380,10 +10380,10 @@
   "8d1fc83e061b120e": "Dieser Link verweist auf einen Pull Request, den Master App nicht lesen kann.",
   "7e2a2a42f64ae9aa": "Dieser Link enthält keinen Prompt.",
   "270f2ad565077ce7": "Dieser Link verweist auf ein Repository, das Master App nicht lesen kann.",
-  "f6dd82054d2c8b75": [
+  "7695fa7eeff59de6": [
     "Wenn du stoppst, sendet ",
     ["environment"],
-    " die Aufnahme an OpenRouter. OpenRouter wählt aus, wer dein Modell ausführt. T3 fordert keine Datenspeicherung an; dein OpenRouter-Konto erlaubt möglicherweise eine Speicherung aus Sicherheitsgründen."
+    " die Aufnahme an OpenRouter. OpenRouter wählt aus, wer dein Modell ausführt. Master App fordert keine Datenspeicherung an; dein OpenRouter-Konto erlaubt möglicherweise eine Speicherung aus Sicherheitsgründen."
   ],
   "3dddfb8a85fbfab9": [
     "Wenn du stoppst, sendet ",
@@ -10428,15 +10428,15 @@
   "40c8e225eed10ca7": "Geplante Aufgabe aktualisieren",
   "0e50139ae52e8574": "Geplante Aufgabe löschen",
   "426e688beafeafb5": "Nach einem Geheimnis fragen",
-  "65c6ae1b8c479bd9": "T3-Threads erstellen",
-  "0bf893cf81f4d690": "T3-Thread starten",
-  "991645bf3b64de7e": "T3-Threads auflisten",
-  "fd3ad10da61be23e": "T3-Thread lesen",
-  "a4ec28193a956093": "An einen T3-Thread senden",
-  "aff5dac41c1f2c66": "Auf einen T3-Thread warten",
+  "34fd3041fa0ebe3a": "Master-App-Threads erstellen",
+  "a0c80b3cfecd1c39": "Master-App-Thread starten",
+  "f427d9b310a31a1c": "Master-App-Threads auflisten",
+  "da743ada5139f3ca": "Master-App-Thread lesen",
+  "a1acd8c84d09aaa5": "An einen Master-App-Thread senden",
+  "e91ea03488c0de45": "Auf einen Master-App-Thread warten",
   "6c0f36e93d8e8707": "Workflow stoppen",
   "ad9eee7524568002": "Hintergrund-Wartevorgänge aktualisieren",
-  "19b48fcc52328f1a": "T3-Thread unterbrechen",
+  "fb1cd94447c36578": "Master-App-Thread unterbrechen",
   "c2df5bdda884d8bc": "Thread an einen Git-Worktree übergeben",
   "d27ed5407327d529": "Worktree-Status des Threads abrufen",
   "fc504215ae399b8d": "Status des Vorschaubrowsers abrufen",
@@ -10483,7 +10483,7 @@
   "b8f026420851a65e": "Thread-Inhalte durchsuchen",
   "5f92fd5ae0997594": "Thread-Übertragungen lesen",
   "51dba0dc3fafe4af": "Thread organisieren",
-  "aabc7679b1936396": "Metadaten des T3-Threads aktualisieren",
+  "d98bfbb47c167cdc": "Metadaten des Master-App-Threads aktualisieren",
   "bfe15d7f26aa7012": "Branches des Arbeitsbereichs auflisten",
   "509b376752a0aaac": "Vorschau-Tabs auflisten",
   "289a225a6b746ff3": "Vorschau-Tab schließen",
@@ -12540,7 +12540,7 @@
   "c8c52fccfab3ed12": "Inaktive Tage",
   "bd1801b4c1402c9f": "Standards für automatisches Erledigen unterscheiden sich",
   "a39859173ceced06": "Laufende und überwachende Threads im Bereich „In Arbeit“ bündeln. Sie rücken in der Liste wieder nach oben, sobald sie dich brauchen. Solange das aktiv ist, werden aktive Threads nach Zeit sortiert und können nicht verschoben werden.",
-  "3a260203f2c67208": "Berichte gehen an das T3-Team. Ein von dir angeforderter Bericht wird dir zuerst in einer Karte mit einer Übersicht der letzten Runden angezeigt. Aktiviere dort „Unterhaltung mitsenden“, um die Nachrichten der Runden hinzuzufügen, um die es im Bericht geht.",
+  "3172d4bfe58ea712": "Berichte gehen an das Master-App-Team. Ein von dir angeforderter Bericht wird dir zuerst in einer Karte mit einer Übersicht der letzten Runden angezeigt. Aktiviere dort „Unterhaltung mitsenden“, um die Nachrichten der Runden hinzuzufügen, um die es im Bericht geht.",
   "dd96626316161779": [["model"], " herunterladen?"],
   "99efdf5c165f63db": [
     ["environment"],
@@ -12708,7 +12708,7 @@
   ],
   "cd33167e7c49cac0": "Diese Aktion braucht einen gespeicherten Thread.",
   "bd011a70a5d3a000": "Pullen fehlgeschlagen",
-  "4e0710d19dfc2e7e": "Diesen Bericht an das T3-Team senden?",
+  "3212bb720956c182": "Diesen Bericht an das Master-App-Team senden?",
   "bddfc683c21e1362": "Das ist alles, was deinen Rechner verlässt. Erst wenn du auf Senden tippst, wird etwas gesendet.",
   "bf19826f81484328": "Unterhaltung mitsenden",
   "ddb7e6f8ce99e657": "Nur wer auf diesem Rechner Agenten ausführen kann, kann den Bericht senden oder ablehnen.",

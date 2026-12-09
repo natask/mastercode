@@ -1,6 +1,6 @@
 {
   "2f12aac186faed40": "O Master App não conseguiu iniciar",
-  "eb7a98801da6a8d7": "Este T3 home não está disponível",
+  "98e9100caada7118": "Este Master App home não está disponível",
   "0d4569fb5cff90e0": "Verificando se há uma versão mais recente…",
   "be924a534cb8ecc5": ["A versão ", ["version"], " está disponível. Ela pode conter uma correção."],
   "72dea87608e4858d": ["Atualizar para ", ["version"]],
@@ -39,25 +39,25 @@
   "fd20df8395ac3f8f": "O Master App vai usar o backend do Windows nesta execução e tentar o WSL de novo na próxima vez que o app iniciar.",
   "1d2cdba7f33a334f": "O backend do WSL não pôde iniciar",
   "5fda256b407f52cf": "Usando o backend do Windows para que o Master App possa abrir. Reative o backend do WSL em Configurações > Compartilhamento e acesso quando a distro do WSL for corrigida.",
-  "89dfdf17923afd23": "Outro servidor do Master App, como o serviço em segundo plano, está usando este diretório de dados, ou um serviço em segundo plano mais antigo está configurado para ele. Pare esse servidor ou tente `t3 update`. Se o inicializador mais antigo não conseguir atualizar, execute `t3 service uninstall` e, se quiser, reinstale com `t3 service install` a partir de uma CLI atual. Use `npx t3@latest` se o `t3` estiver ausente ou desatualizado e passe `--base-dir` com o T3 home do serviço em cada comando. Depois, reabra o Master App. Você também pode definir um T3CODE_HOME separado e parear com o servidor em execução.",
-  "fbe55faba6242b25": [
-    "O serviço em segundo plano do Master App está usando este T3 home (PID ",
+  "803357ed2625f5a7": "Outro servidor do Master App, como o serviço em segundo plano, está usando este diretório de dados, ou um serviço em segundo plano mais antigo está configurado para ele. Pare esse servidor ou tente `t3 update`. Se o inicializador mais antigo não conseguir atualizar, execute `t3 service uninstall` e, se quiser, reinstale com `t3 service install` a partir de uma CLI atual. Use `npx t3@latest` se o `t3` estiver ausente ou desatualizado e passe `--base-dir` com o Master App home do serviço em cada comando. Depois, reabra o Master App. Você também pode definir um T3CODE_HOME separado e parear com o servidor em execução.",
+  "c143958feb2ceca9": [
+    "O serviço em segundo plano do Master App está usando este Master App home (PID ",
     ["pid"],
     ", porta ",
     ["port"],
     ", versão ",
     ["version"],
-    "). Pare-o com `t3 service uninstall`, passando `--base-dir` com este T3 home, e reabra o Master App. Você também pode definir um T3CODE_HOME separado e parear com o servidor em execução."
+    "). Pare-o com `t3 service uninstall`, passando `--base-dir` com este Master App home, e reabra o Master App. Você também pode definir um T3CODE_HOME separado e parear com o servidor em execução."
   ],
-  "5fc43482097eec5e": [
-    "O serviço em segundo plano do Master App está usando este T3 home (PID ",
+  "950eb9bca2e9356e": [
+    "O serviço em segundo plano do Master App está usando este Master App home (PID ",
     ["pid"],
     ", porta ",
     ["port"],
-    "). Pare-o com `t3 service uninstall`, passando `--base-dir` com este T3 home, e reabra o Master App. Você também pode definir um T3CODE_HOME separado e parear com o servidor em execução."
+    "). Pare-o com `t3 service uninstall`, passando `--base-dir` com este Master App home, e reabra o Master App. Você também pode definir um T3CODE_HOME separado e parear com o servidor em execução."
   ],
-  "23c77583b4043c21": [
-    "Outro servidor do Master App (por exemplo, `t3 serve` ou um iniciado por SSH) está usando este T3 home (PID ",
+  "3214cd3263dd3ad7": [
+    "Outro servidor do Master App (por exemplo, `t3 serve` ou um iniciado por SSH) está usando este Master App home (PID ",
     ["pid"],
     ", porta ",
     ["port"],
@@ -65,8 +65,8 @@
     ["version"],
     "). Se um app do Master App em outra máquina o iniciou por SSH, esse app o reinicia: remova ou desconecte esse ambiente SSH lá ou feche esse app. Depois, pare o servidor e reabra o Master App. Você também pode definir um T3CODE_HOME separado e parear com o servidor em execução."
   ],
-  "a9d77b651d58ddae": [
-    "Outro servidor do Master App (por exemplo, `t3 serve` ou um iniciado por SSH) está usando este T3 home (PID ",
+  "fb8842de81967d9e": [
+    "Outro servidor do Master App (por exemplo, `t3 serve` ou um iniciado por SSH) está usando este Master App home (PID ",
     ["pid"],
     ", porta ",
     ["port"],

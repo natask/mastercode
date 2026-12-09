@@ -1,6 +1,6 @@
 {
   "2f12aac186faed40": "Master App를 시작하지 못했습니다",
-  "eb7a98801da6a8d7": "이 T3 홈을 사용할 수 없습니다",
+  "98e9100caada7118": "이 Master App 홈을 사용할 수 없습니다",
   "0d4569fb5cff90e0": "새 버전을 확인하는 중…",
   "be924a534cb8ecc5": [
     "버전 ",
@@ -41,25 +41,25 @@
   "fd20df8395ac3f8f": "이번 실행에서는 Master App가 Windows 백엔드를 사용하고, 다음에 앱을 시작할 때 WSL을 다시 시도합니다.",
   "1d2cdba7f33a334f": "WSL 백엔드를 시작할 수 없습니다",
   "5fda256b407f52cf": "Master App를 열 수 있도록 Windows 백엔드로 전환합니다. WSL 배포판을 고친 후 설정 > 공유 및 액세스에서 WSL 백엔드를 다시 켜세요.",
-  "89dfdf17923afd23": "백그라운드 서비스 같은 다른 Master App 서버가 이 데이터 디렉터리를 사용 중이거나, 이 디렉터리에 이전 백그라운드 서비스가 설정되어 있습니다. 해당 서버를 중지하거나 `t3 update`를 실행해 보세요. 이전 실행기를 업데이트할 수 없으면 `t3 service uninstall`을 실행하고, 필요하면 최신 CLI에서 `t3 service install`로 다시 설치하세요. `t3`이 없거나 오래되었으면 `npx t3@latest`를 사용하고, 각 명령에 서비스의 T3 홈과 함께 `--base-dir`을 전달하세요. 그런 다음 Master App를 다시 여세요. 별도의 T3CODE_HOME을 설정하고 실행 중인 서버와 페어링할 수도 있습니다.",
-  "fbe55faba6242b25": [
-    "Master App 백그라운드 서비스가 이 T3 홈을 사용 중입니다(PID ",
+  "803357ed2625f5a7": "백그라운드 서비스 같은 다른 Master App 서버가 이 데이터 디렉터리를 사용 중이거나, 이 디렉터리에 이전 백그라운드 서비스가 설정되어 있습니다. 해당 서버를 중지하거나 `t3 update`를 실행해 보세요. 이전 실행기를 업데이트할 수 없으면 `t3 service uninstall`을 실행하고, 필요하면 최신 CLI에서 `t3 service install`로 다시 설치하세요. `t3`이 없거나 오래되었으면 `npx t3@latest`를 사용하고, 각 명령에 서비스의 Master App 홈과 함께 `--base-dir`을 전달하세요. 그런 다음 Master App를 다시 여세요. 별도의 T3CODE_HOME을 설정하고 실행 중인 서버와 페어링할 수도 있습니다.",
+  "c143958feb2ceca9": [
+    "Master App 백그라운드 서비스가 이 Master App 홈을 사용 중입니다(PID ",
     ["pid"],
     ", 포트 ",
     ["port"],
     ", 버전 ",
     ["version"],
-    "). 이 T3 홈과 함께 `--base-dir`을 전달해 `t3 service uninstall`로 중지한 후 Master App를 다시 여세요. 별도의 T3CODE_HOME을 설정하고 실행 중인 서버와 페어링할 수도 있습니다."
+    "). 이 Master App 홈과 함께 `--base-dir`을 전달해 `t3 service uninstall`로 중지한 후 Master App를 다시 여세요. 별도의 T3CODE_HOME을 설정하고 실행 중인 서버와 페어링할 수도 있습니다."
   ],
-  "5fc43482097eec5e": [
-    "Master App 백그라운드 서비스가 이 T3 홈을 사용 중입니다(PID ",
+  "950eb9bca2e9356e": [
+    "Master App 백그라운드 서비스가 이 Master App 홈을 사용 중입니다(PID ",
     ["pid"],
     ", 포트 ",
     ["port"],
-    "). 이 T3 홈과 함께 `--base-dir`을 전달해 `t3 service uninstall`로 중지한 후 Master App를 다시 여세요. 별도의 T3CODE_HOME을 설정하고 실행 중인 서버와 페어링할 수도 있습니다."
+    "). 이 Master App 홈과 함께 `--base-dir`을 전달해 `t3 service uninstall`로 중지한 후 Master App를 다시 여세요. 별도의 T3CODE_HOME을 설정하고 실행 중인 서버와 페어링할 수도 있습니다."
   ],
-  "23c77583b4043c21": [
-    "다른 Master App 서버(예: `t3 serve` 또는 SSH로 시작한 서버)가 이 T3 홈을 사용 중입니다(PID ",
+  "3214cd3263dd3ad7": [
+    "다른 Master App 서버(예: `t3 serve` 또는 SSH로 시작한 서버)가 이 Master App 홈을 사용 중입니다(PID ",
     ["pid"],
     ", 포트 ",
     ["port"],
@@ -67,8 +67,8 @@
     ["version"],
     "). 다른 머신의 Master App 앱이 SSH로 시작했다면 그 앱이 서버를 다시 시작합니다. 그 앱에서 해당 SSH 환경을 제거하거나 연결을 끊거나, 앱을 종료하세요. 그런 다음 서버를 중지하고 Master App를 다시 여세요. 별도의 T3CODE_HOME을 설정하고 실행 중인 서버와 페어링할 수도 있습니다."
   ],
-  "a9d77b651d58ddae": [
-    "다른 Master App 서버(예: `t3 serve` 또는 SSH로 시작한 서버)가 이 T3 홈을 사용 중입니다(PID ",
+  "fb8842de81967d9e": [
+    "다른 Master App 서버(예: `t3 serve` 또는 SSH로 시작한 서버)가 이 Master App 홈을 사용 중입니다(PID ",
     ["pid"],
     ", 포트 ",
     ["port"],

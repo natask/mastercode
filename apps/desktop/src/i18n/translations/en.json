@@ -1,6 +1,6 @@
 {
   "2f12aac186faed40": "Master App failed to start",
-  "eb7a98801da6a8d7": "This T3 home is unavailable",
+  "98e9100caada7118": "This Master App home is unavailable",
   "0d4569fb5cff90e0": "Checking for a newer version…",
   "be924a534cb8ecc5": ["Version ", ["version"], " is available. It can contain a fix."],
   "72dea87608e4858d": ["Update to ", ["version"]],
@@ -39,25 +39,25 @@
   "fd20df8395ac3f8f": "Master App will use the Windows backend for this launch and retry WSL the next time the app starts.",
   "1d2cdba7f33a334f": "WSL backend couldn't start",
   "5fda256b407f52cf": "Falling back to the Windows backend so Master App can open. Re-enable the WSL backend from Settings > Sharing & access once the WSL distro is fixed.",
-  "89dfdf17923afd23": "Another Master App server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `t3 update`. If the older launcher cannot update, run `t3 service uninstall` and optionally reinstall with `t3 service install` from a current CLI. Use `npx t3@latest` if `t3` is missing or outdated, and pass `--base-dir` with the service's T3 home to each command. Then reopen Master App. You can also set a separate T3CODE_HOME and pair with the running server.",
-  "fbe55faba6242b25": [
-    "The Master App background service is using this T3 home (PID ",
+  "803357ed2625f5a7": "Another Master App server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `t3 update`. If the older launcher cannot update, run `t3 service uninstall` and optionally reinstall with `t3 service install` from a current CLI. Use `npx t3@latest` if `t3` is missing or outdated, and pass `--base-dir` with the service's Master App home to each command. Then reopen Master App. You can also set a separate T3CODE_HOME and pair with the running server.",
+  "c143958feb2ceca9": [
+    "The Master App background service is using this Master App home (PID ",
     ["pid"],
     ", port ",
     ["port"],
     ", version ",
     ["version"],
-    "). Stop it with `t3 service uninstall`, passing `--base-dir` with this T3 home, and reopen Master App. You can also set a separate T3CODE_HOME and pair with the running server."
+    "). Stop it with `t3 service uninstall`, passing `--base-dir` with this Master App home, and reopen Master App. You can also set a separate T3CODE_HOME and pair with the running server."
   ],
-  "5fc43482097eec5e": [
-    "The Master App background service is using this T3 home (PID ",
+  "950eb9bca2e9356e": [
+    "The Master App background service is using this Master App home (PID ",
     ["pid"],
     ", port ",
     ["port"],
-    "). Stop it with `t3 service uninstall`, passing `--base-dir` with this T3 home, and reopen Master App. You can also set a separate T3CODE_HOME and pair with the running server."
+    "). Stop it with `t3 service uninstall`, passing `--base-dir` with this Master App home, and reopen Master App. You can also set a separate T3CODE_HOME and pair with the running server."
   ],
-  "23c77583b4043c21": [
-    "Another Master App server (for example `t3 serve`, or one started over SSH) is using this T3 home (PID ",
+  "3214cd3263dd3ad7": [
+    "Another Master App server (for example `t3 serve`, or one started over SSH) is using this Master App home (PID ",
     ["pid"],
     ", port ",
     ["port"],
@@ -65,8 +65,8 @@
     ["version"],
     "). If a Master App app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Master App. You can also set a separate T3CODE_HOME and pair with the running server."
   ],
-  "a9d77b651d58ddae": [
-    "Another Master App server (for example `t3 serve`, or one started over SSH) is using this T3 home (PID ",
+  "fb8842de81967d9e": [
+    "Another Master App server (for example `t3 serve`, or one started over SSH) is using this Master App home (PID ",
     ["pid"],
     ", port ",
     ["port"],
