@@ -279,6 +279,7 @@ import * as ProjectService from "./project/ProjectService.ts";
 import { threadWorkspaceRoot } from "./project/threadWorkspaceRoot.ts";
 import * as ManagedProjectFolders from "./project/ManagedProjectFolders.ts";
 import * as ThreadWorkspaceService from "./project/ThreadWorkspaceService.ts";
+import * as Workstreams from "./workstream/Workstreams.ts";
 import { mutateProjectWithClone } from "./project/ProjectMutation.ts";
 import * as ProjectCloneTracker from "./project/ProjectCloneTracker.ts";
 import * as RepositoryIdentityResolver from "./project/RepositoryIdentityResolver.ts";
@@ -2011,6 +2012,7 @@ export const layerWsRpc = (
       const projectService = yield* ProjectService.ProjectService;
       const managedFolders = yield* ManagedProjectFolders.ManagedProjectFolders;
       const threadWorkspace = yield* ThreadWorkspaceService.ThreadWorkspaceService;
+      const workstreams = yield* Workstreams.Workstreams;
       const eventLoopMonitor = yield* EventLoopMonitor.EventLoopMonitor;
       const threadSearch = yield* ThreadSearch.ThreadSearch;
 
@@ -3905,6 +3907,12 @@ export const layerWsRpc = (
                 (cause) => new OrchestrationDispatchCommandError({ message: cause.message, cause }),
               ),
             ),
+        [WS_METHODS.workstreamsList]: () => workstreams.list,
+        [WS_METHODS.workstreamsCreate]: (input) => workstreams.create(input),
+        [WS_METHODS.workstreamsCreateTask]: (input) => workstreams.createTask(input),
+        [WS_METHODS.workstreamsSetTaskStatus]: (input) => workstreams.setTaskStatus(input),
+        [WS_METHODS.workstreamsLinkThread]: (input) => workstreams.linkThread(input),
+        [WS_METHODS.inboxCapture]: (input) => workstreams.capture(input),
         [WS_METHODS.projectsCreateFromThread]: (input) =>
           threadWorkspace
             .promote(input)
