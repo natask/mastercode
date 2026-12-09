@@ -22,7 +22,7 @@ export const CLOUD_SPEECH_LABELS = {
   xai: "Grok Voice Transcribe",
   openrouter: "OpenRouter",
   elevenlabs: "ElevenLabs",
-  claude: "Claude (your Claude Code sign-in)",
+  claude: "Claude",
 } as const;
 export const CLOUD_SPEECH_PROVIDER_NAMES = {
   openai: "OpenAI",

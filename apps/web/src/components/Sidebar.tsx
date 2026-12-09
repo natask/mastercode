@@ -185,6 +185,8 @@ import { canShareWithGuestAtom } from "./chat/guestShareAvailability";
 import { openGuestShareDialog } from "./chat/guestShareDialogState";
 import { threadCanStartHandoff } from "@t3tools/client-runtime/state/peerLinks";
 import { openThreadWorkspaceDialog, readCanMoveThreadWorkspace } from "../state/threadWorkspace";
+import { openWorkstreamDialog, readCanLinkWorkstream } from "../state/workstreamDialog";
+import { SidebarWorkstreams } from "./sidebar/SidebarWorkstreams";
 import { openThreadHandoffDialog, readCanMoveThreads } from "../state/threadHandoff";
 import {
   buildThreadRouteParams,
@@ -2919,6 +2921,9 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                 thread.lineage.relationshipToParent !== "subagent" &&
                 threadCanStartHandoff(thread.handoff) &&
                 readCanMoveThreadWorkspace(threadRef.environmentId),
+              canLinkWorkstream:
+                thread.lineage.relationshipToParent !== "subagent" &&
+                readCanLinkWorkstream(threadRef.environmentId),
               canContinueElsewhere:
                 threadCanStartHandoff(thread.handoff) &&
                 readCanMoveThreads(threadRef.environmentId),
@@ -3056,6 +3061,9 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
             return;
           case "move-workspace":
             openThreadWorkspaceDialog(threadRef, "project");
+            return;
+          case "move-to-workstream":
+            openWorkstreamDialog(threadRef);
             return;
           case "continue-elsewhere":
             openThreadHandoffDialog(threadRef);
@@ -3559,6 +3567,13 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
         }
       >
         <SidebarGroup className="flex-1" role="presentation">
+          {isSearchingThreads ? null : (
+            <SidebarWorkstreams
+              environmentIds={connectedEnvironmentIds}
+              threads={listedThreads}
+              onOpenThread={(threadRef) => void navigateToThread(threadRef)}
+            />
+          )}
           {isSearchingThreads ? (
             threadSearchResults.length > 0 ? (
               <DndContext

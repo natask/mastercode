@@ -1,12 +1,15 @@
 # Local signing
 
-Master App builds are unsigned. The build signs them ad hoc, and an ad hoc
-signature identifies the app by the hash of that exact build. macOS Keychain
-ties "Always Allow" to that identity, so each rebuild looks like a new app and
-asks for the password again.
+Master App builds are unsigned. Sign every build with the same self-signed
+"Personal" certificate so the app keeps one identity across rebuilds.
 
-To stop that, sign every build with the same self-signed certificate. The app's
-identity then comes from the certificate and stays the same across rebuilds.
+A self-signed app has no Apple team ID, so macOS Keychain pins each build by its
+cdhash and asks for the password after every rebuild, whatever the certificate.
+That is why the desktop app runs Chromium with `use-mock-keychain` on macOS: the
+"t3code Safe Storage" key never touches Keychain, so no build prompts. The cost:
+data the desktop encrypts with safeStorage (saved remote environment secrets)
+is only obfuscated on disk, and secrets saved by a build before this change no
+longer decrypt, so saved remote environments need pairing again.
 
 ## Install a build
 
@@ -17,9 +20,25 @@ scripts/install-mastercode.sh
 ```
 
 It builds the app, signs it with "Personal", installs it to
-/Applications and opens it. Pass `--skip-build` to install the last build. The
-first launch after the switch asks for the password one more time. Choose
-"Always Allow".
+/Applications and opens it. Pass `--skip-build` to install the last build.
+
+## Update automatically
+
+```bash
+scripts/mastercode-autoupdate-agent.sh install
+```
+
+This adds a LaunchAgent that watches the local `main` branch. When `main` has
+been still for five minutes and differs from the installed build, it builds
+from a clean checkout at `~/mastercode-release` (never the working tree of
+`~/mastercode`), signs with "Personal" and swaps the app. It reopens the app
+only if it was open. User data in `~/.t3/userdata` stays as is. A running
+agent's turn stops when the app quits for the swap.
+
+Pause with `touch ~/Library/Application\ Support/Master\ App\ Updater/hold`;
+turn it off with `scripts/mastercode-autoupdate-agent.sh uninstall`. Log:
+`~/Library/Logs/mastercode-autoupdate.log`. A failed build is retried when
+`main` moves again.
 
 ## Create the certificate
 

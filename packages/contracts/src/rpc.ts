@@ -131,6 +131,18 @@ import {
   WorkspaceTaskFolderResult,
 } from "./workspaceFolders.ts";
 import {
+  InboxCaptureInput,
+  InboxCaptureResult,
+  Workstream,
+  WorkstreamCreateInput,
+  WorkstreamError,
+  WorkstreamLinkThreadInput,
+  WorkstreamTask,
+  WorkstreamTaskCreateInput,
+  WorkstreamTaskStatusInput,
+  WorkstreamsSnapshot,
+} from "./workstream.ts";
+import {
   AgentSessionImportInput,
   AgentSessionImportProjectChangedError,
   AgentSessionImportProjectNotFoundError,
@@ -528,6 +540,13 @@ export const WS_METHODS = {
   projectsCreateNew: "projects.createNew",
   projectsCreateFromThread: "projects.createFromThread",
   threadsMoveWorkspace: "threads.moveWorkspace",
+
+  workstreamsList: "workstreams.list",
+  workstreamsCreate: "workstreams.create",
+  workstreamsCreateTask: "workstreams.createTask",
+  workstreamsSetTaskStatus: "workstreams.setTaskStatus",
+  workstreamsLinkThread: "workstreams.linkThread",
+  inboxCapture: "inbox.capture",
 
   shellOpenInEditor: "shell.openInEditor",
 
@@ -1861,6 +1880,41 @@ const WsWorkspaceScanFoldersRpc = Rpc.make(WS_METHODS.workspaceScanFolders, {
   error: Schema.Union([WorkspaceFoldersError, EnvironmentAuthorizationError]),
 });
 
+const WsWorkstreamsListRpc = Rpc.make(WS_METHODS.workstreamsList, {
+  payload: Schema.Struct({}),
+  success: WorkstreamsSnapshot,
+  error: Schema.Union([WorkstreamError, EnvironmentAuthorizationError]),
+});
+
+const WsWorkstreamsCreateRpc = Rpc.make(WS_METHODS.workstreamsCreate, {
+  payload: WorkstreamCreateInput,
+  success: Workstream,
+  error: Schema.Union([WorkstreamError, EnvironmentAuthorizationError]),
+});
+
+const WsWorkstreamsCreateTaskRpc = Rpc.make(WS_METHODS.workstreamsCreateTask, {
+  payload: WorkstreamTaskCreateInput,
+  success: WorkstreamTask,
+  error: Schema.Union([WorkstreamError, EnvironmentAuthorizationError]),
+});
+
+const WsWorkstreamsSetTaskStatusRpc = Rpc.make(WS_METHODS.workstreamsSetTaskStatus, {
+  payload: WorkstreamTaskStatusInput,
+  success: WorkstreamTask,
+  error: Schema.Union([WorkstreamError, EnvironmentAuthorizationError]),
+});
+
+const WsWorkstreamsLinkThreadRpc = Rpc.make(WS_METHODS.workstreamsLinkThread, {
+  payload: WorkstreamLinkThreadInput,
+  error: Schema.Union([WorkstreamError, EnvironmentAuthorizationError]),
+});
+
+const WsInboxCaptureRpc = Rpc.make(WS_METHODS.inboxCapture, {
+  payload: InboxCaptureInput,
+  success: InboxCaptureResult,
+  error: Schema.Union([WorkstreamError, EnvironmentAuthorizationError]),
+});
+
 const WsWorkspaceTaskFolderRpc = Rpc.make(WS_METHODS.workspaceTaskFolder, {
   payload: WorkspaceTaskFolderInput,
   success: WorkspaceTaskFolderResult,
@@ -2863,6 +2917,12 @@ export const WsRpcGroup = RpcGroup.make(
   WsWorkspaceListFoldersRpc,
   WsWorkspaceScanFoldersRpc,
   WsWorkspaceTaskFolderRpc,
+  WsWorkstreamsListRpc,
+  WsWorkstreamsCreateRpc,
+  WsWorkstreamsCreateTaskRpc,
+  WsWorkstreamsSetTaskStatusRpc,
+  WsWorkstreamsLinkThreadRpc,
+  WsInboxCaptureRpc,
   WsWorkspaceAddTaskFolderRepositoryRpc,
   WsWorkspaceLayoutCommandsRpc,
   WsWorkspaceApproveLayoutCommandsRpc,
