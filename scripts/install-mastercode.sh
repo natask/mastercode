@@ -7,6 +7,7 @@
 # and macOS then asks for the password again after each install.
 #
 # Usage: scripts/install-mastercode.sh [--skip-build]
+# MASTERCODE_REOPEN=if-running reopens the app only if it was open (auto-update).
 set -eu
 
 repo_root=$(cd "$(dirname "$0")/.." && pwd)
@@ -45,14 +46,19 @@ git checkout -- .repos 2>/dev/null || true
 # An agent running inside Master App dies when the app quits, so the swap and
 # relaunch run detached and finish on their own.
 log="$HOME/Library/Logs/mastercode-install.log"
+reopen=1
+if [ "${MASTERCODE_REOPEN:-always}" = "if-running" ] &&
+  [ "$(osascript -e "application \"$app_name\" is running" 2>/dev/null)" != "true" ]; then
+  reopen=0
+fi
 nohup perl -MPOSIX -e 'POSIX::setsid(); exec @ARGV' sh -c '
   osascript -e "quit app \"$1\"" >/dev/null 2>&1 || true
   sleep 3
   rm -rf "$2"
   ditto "$3" "$2"
   rm -rf "$4"
-  open -a "$2"
+  [ "$6" = 1 ] && open -a "$2"
   echo "$(date) Installed $2, signed by $5."
-' mastercode-install "$app_name" "$target" "$stage/$app_name.app" "$repo_root/$stage" "$identity" >>"$log" 2>&1 &
+' mastercode-install "$app_name" "$target" "$stage/$app_name.app" "$repo_root/$stage" "$identity" "$reopen" >>"$log" 2>&1 &
 
 echo "Built and signed. Master App will quit, update, and reopen in a few seconds (log: $log)."
