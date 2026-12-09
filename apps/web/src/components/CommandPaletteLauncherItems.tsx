@@ -62,11 +62,14 @@ export function useCommandPaletteLauncherItems(searching: boolean): {
   useEffect(() => {
     if (!launcher) return;
     let cancelled = false;
-    installedApps ??= launcher.listApps().catch(() => {
-      installedApps = null;
-      return [];
-    });
-    void installedApps.then((list) => {
+    const pending =
+      installedApps ??
+      launcher.listApps().catch(() => {
+        installedApps = null;
+        return [];
+      });
+    installedApps = pending;
+    void pending.then((list) => {
       if (!cancelled) setApps(list);
     });
     void launcher.listWindows().then((list) => {
