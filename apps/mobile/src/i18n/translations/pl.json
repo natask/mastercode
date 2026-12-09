@@ -2741,7 +2741,7 @@
   "27c4ea0622dd8d08": "Nie połączono jeszcze żadnych środowisk.",
   "20fb17df3ae85930": "Tap + to add one.",
   "30744965b7824336": "Wyłączone",
-  "a0027242afc82925": "Agenci nie wysyłają feedbacku zespołowi T3.",
+  "c8e99b7bc020d7f5": "Agenci nie wysyłają feedbacku zespołowi Master App.",
   "67b629d0f2dcabdb": "Gdy zapytam",
   "0c642bfe7530bfda": "Gdy zapytasz, widzisz krótki raport i wysyłasz go po zatwierdzeniu.",
   "7649181bd2173f19": "Automatycznie",
@@ -2753,8 +2753,8 @@
   "1c1929d5704758d3": "Powiązane środowiska",
   "c7bf5f50c9f01bd4": "Pozwól agentom na maszynie pracować na Twoich innych maszynach, a ich agentom na niej. Włącz to dla każdej maszyny. Gdy wyłączone, nic nowego nie startuje przez łącze; działające zadania się kończą.",
   "eaa192350a5a77de": "Szybki checkout worktree",
-  "852caba091be79ab": "Na Macu klonuj nowe worktree z checkoutu zapisanego w pamięci podręcznej w folderze domowym T3 zamiast zapisywać każdy plik. Używa normalnego checkoutu Gita, gdy się nie da. Wyłączenie usuwa pamięć podręczną.",
-  "6bcab932555ed08c": "Raporty trafiają do zespołu T3. Raport, o który poprosisz, jest najpierw pokazywany Tobie w karcie, wraz ze zarysami ostatnich tur. Włącz tam Dołącz rozmowę, aby dodać wiadomości tur, których dotyczy raport.",
+  "7a7f8df590f9516f": "Na Macu klonuj nowe worktree z checkoutu zapisanego w pamięci podręcznej w folderze domowym Master App zamiast zapisywać każdy plik. Używa normalnego checkoutu Gita, gdy się nie da. Wyłączenie usuwa pamięć podręczną.",
+  "1fcd3f43aaafae06": "Raporty trafiają do zespołu Master App. Raport, o który poprosisz, jest najpierw pokazywany Tobie w karcie, wraz ze zarysami ostatnich tur. Włącz tam Dołącz rozmowę, aby dodać wiadomości tur, których dotyczy raport.",
   "e16a9dad2a2b646f": "Connect an environment to try its betas.",
   "115808deb6cce3ae": "Beta: Feedback agentów",
   "0679c5c182b11ff5": ["Beta: Feedback agentów · ", ["label"]],
@@ -3818,8 +3818,8 @@
   "334d39ccc4da3883": "Enter values securely",
   "60bdf5a1798475b3": "Enter securely",
   "11635de46626cc0f": "Odrzuć",
-  "40a7e6fe2f6fce24": "Informacja zwrotna dla zespołu T3",
-  "04c01f2b2fd9f85e": "Wysłać ten raport do zespołu T3?",
+  "36008bc7d44dab04": "Informacja zwrotna dla zespołu Master App",
+  "4b5b79aa5b7da2d0": "Wysłać ten raport do zespołu Master App?",
   "b8cf226928423636": "To wszystko, co opuszcza Twoją maszynę. Nic nie zostanie wysłane, dopóki nie dotkniesz Wyślij.",
   "840a2c62208b6191": "Dołącz rozmowę",
   "3edaf4f782a485b3": "Tylko ktoś, kto może uruchamiać agentów na tej maszynie, może go wysłać lub odrzucić.",
@@ -8566,7 +8566,7 @@
   "805d4132c9755233": "Wersje nie zostały sprawdzone. Połącz hosta ponownie i sprawdź wersje.",
   "ee8f10f9673d9aa2": "Aktualizacja oczekuje. Wymagane narzędzia zainstalują się automatycznie przy następnym użyciu. Host potrzebuje dostępu do sieci; starsza instalacja nie jest używana jako zapas.",
   "97ecf466ac79272d": "Wymagane narzędzia instalują się automatycznie w razie potrzeby. Sprawdzanie wersji niczego nie instaluje ani nie uruchamia.",
-  "6f99299bcc321604": "Serwer T3 tego środowiska wybiera wersje narzędzi urządzeń dla siebie i swoich hostów SSH. Zaktualizuj ten serwer, aby otrzymać nowsze wersje narzędzi; aktualizacja samej przeglądarki lub aplikacji mobilnej nie aktualizuje zdalnego serwera.",
+  "6cae5d674b976931": "Serwer Master App tego środowiska wybiera wersje narzędzi urządzeń dla siebie i swoich hostów SSH. Zaktualizuj ten serwer, aby otrzymać nowsze wersje narzędzi; aktualizacja samej przeglądarki lub aplikacji mobilnej nie aktualizuje zdalnego serwera.",
   "eb6ece736b73c30b": "Brak podpisującego DPoP do autoryzacji żądania środowiska.",
   "1cc3606699b32265": "Nie udało się utworzyć dowodu autoryzacji żądania środowiska.",
   "b99d23b1147d1483": "Brak usługi autoryzacji relaya dla żądania środowiska.",
@@ -9880,87 +9880,87 @@
       }
     ]
   ],
-  "f07ed192005ff2e7": [
+  "62a41f94fe6f4599": [
     [
       "status",
       "select",
       {
-        "completed": "Utworzono wątki T3",
-        "declined": "Odmówiono utworzenia wątków T3",
-        "failed": "Nie udało się utworzyć wątków T3",
-        "inProgress": "Tworzenie wątków T3",
-        "other": "Tworzenie wątków T3",
-        "stopped": "Zatrzymano tworzenie wątków T3"
+        "completed": "Utworzono wątki Master App",
+        "declined": "Odmówiono utworzenia wątków Master App",
+        "failed": "Nie udało się utworzyć wątków Master App",
+        "inProgress": "Tworzenie wątków Master App",
+        "other": "Tworzenie wątków Master App",
+        "stopped": "Zatrzymano tworzenie wątków Master App"
       }
     ]
   ],
-  "8cba2374c6af2325": [
+  "526597f9897d595e": [
     [
       "status",
       "select",
       {
-        "completed": "Uruchomiono wątek T3",
-        "declined": "Odmówiono uruchomienia wątku T3",
-        "failed": "Nie udało się uruchomić wątku T3",
-        "inProgress": "Uruchamianie wątku T3",
-        "other": "Uruchamianie wątku T3",
-        "stopped": "Zatrzymano uruchamianie wątku T3"
+        "completed": "Uruchomiono wątek Master App",
+        "declined": "Odmówiono uruchomienia wątku Master App",
+        "failed": "Nie udało się uruchomić wątku Master App",
+        "inProgress": "Uruchamianie wątku Master App",
+        "other": "Uruchamianie wątku Master App",
+        "stopped": "Zatrzymano uruchamianie wątku Master App"
       }
     ]
   ],
-  "7143e444132a8d5a": [
+  "724390bccf5e1d89": [
     [
       "status",
       "select",
       {
-        "completed": "Wyświetlono listę wątków T3",
-        "declined": "Odmówiono wyświetlenia listy wątków T3",
-        "failed": "Nie udało się wyświetlić listy wątków T3",
-        "inProgress": "Wyświetlanie listy wątków T3",
-        "other": "Wyświetlanie listy wątków T3",
-        "stopped": "Zatrzymano wyświetlanie listy wątków T3"
+        "completed": "Wyświetlono listę wątków Master App",
+        "declined": "Odmówiono wyświetlenia listy wątków Master App",
+        "failed": "Nie udało się wyświetlić listy wątków Master App",
+        "inProgress": "Wyświetlanie listy wątków Master App",
+        "other": "Wyświetlanie listy wątków Master App",
+        "stopped": "Zatrzymano wyświetlanie listy wątków Master App"
       }
     ]
   ],
-  "9361a5a94ab1a281": [
+  "06e1209a0532daa0": [
     [
       "status",
       "select",
       {
-        "completed": "Przeczytano wątek T3",
-        "declined": "Odmówiono przeczytania wątku T3",
-        "failed": "Nie udało się przeczytać wątku T3",
-        "inProgress": "Czytanie wątku T3",
-        "other": "Czytanie wątku T3",
-        "stopped": "Zatrzymano czytanie wątku T3"
+        "completed": "Przeczytano wątek Master App",
+        "declined": "Odmówiono przeczytania wątku Master App",
+        "failed": "Nie udało się przeczytać wątku Master App",
+        "inProgress": "Czytanie wątku Master App",
+        "other": "Czytanie wątku Master App",
+        "stopped": "Zatrzymano czytanie wątku Master App"
       }
     ]
   ],
-  "6a0a61799496d235": [
+  "c979906a09bf7079": [
     [
       "status",
       "select",
       {
-        "completed": "Wysłano do wątku T3",
-        "declined": "Odmówiono wysłania do wątku T3",
-        "failed": "Nie udało się wysłać do wątku T3",
-        "inProgress": "Wysyłanie do wątku T3",
-        "other": "Wysyłanie do wątku T3",
-        "stopped": "Zatrzymano wysyłanie do wątku T3"
+        "completed": "Wysłano do wątku Master App",
+        "declined": "Odmówiono wysłania do wątku Master App",
+        "failed": "Nie udało się wysłać do wątku Master App",
+        "inProgress": "Wysyłanie do wątku Master App",
+        "other": "Wysyłanie do wątku Master App",
+        "stopped": "Zatrzymano wysyłanie do wątku Master App"
       }
     ]
   ],
-  "3632732db1ce1416": [
+  "9a246c7514163ba6": [
     [
       "status",
       "select",
       {
-        "completed": "Oczekiwano na wątek T3",
-        "declined": "Odmówiono oczekiwania na wątek T3",
-        "failed": "Nie udało się doczekać na wątek T3",
-        "inProgress": "Oczekiwanie na wątek T3",
-        "other": "Oczekiwanie na wątek T3",
-        "stopped": "Zatrzymano oczekiwanie na wątek T3"
+        "completed": "Oczekiwano na wątek Master App",
+        "declined": "Odmówiono oczekiwania na wątek Master App",
+        "failed": "Nie udało się doczekać na wątek Master App",
+        "inProgress": "Oczekiwanie na wątek Master App",
+        "other": "Oczekiwanie na wątek Master App",
+        "stopped": "Zatrzymano oczekiwanie na wątek Master App"
       }
     ]
   ],
@@ -9992,17 +9992,17 @@
       }
     ]
   ],
-  "0f51af35ebc9e0b0": [
+  "6f10a343e0cb876f": [
     [
       "status",
       "select",
       {
-        "completed": "Zażądano przerwania wątku T3",
-        "declined": "Odmówiono przerwania wątku T3",
-        "failed": "Nie udało się przerwać wątku T3",
-        "inProgress": "Przerywanie wątku T3",
-        "other": "Przerywanie wątku T3",
-        "stopped": "Zatrzymano przerywanie wątku T3"
+        "completed": "Zażądano przerwania wątku Master App",
+        "declined": "Odmówiono przerwania wątku Master App",
+        "failed": "Nie udało się przerwać wątku Master App",
+        "inProgress": "Przerywanie wątku Master App",
+        "other": "Przerywanie wątku Master App",
+        "stopped": "Zatrzymano przerywanie wątku Master App"
       }
     ]
   ],
@@ -10650,17 +10650,17 @@
       }
     ]
   ],
-  "8b317df13b514c87": [
+  "082202f9c2cdbd15": [
     [
       "status",
       "select",
       {
-        "completed": "Zaktualizowano metadane wątku T3",
-        "declined": "Odmówiono zaktualizowania metadanych wątku T3",
-        "failed": "Nie udało się zaktualizować metadanych wątku T3",
-        "inProgress": "Aktualizowanie metadanych wątku T3",
-        "other": "Aktualizowanie metadanych wątku T3",
-        "stopped": "Zatrzymano aktualizowanie metadanych wątku T3"
+        "completed": "Zaktualizowano metadane wątku Master App",
+        "declined": "Odmówiono zaktualizowania metadanych wątku Master App",
+        "failed": "Nie udało się zaktualizować metadanych wątku Master App",
+        "inProgress": "Aktualizowanie metadanych wątku Master App",
+        "other": "Aktualizowanie metadanych wątku Master App",
+        "stopped": "Zatrzymano aktualizowanie metadanych wątku Master App"
       }
     ]
   ],
@@ -11142,10 +11142,10 @@
   "8d1fc83e061b120e": "Ten link wskazuje pull request, którego Master App nie może odczytać.",
   "7e2a2a42f64ae9aa": "Ten link nie ma promptu.",
   "270f2ad565077ce7": "Ten link wskazuje repozytorium, którego Master App nie może odczytać.",
-  "f6dd82054d2c8b75": [
+  "7695fa7eeff59de6": [
     "Po zatrzymaniu ",
     ["environment"],
-    " wysyła nagranie do OpenRouter. OpenRouter wybiera, kto uruchamia Twój model. T3 żąda zerowego przechowywania danych; Twoje konto OpenRouter może zezwalać na przechowywanie ze względów bezpieczeństwa."
+    " wysyła nagranie do OpenRouter. OpenRouter wybiera, kto uruchamia Twój model. Master App żąda zerowego przechowywania danych; Twoje konto OpenRouter może zezwalać na przechowywanie ze względów bezpieczeństwa."
   ],
   "3dddfb8a85fbfab9": [
     "Po zatrzymaniu ",
@@ -11190,15 +11190,15 @@
   "40c8e225eed10ca7": "Zaktualizuj zaplanowane zadanie",
   "0e50139ae52e8574": "Usuń zaplanowane zadanie",
   "426e688beafeafb5": "Poproś o sekret",
-  "65c6ae1b8c479bd9": "Utwórz wątki T3",
-  "0bf893cf81f4d690": "Uruchom wątek T3",
-  "991645bf3b64de7e": "Wyświetl listę wątków T3",
-  "fd3ad10da61be23e": "Przeczytaj wątek T3",
-  "a4ec28193a956093": "Wyślij do wątku T3",
-  "aff5dac41c1f2c66": "Czekaj na wątek T3",
+  "34fd3041fa0ebe3a": "Utwórz wątki Master App",
+  "a0c80b3cfecd1c39": "Uruchom wątek Master App",
+  "f427d9b310a31a1c": "Wyświetl listę wątków Master App",
+  "da743ada5139f3ca": "Przeczytaj wątek Master App",
+  "a1acd8c84d09aaa5": "Wyślij do wątku Master App",
+  "e91ea03488c0de45": "Czekaj na wątek Master App",
   "6c0f36e93d8e8707": "Zatrzymaj workflowa",
   "ad9eee7524568002": "Zaktualizuj oczekiwania w tle",
-  "19b48fcc52328f1a": "Przerwij wątek T3",
+  "fb1cd94447c36578": "Przerwij wątek Master App",
   "c2df5bdda884d8bc": "Przekaż wątek do worktree gita",
   "d27ed5407327d529": "Pobierz status worktree wątku",
   "fc504215ae399b8d": "Pobierz status przeglądarki podglądu",
@@ -11245,7 +11245,7 @@
   "b8f026420851a65e": "Przeszukaj treść wątku",
   "5f92fd5ae0997594": "Przeczytaj transfery wątku",
   "51dba0dc3fafe4af": "Zorganizuj wątek",
-  "aabc7679b1936396": "Zaktualizuj metadane wątku T3",
+  "d98bfbb47c167cdc": "Zaktualizuj metadane wątku Master App",
   "bfe15d7f26aa7012": "Wyświetl listę gałęzi obszaru roboczego",
   "509b376752a0aaac": "Wyświetl listę kart podglądu",
   "289a225a6b746ff3": "Zamknij kartę podglądu",
@@ -13555,7 +13555,7 @@
   "c8c52fccfab3ed12": "Dni bezczynności",
   "bd1801b4c1402c9f": "Domyślne automatyczne dokańczanie różni się",
   "a39859173ceced06": "Składaj wątki robocze i monitorujące do Sekcji roboczej. Wracają na górę listy, gdy Cię potrzebują. Gdy to jest włączone, aktywne wątki są uporządkowane według czasu i nie można ich przenosić.",
-  "3a260203f2c67208": "Raporty trafiają do zespołu T3. Raport, o który poprosisz, jest najpierw pokazywany Tobie w karcie, wraz ze zarysami ostatnich tur. Włącz tam Dołącz rozmowę, aby dodać wiadomości tur, których dotyczy raport.",
+  "3172d4bfe58ea712": "Raporty trafiają do zespołu Master App. Raport, o który poprosisz, jest najpierw pokazywany Tobie w karcie, wraz ze zarysami ostatnich tur. Włącz tam Dołącz rozmowę, aby dodać wiadomości tur, których dotyczy raport.",
   "dd96626316161779": ["Pobrać ", ["model"], "?"],
   "99efdf5c165f63db": [
     ["environment"],
@@ -13721,7 +13721,7 @@
   ],
   "cd33167e7c49cac0": "To działanie wymaga zapisanego wątku.",
   "bd011a70a5d3a000": "Nie udało się wykonać pull",
-  "4e0710d19dfc2e7e": "Wysłać ten raport do zespołu T3?",
+  "3212bb720956c182": "Wysłać ten raport do zespołu Master App?",
   "bddfc683c21e1362": "To wszystko, co opuszcza Twoją maszynę. Nic nie zostanie wysłane, dopóki nie dotkniesz Wyślij.",
   "bf19826f81484328": "Dołącz rozmowę",
   "ddb7e6f8ce99e657": "Tylko ktoś, kto może uruchamiać agentów na tej maszynie, może go wysłać lub odrzucić.",

@@ -1,6 +1,6 @@
 # Antigravity
 
-Master App runs Google's official Antigravity ACP agent on your selected environment, with a T3-managed CLI installation and sign-in separate from your terminal or IDE.
+Master App runs Google's official Antigravity ACP agent on your selected environment, with a Master App-managed CLI installation and sign-in separate from your terminal or IDE.
 
 ## Set up Antigravity
 

@@ -288,6 +288,21 @@ contextBridge.exposeInMainWorld("desktopBridge", {
     transcribe: (input: { locale: string; pcm: Uint8Array }) =>
       ipcRenderer.invoke(IpcChannels.APPLE_SPEECH_TRANSCRIBE_CHANNEL, input),
   },
+  ...(clientPlatform === "darwin"
+    ? {
+        launcher: {
+          listApps: () => ipcRenderer.invoke(IpcChannels.LAUNCHER_LIST_APPS_CHANNEL, undefined),
+          listWindows: () =>
+            ipcRenderer.invoke(IpcChannels.LAUNCHER_LIST_WINDOWS_CHANNEL, undefined),
+          appIcon: (path: string) =>
+            ipcRenderer.invoke(IpcChannels.LAUNCHER_APP_ICON_CHANNEL, path),
+          run: (action) => ipcRenderer.invoke(IpcChannels.LAUNCHER_RUN_CHANNEL, action),
+          dismiss: () => ipcRenderer.invoke(IpcChannels.LAUNCHER_DISMISS_CHANNEL, undefined),
+          openAccessibilitySettings: () =>
+            ipcRenderer.invoke(IpcChannels.LAUNCHER_ACCESSIBILITY_SETTINGS_CHANNEL, undefined),
+        },
+      }
+    : {}),
   openSystemSettings: (pane: string) =>
     ipcRenderer.invoke(IpcChannels.OPEN_SYSTEM_SETTINGS_CHANNEL, pane),
   probeRemoteEditors: () => ipcRenderer.invoke(IpcChannels.PROBE_REMOTE_EDITORS_CHANNEL, undefined),

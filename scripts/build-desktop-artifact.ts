@@ -999,6 +999,8 @@ export const DESKTOP_FILE_EXCLUSIONS = [
   "!apps/desktop/prod-resources/browser-secret/**/*",
   "!apps/desktop/prod-resources/apple-speech",
   "!apps/desktop/prod-resources/apple-speech/**/*",
+  "!apps/desktop/prod-resources/master-windows",
+  "!apps/desktop/prod-resources/master-windows/**/*",
   "!apps/desktop/prod-resources/master-keys",
   "!apps/desktop/prod-resources/master-keys/**/*",
   "!apps/desktop/prod-resources/windows-server",
@@ -1131,6 +1133,7 @@ export const LINUX_REQUIRED_RESOURCE_EXECUTABLES = [
 ] as const;
 export const MAC_APPLE_SPEECH_EXTRA_RESOURCES = [
   { from: "apps/desktop/prod-resources/apple-speech", to: "apple-speech" },
+  { from: "apps/desktop/prod-resources/master-windows", to: "master-windows" },
   { from: "apps/desktop/prod-resources/master-keys", to: "master-keys" },
 ] as const;
 
@@ -2523,6 +2526,31 @@ export const stageAppleSpeech = Effect.fn("stageAppleSpeech")(function* (input: 
       { cwd: input.repoRoot },
     ),
     { label: "build macOS dictation key helper", verbose: input.verbose },
+  );
+});
+
+export const stageMasterWindows = Effect.fn("stageMasterWindows")(function* (input: {
+  readonly repoRoot: string;
+  readonly stageResourcesDir: string;
+  readonly platform: typeof BuildPlatform.Type;
+  readonly arch: typeof BuildArch.Type;
+  readonly verbose: boolean;
+}) {
+  if (input.platform !== "mac") return;
+  const path = yield* Path.Path;
+  yield* runCommand(
+    ChildProcess.make(
+      "node",
+      [
+        path.join(input.repoRoot, "apps/desktop/scripts/build-master-windows.mjs"),
+        "--arch",
+        input.arch,
+        "--output",
+        path.join(input.stageResourcesDir, "master-windows", "t3-master-windows"),
+      ],
+      { cwd: input.repoRoot },
+    ),
+    { label: "build macOS window helper", verbose: input.verbose },
   );
 });
 
@@ -4032,6 +4060,13 @@ const buildDesktopArtifactUnlocked = Effect.fn("buildDesktopArtifactUnlocked")(f
     verbose: options.verbose,
   });
   yield* stageAppleSpeech({
+    repoRoot,
+    stageResourcesDir,
+    platform: options.platform,
+    arch: options.arch,
+    verbose: options.verbose,
+  });
+  yield* stageMasterWindows({
     repoRoot,
     stageResourcesDir,
     platform: options.platform,

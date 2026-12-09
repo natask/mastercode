@@ -13,6 +13,7 @@ import {
   type CommandPaletteActionItem,
   type CommandPaletteGroup,
   type CommandPaletteRow,
+  type CommandPaletteRunModifier,
   type CommandPaletteSubmenuItem,
 } from "./CommandPalette.logic";
 import {
@@ -36,7 +37,10 @@ interface CommandPaletteResultsProps {
   highlightedItemValue?: string | null;
   isActionsOnly: boolean;
   keybindings: ResolvedKeybindingsConfig;
-  onExecuteItem: (item: CommandPaletteActionItem | CommandPaletteSubmenuItem) => void;
+  onExecuteItem: (
+    item: CommandPaletteActionItem | CommandPaletteSubmenuItem,
+    modifier?: CommandPaletteRunModifier,
+  ) => void;
 }
 
 function CommandPaletteEmptyState(props: { emptyStateMessage?: string; isActionsOnly: boolean }) {
@@ -263,7 +267,10 @@ function CommandPaletteResultRow(props: {
   item: CommandPaletteActionItem | CommandPaletteSubmenuItem;
   isActive: boolean;
   keybindings: ResolvedKeybindingsConfig;
-  onExecuteItem: (item: CommandPaletteActionItem | CommandPaletteSubmenuItem) => void;
+  onExecuteItem: (
+    item: CommandPaletteActionItem | CommandPaletteSubmenuItem,
+    modifier?: CommandPaletteRunModifier,
+  ) => void;
 }) {
   const shortcutLabel = props.item.shortcutCommand
     ? shortcutLabelForCommand(props.keybindings, props.item.shortcutCommand)
@@ -290,8 +297,11 @@ function CommandPaletteResultRow(props: {
       onMouseDown={(event) => {
         event.preventDefault();
       }}
-      onClick={() => {
-        props.onExecuteItem(props.item);
+      onClick={(event) => {
+        props.onExecuteItem(
+          props.item,
+          event.shiftKey ? "shift" : event.altKey ? "alt" : event.metaKey ? "mod" : undefined,
+        );
       }}
     >
       <CommandPaletteResultContent item={props.item} />

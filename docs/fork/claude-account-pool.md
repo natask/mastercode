@@ -6,13 +6,13 @@ How to edit: change any line. Each "Decide" line has a default after "Default:".
 
 ## Goal
 
-Sign in to two or more Claude accounts in Master App. Pick one choice, "Claude (auto)", in the model picker. T3 sends each turn to an account that is under its usage limit. When an account hits its limit mid-thread, the thread continues on another account. I never pick an account by hand.
+Sign in to two or more Claude accounts in Master App. Pick one choice, "Claude (auto)", in the model picker. Master App sends each turn to an account that is under its usage limit. When an account hits its limit mid-thread, the thread continues on another account. I never pick an account by hand.
 
 ## What Master App does today
 
 - Each Claude account is a separate "instance" with its own config folder (`CLAUDE_CONFIG_DIR`) and its own sign-in.
-- T3 reads each account's usage limits and reset time from Claude's `rate_limit_event`.
-- On a limit hit, T3 pauses the turn until the reset. It never moves to another account.
+- Master App reads each account's usage limits and reset time from Claude's `rate_limit_event`.
+- On a limit hit, Master App pauses the turn until the reset. It never moves to another account.
 - A thread can only switch to an instance that uses the same config folder, because each folder keeps its own chat history.
 
 ## Accounts
@@ -61,9 +61,9 @@ Decided: no early switch at 90 percent. The user wants plain failover.
 ## Failover mid-turn
 
 1. A turn hits a usage limit on account A.
-2. T3 stops the Claude process for account A.
-3. T3 resumes the same Claude session on account B with `--resume SESSION_ID`. This works because both accounts share `projects/`.
-4. T3 sends "continue" so Claude picks up where it stopped. The thread shows one line: "Switched from Claude main to Claude 2 (usage limit)".
+2. Master App stops the Claude process for account A.
+3. Master App resumes the same Claude session on account B with `--resume SESSION_ID`. This works because both accounts share `projects/`.
+4. Master App sends "continue" so Claude picks up where it stopped. The thread shows one line: "Switched from Claude main to Claude 2 (usage limit)".
 5. A partly written answer from account A stays in the thread.
 
 Decide: resend the original prompt, or send "continue"? Default: send "continue".
@@ -81,7 +81,7 @@ Decide: hide the single accounts from the picker? Default: no, keep them.
 ## Old threads
 
 - Threads imported from Claude Code history use the auto pool.
-- Old T3 threads pinned to one account stay on it until I switch them to "Claude (auto)".
+- Old Master App threads pinned to one account stay on it until I switch them to "Claude (auto)".
 
 ## Usage tracking
 
@@ -97,9 +97,9 @@ What is built:
 
 Usage polling:
 
-- Polling follows the account's "Usage access" choice in its card. Without it, T3 never reads that sign-in. "Add Claude account" turns it on for the new account. An account added another way needs it turned on once.
+- Polling follows the account's "Usage access" choice in its card. Without it, Master App never reads that sign-in. "Add Claude account" turns it on for the new account. An account added another way needs it turned on once.
 - Each enabled Claude instance polls Claude's usage endpoint (`api.anthropic.com/api/oauth/usage`, the one `/usage` in Claude Code reads) every 60 seconds. On errors it backs off, doubling up to 15 minutes. The reading updates the account's 5-hour and 7-day rows, so Settings shows live numbers and a "Checked" time, and failover skips an account already at its limit.
-- The token comes from where Claude Code keeps it: on macOS the Keychain item `Claude Code-credentials` for `~/.claude`, or `Claude Code-credentials-` plus the first 8 hex of the SHA-256 of the config dir for any other `CLAUDE_CONFIG_DIR`. Elsewhere it is `.credentials.json` in the config dir. The token is only sent to api.anthropic.com. T3 never refreshes it itself. When it has expired, T3 runs Claude's own usage probe at most every 10 minutes, which lets Claude Code renew it, and reads again a minute later.
+- The token comes from where Claude Code keeps it: on macOS the Keychain item `Claude Code-credentials` for `~/.claude`, or `Claude Code-credentials-` plus the first 8 hex of the SHA-256 of the config dir for any other `CLAUDE_CONFIG_DIR`. Elsewhere it is `.credentials.json` in the config dir. The token is only sent to api.anthropic.com. Master App never refreshes it itself. When it has expired, Master App runs Claude's own usage probe at most every 10 minutes, which lets Claude Code renew it, and reads again a minute later.
 
 Not built: failover on errors other than usage limits, a Codex pool, keeping the active account across restarts.
 
@@ -129,8 +129,8 @@ Decide: build the same pool for Codex accounts? Default: not now. Claude first, 
 
 Settings, Providers, Claude accounts, "Add Claude account":
 
-1. Pick a name. T3 uses the first `~/.claude_N` (N from 2) that no account uses and that does not exist on disk, so an old folder's sign-in is never replaced.
-2. T3 adds a Claude provider instance with that home and `linkSharedHome` on. When the instance starts, it creates the folder and links each shared item to `~/.claude`. It only adds missing links and never replaces a file already there.
+1. Pick a name. Master App uses the first `~/.claude_N` (N from 2) that no account uses and that does not exist on disk, so an old folder's sign-in is never replaced.
+2. Master App adds a Claude provider instance with that home and `linkSharedHome` on. When the instance starts, it creates the folder and links each shared item to `~/.claude`. It only adds missing links and never replaces a file already there.
 3. The dialog shows the usual sign-in, which runs `claude auth login` with that `CLAUDE_CONFIG_DIR` and opens the browser.
 4. Sign in to the other account in a private window, or switch accounts on claude.ai first. A window already signed in signs in the same account again.
 5. Never run `/logout` in Claude Code to switch accounts. It revokes the saved sign-in.
