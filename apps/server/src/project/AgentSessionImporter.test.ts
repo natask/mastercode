@@ -281,6 +281,7 @@ const makeImporter = Effect.fn(function* (
   const importer = Context.get(context, AgentSessionImporter.AgentSessionImporter);
   return {
     run: importer.importRecentAgentThreads({ projectId }),
+    sync: importer.importRecentAgentThreads({ projectId }, { keepDeleted: true }),
     importNativeHistory: importer.importNativeHistory,
     published,
   };
@@ -509,7 +510,7 @@ it.effect("re-import brings a continued transcript into an import thread with no
   }).pipe(Effect.scoped, Effect.provide(persistence)),
 );
 
-it.effect("re-import brings back a deleted import thread with its continued transcript", () =>
+it.effect("sync keeps a deleted import thread deleted, and a manual re-import brings it back", () =>
   Effect.gen(function* () {
     const projections = yield* ProjectionStore.ProjectionStoreV2;
     const sink = yield* EventSink.EventSinkV2;
@@ -545,7 +546,11 @@ it.effect("re-import brings back a deleted import thread with its continued tran
       { role: "assistant", text: "Continued in the terminal", createdAt: timestamp },
     );
 
-    yield* (yield* makeImporter([continued])).run;
+    const importer = yield* makeImporter([continued]);
+    yield* importer.sync;
+    expect((yield* projections.getThreadRecords(threadId, [])).thread.deletedAt).toStrictEqual(now);
+
+    yield* importer.run;
     const reimported = yield* projections.getThreadRecords(threadId, ["messages"]);
     expect({
       deletedAt: reimported.thread.deletedAt,

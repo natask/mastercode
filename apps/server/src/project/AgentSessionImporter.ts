@@ -157,6 +157,7 @@ const make = Effect.gen(function* () {
   const ceiling = settingsService.managedPolicy?.limits?.maxRuntimeMode;
   const importRecentAgentThreads = Effect.fn("importRecentAgentThreadsV2")(function* (
     input: AgentSessionImportInput,
+    options?: { readonly keepDeleted?: boolean },
   ) {
     const project = yield* projects.getById(input.projectId).pipe(
       Effect.mapError((cause) => new AgentSessionScanError({ operation: "read-projects", cause })),
@@ -274,6 +275,13 @@ const make = Effect.gen(function* () {
             { onConflict: "ignore" },
           );
           const existing = yield* Effect.option(orchestrator.getThreadRecords(threadId, []));
+          // Background sync must not bring back a thread the user deleted.
+          if (
+            options?.keepDeleted &&
+            Option.isSome(existing) &&
+            existing.value.thread.deletedAt !== null
+          )
+            return null;
           if (Option.isSome(existing)) {
             if (existing.value.thread.projectId !== input.projectId) {
               return yield* new AgentSessionThreadProjectConflictError({
