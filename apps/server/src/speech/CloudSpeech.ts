@@ -16,6 +16,7 @@ import {
   type SecretReference,
   type ServerSettingsError,
   type CloudSpeechKeys,
+  cloudSpeechUsesSignIn,
   type CloudSpeechProvider,
   EnvironmentSpeechTranscriptionResult,
   type SpeechTranscriptionOptions,
@@ -39,6 +40,7 @@ import { requireSettingsSecret } from "../secrets/settingsSecretValue.ts";
 import { applySpeechAliases, speechRecognitionWords } from "./customWords.ts";
 import { removeSpeechFillerWords } from "./fillerWords.ts";
 import { decodeSpeechPcm, SpeechInvalidAudioError } from "./SpeechService.ts";
+import * as ClaudeVoiceStream from "./ClaudeVoiceStream.ts";
 import { alignedWords, mp3Duration, type CharacterAlignment } from "./synthesisTimings.ts";
 
 const isSynthesisError = Schema.is(SpeechSynthesisError);
@@ -328,6 +330,7 @@ export const layer = Layer.effect(
     const settings = yield* ServerSettings.ServerSettingsService;
     const resolver = yield* SecretResolver.SecretResolver;
     const http = yield* HttpClient.HttpClient;
+    const hostContext = yield* Effect.context<ClaudeVoiceStream.TokenRequirements>();
     const credentials = settings.getSettings.pipe(
       Effect.map((value) => value.cloudSpeechCredentials),
     );
@@ -343,12 +346,18 @@ export const layer = Layer.effect(
       if (!isApiKey(key)) return yield* Effect.fail(failure("unreadable-key"));
       return key;
     });
-    const configured = credentials.pipe(
-      Effect.map(({ openai, xai, openrouter, elevenlabs }) => ({
+    const claudeSignedIn = ClaudeVoiceStream.readClaudeVoiceToken().pipe(
+      Effect.provideContext(hostContext),
+      Effect.as(true),
+      Effect.orElseSucceed(() => false),
+    );
+    const configured = Effect.all([credentials, claudeSignedIn]).pipe(
+      Effect.map(([{ openai, xai, openrouter, elevenlabs }, claude]) => ({
         openai: Boolean(openai),
         xai: Boolean(xai),
         openrouter: Boolean(openrouter),
         elevenlabs: Boolean(elevenlabs),
+        claude,
       })),
     );
     const execute = (request: HttpClientRequest.HttpClientRequest) =>
@@ -793,11 +802,45 @@ export const layer = Layer.effect(
       provider: CloudSpeechProvider,
       key: Redacted.Redacted<string> | SecretReference | null,
     ) {
+      if (cloudSpeechUsesSignIn(provider)) return;
       yield* settings.updateSettings({
         cloudSpeechCredentials: {
           [provider]: Redacted.isRedacted(key) ? Redacted.value(key) : (key ?? ""),
         },
       });
+    });
+    const transcribeClaude = Effect.fn("CloudSpeech.transcribeClaude")(function* (
+      pcm: Uint8Array,
+      options: SpeechTranscriptionOptions,
+    ) {
+      const provider = "claude" as const;
+      const samples = yield* Effect.try({
+        try: () => decodeSpeechPcm(pcm),
+        catch: () =>
+          new SpeechInvalidAudioError({
+            byteLength: pcm.byteLength,
+            message: "Invalid PCM audio.",
+          }),
+      });
+      const language = effectiveSpeechLanguage(cloudSpeechLanguages, options.speechLanguage);
+      const failure = (error: ClaudeVoiceStream.ClaudeVoiceError) =>
+        new CloudSpeechError({ provider, reason: error.reason });
+      const accessToken = yield* ClaudeVoiceStream.readClaudeVoiceToken().pipe(
+        Effect.provideContext(hostContext),
+        Effect.mapError(failure),
+      );
+      const text = yield* ClaudeVoiceStream.transcribeWithClaude({
+        accessToken,
+        samples,
+        language: language ?? "en",
+        keyterms: options.speechCustomWords.map((entry) => entry.term),
+      }).pipe(Effect.mapError(failure));
+      const corrected = applySpeechAliases(text, options.speechCustomWords);
+      return (
+        options.speechRemoveFillerWords
+          ? removeSpeechFillerWords(corrected, language, options.speechCorrectionWord)
+          : corrected
+      ).trim();
     });
     const transcribe = Effect.fn("CloudSpeech.transcribe")(
       function* (
@@ -806,6 +849,7 @@ export const layer = Layer.effect(
         options: SpeechTranscriptionOptions,
         model?: string,
       ) {
+        if (provider === "claude") return yield* transcribeClaude(pcm, options);
         const source = (yield* credentials)[provider];
         if (!source) return yield* new CloudSpeechError({ provider, reason: "missing-key" });
         if (provider === "openrouter" && (!model || !isModelId(model)))

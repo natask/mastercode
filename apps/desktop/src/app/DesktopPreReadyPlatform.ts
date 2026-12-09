@@ -78,6 +78,12 @@ export const make = Effect.gen(function* () {
     const linux =
       platform === "linux" ? resolveEarlyLinuxElectronOptionsFromProcess(homeDirectory) : null;
 
+    if (platform === "darwin") {
+      // Self-signed builds have no team ID, so Keychain pins each build's cdhash and
+      // prompts for "t3code Safe Storage" after every rebuild. Keep the key out of Keychain.
+      Electron.app.commandLine.appendSwitch("use-mock-keychain");
+    }
+
     if (linux !== null) {
       DesktopEarlyElectronStartup.restoreEarlyLinuxDeviceScaleFactor({
         env: process.env,

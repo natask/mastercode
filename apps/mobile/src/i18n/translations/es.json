@@ -3445,6 +3445,8 @@
   "6c91097864a2f81e": "Comprobando claves de API…",
   "f48e45a740513248": ["El audio se envía a través de ", ["environment"], " con su clave de API."],
   "e4b437458f47d6e7": "Actualiza el entorno para usar este proveedor",
+  "9fd5a64c700e6379": "Usa tu sesión de Claude Code",
+  "209f546f5006c794": "Inicia sesión en Claude Code en este entorno primero",
   "48f6766374016e4a": [["model"], " · Toca para cambiar el modelo o la clave"],
   "1923e86125bf5ba8": [["model"], " · Toca para cambiar el modelo"],
   "eda17bb5374ff774": "Toca para gestionar la clave",

@@ -11990,6 +11990,7 @@
   "aed00530c8bb0c82": ["¿Añadir el backend en ", ["origin"], "?"],
   "f27e279e67a9c931": "Backend añadido",
   "7a8dae29148e27a5": "El entorno está guardado y se volverá a conectar al iniciar la app.",
+  "737e62481be13763": "Dictado",
   "558601d482b1febd": "La ventana capturada es demasiado grande para adjuntarla.",
   "93fbb6b070dc4427": "Quita un adjunto y vuelve a intentar esta captura.",
   "1da8e254fec84eb7": "No se pudo guardar la ventana capturada en el borrador.",
@@ -16373,6 +16374,14 @@
       "v": "v"
     },
     ". Esta elección solo se aplica a este dispositivo."
+  ],
+  "621eb25facc71abd": [
+    "Inicia sesión en Claude Code en ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " primero y vuelve a intentarlo."
   ],
   "04d1b655740efd75": "Esta elección solo se aplica a este dispositivo. Elige Desactivado para dejar de compartir.",
   "7c34683f9c12650d": "Quitar clave…",

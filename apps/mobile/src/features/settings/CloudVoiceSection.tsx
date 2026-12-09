@@ -13,6 +13,7 @@ import {
   AuthProvidersManageScope,
   AuthSettingsWriteScope,
   CLOUD_SPEECH_LABELS,
+  cloudSpeechUsesSignIn,
   CLOUD_SPEECH_PROVIDER_NAMES,
   CloudSpeechProvider,
   CloudSpeechApiKey,
@@ -254,19 +255,28 @@ function CloudChoices({ environment, active, onClose }: Props & { onClose: () =>
                   }
                   selected={isActive}
                   separated={index > 0}
-                  disabled={key === undefined || (!key && !canManage) || saving}
+                  disabled={
+                    key === undefined ||
+                    (cloudSpeechUsesSignIn(provider) ? !key : !key && !canManage) ||
+                    saving
+                  }
                   description={
                     key === undefined
                       ? gt`Update the environment to use this provider`
-                      : isActive && key && canManage
-                        ? gt`Tap to manage key`
-                        : key
-                          ? gt`API key saved`
-                          : canManage
-                            ? gt`Add an API key to use this provider`
-                            : gt`Ask an environment administrator to add an API key`
+                      : cloudSpeechUsesSignIn(provider)
+                        ? key
+                          ? gt`Uses your Claude Code sign-in`
+                          : gt`Sign in to Claude Code on this environment first`
+                        : isActive && key && canManage
+                          ? gt`Tap to manage key`
+                          : key
+                            ? gt`API key saved`
+                            : canManage
+                              ? gt`Add an API key to use this provider`
+                              : gt`Ask an environment administrator to add an API key`
                   }
                   onPress={() => {
+                    if (cloudSpeechUsesSignIn(provider) && isActive) return;
                     if (!key) return edit(provider, true);
                     if (isActive) {
                       if (canManage) edit(provider, false);
