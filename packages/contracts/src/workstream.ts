@@ -1,6 +1,7 @@
 import * as Schema from "effect/Schema";
 
-import { ProjectId, ThreadId, TrimmedNonEmptyString } from "./baseSchemas.ts";
+import { MessageId, ProjectId, ThreadId, TrimmedNonEmptyString } from "./baseSchemas.ts";
+import { ChatAttachment } from "./chatAttachment.ts";
 import { ModelSelection } from "./modelSelection.ts";
 
 /** A workstream is a folder under the Master home that holds this file. */
@@ -106,6 +107,10 @@ export type WorkstreamLinkThreadInput = typeof WorkstreamLinkThreadInput.Type;
 export const InboxCaptureInput = Schema.Struct({
   text: TrimmedNonEmptyString.check(Schema.isMaxLength(20_000)),
   modelSelection: Schema.optional(ModelSelection),
+  /** Ids the caller used with `assets.persistChatAttachments` before capturing. */
+  threadId: Schema.optional(ThreadId),
+  messageId: Schema.optional(MessageId),
+  attachments: Schema.optional(Schema.Array(ChatAttachment)),
 });
 export type InboxCaptureInput = typeof InboxCaptureInput.Type;
 

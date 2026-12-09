@@ -413,6 +413,7 @@ const make = Effect.gen(function* () {
       const launched = yield* threadLaunch
         .launch({
           commandId: CommandId.make(`inbox-capture:${id}`),
+          ...(input.threadId ? { threadId: input.threadId } : {}),
           projectId: project.id,
           title: firstLine,
           generateTitle: true,
@@ -420,7 +421,11 @@ const make = Effect.gen(function* () {
           runtimeMode: resolved.defaultRuntimeMode,
           interactionMode: DEFAULT_PROVIDER_INTERACTION_MODE,
           workspaceStrategy: { type: "root" },
-          initialMessage: { text: input.text, attachments: [] },
+          initialMessage: {
+            text: input.text,
+            attachments: input.attachments ?? [],
+            ...(input.messageId ? { messageId: input.messageId } : {}),
+          },
           createdBy: "user",
           creationSource: "server",
         })
