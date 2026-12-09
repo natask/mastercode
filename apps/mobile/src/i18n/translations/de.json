@@ -3416,6 +3416,8 @@
   "6c91097864a2f81e": "API-Schlüssel werden geprüft…",
   "f48e45a740513248": ["Audio wird über ", ["environment"], " mit deren API-Schlüssel gesendet."],
   "e4b437458f47d6e7": "Aktualisiere die Umgebung, um diesen Anbieter zu nutzen",
+  "9fd5a64c700e6379": "Nutzt deine Claude-Code-Anmeldung",
+  "209f546f5006c794": "Melde dich zuerst in dieser Umgebung bei Claude Code an",
   "48f6766374016e4a": [["model"], " · Tippen, um Modell oder Schlüssel zu ändern"],
   "1923e86125bf5ba8": [["model"], " · Tippen, um das Modell zu ändern"],
   "eda17bb5374ff774": "Tippen, um den Schlüssel zu verwalten",

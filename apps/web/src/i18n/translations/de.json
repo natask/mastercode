@@ -12147,6 +12147,7 @@
   "aed00530c8bb0c82": ["Das Backend unter ", ["origin"], " hinzufügen?"],
   "f27e279e67a9c931": "Backend hinzugefügt",
   "7a8dae29148e27a5": "Die Umgebung ist gespeichert und verbindet sich beim App-Start neu.",
+  "737e62481be13763": "Diktat",
   "558601d482b1febd": "Das erfasste Fenster ist zu groß zum Anhängen.",
   "93fbb6b070dc4427": "Entferne einen Anhang und versuche die Aufnahme erneut.",
   "1da8e254fec84eb7": "Das erfasste Fenster konnte nicht im Entwurf gespeichert werden.",
@@ -16474,6 +16475,14 @@
       "v": "v"
     },
     " gespeicherten API-Schlüssel. Diese Auswahl gilt nur für dieses Gerät."
+  ],
+  "621eb25facc71abd": [
+    "Melde dich zuerst auf ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " bei Claude Code an und versuche es dann erneut."
   ],
   "04d1b655740efd75": "Diese Auswahl gilt nur für dieses Gerät. Wähle „Aus“, um die Freigabe zu beenden.",
   "7c34683f9c12650d": "Schlüssel entfernen…",

@@ -11834,6 +11834,7 @@
   "aed00530c8bb0c82": ["Add the backend at ", ["origin"], "?"],
   "f27e279e67a9c931": "Backend added",
   "7a8dae29148e27a5": "The environment is saved and will reconnect on app startup.",
+  "737e62481be13763": "Dictation",
   "558601d482b1febd": "The captured window is too large to attach.",
   "93fbb6b070dc4427": "Remove an attachment, then try this capture again.",
   "1da8e254fec84eb7": "The captured window could not be saved to the draft.",
@@ -16205,6 +16206,14 @@
       "v": "v"
     },
     ". This choice applies only to this device."
+  ],
+  "621eb25facc71abd": [
+    "Sign in to Claude Code on ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " first, then try again."
   ],
   "04d1b655740efd75": "This choice applies only to this device. Choose Off to stop sharing.",
   "7c34683f9c12650d": "Remove key…",

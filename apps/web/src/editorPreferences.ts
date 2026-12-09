@@ -22,7 +22,14 @@ import { shellEnvironment } from "./state/shell";
 import { useAtomCommand } from "./state/use-atom-command";
 import { readEnvironmentScope } from "./state/session";
 
-const LAST_EDITOR_KEY = "t3code:last-editor";
+// New key: the old one holds Cursor auto-saved as the first available editor, not a user choice.
+const LAST_EDITOR_KEY = "t3code:last-editor-v2";
+const DEFAULT_EDITOR: EditorId = "vscode";
+
+const firstAvailableEditor = (available: ReadonlySet<EditorId>): EditorId | null =>
+  available.has(DEFAULT_EDITOR)
+    ? DEFAULT_EDITOR
+    : (EDITORS.find((editor) => available.has(editor.id))?.id ?? null);
 
 export class PreferredEditorEnvironmentRequiredError extends Schema.TaggedError<PreferredEditorEnvironmentRequiredError>()(
   "PreferredEditorEnvironmentRequiredError",
@@ -58,7 +65,7 @@ export function usePreferredEditor(availableEditors: ReadonlyArray<EditorId>) {
   const effectiveEditor =
     lastEditor && availableEditors.includes(lastEditor)
       ? lastEditor
-      : (EDITORS.find((editor) => availableEditors.includes(editor.id))?.id ?? null);
+      : firstAvailableEditor(new Set(availableEditors));
 
   return [effectiveEditor, setLastEditor] as const;
 }
@@ -72,7 +79,7 @@ function resolveAndPersistPreferredEditor(availableEditors: readonly EditorId[])
     console.warn("Could not read the preferred editor.", error);
   }
   if (stored && availableEditorIds.has(stored)) return stored;
-  const editor = EDITORS.find((editor) => availableEditorIds.has(editor.id))?.id ?? null;
+  const editor = firstAvailableEditor(availableEditorIds);
   if (editor) {
     try {
       setLocalStorageItem(LAST_EDITOR_KEY, editor, EditorId);

@@ -32,10 +32,17 @@ Select **Set up** to scan the QR code for iOS or Android, then sign in to T3 Con
 
 ## Projects and conversation import
 
-Master App scans directories used by Claude Code, Codex, and Pi (turn on Pi under **Add more agents** to include Pi sessions).
+You do not need to import anything. Master App adds every folder you used with Claude Code, Codex, or Pi as a project, with its conversations as threads, when it starts, and keeps them current while it runs:
+
+- A new or changed Claude Code or Codex session shows up within a few seconds. Pi sessions and agent folders set in Settings are picked up every 10 minutes.
+- Imported threads start settled. Open **Settled** in the sidebar to find them.
+- Continuing an imported thread resumes the same Claude Code or Codex session.
+- A project or thread you delete stays deleted, even when its agent session changes later.
+
+The Welcome page and **Settings → Projects** still let you pick projects to import right away, before the first pass finishes. Master App scans directories used by Claude Code, Codex, and Pi (turn on Pi under **Add more agents** to include Pi sessions).
 
 - Git repositories active in the last 30 days with at least three conversations are pre-selected (excluding already-added projects, Codex scratch directories, and `Downloads`). Use **Review all** to customize the selection.
-- Conversations active in the last 30 days are imported so you can continue them in Master App.
+- Conversations in a chosen project are imported so you can continue them in Master App.
 
 ### Import limits
 

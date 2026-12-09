@@ -234,6 +234,19 @@ export const DesktopSnapShotEvent = Schema.Union([
 ]);
 export type DesktopSnapShotEvent = typeof DesktopSnapShotEvent.Type;
 
+/** System-wide dictation driven by the backslash key, outside Master's own windows. */
+export const DesktopGlobalDictationEvent = Schema.Union([
+  Schema.Struct({ type: Schema.Literal("start"), mode: Schema.Literals(["hold", "sticky"]) }),
+  Schema.Struct({ type: Schema.Literal("stop"), submit: Schema.Boolean }),
+  Schema.Struct({ type: Schema.Literal("cancel") }),
+  Schema.Struct({ type: Schema.Literal("unavailable"), reason: Schema.Literal("permission") }),
+]);
+export type DesktopGlobalDictationEvent = typeof DesktopGlobalDictationEvent.Type;
+export const DesktopGlobalDictationDelivery = Schema.Struct({
+  text: Schema.String.check(Schema.isMaxLength(100_000)),
+  submit: Schema.Boolean,
+});
+
 export const DesktopPendingSnapShot = Schema.Struct({
   id: DesktopSnapShotId,
   name: Schema.String,
@@ -1310,6 +1323,10 @@ export interface DesktopBridge {
   pasteAsText: () => Promise<void>;
   onMenuAction: (listener: (action: string) => void) => () => void;
   onSnapShotEvent: (listener: (event: DesktopSnapShotEvent) => void) => () => void;
+  globalDictation?: {
+    onEvent: (listener: (event: DesktopGlobalDictationEvent) => void) => () => void;
+    deliver: (input: typeof DesktopGlobalDictationDelivery.Type) => Promise<void>;
+  };
   onQuitShortcut: (listener: (event: QuitShortcutHintEvent) => void) => () => void;
   getWindowFullscreenState: () => boolean;
   onWindowFullscreenStateChange: (listener: (fullscreen: boolean) => void) => () => void;

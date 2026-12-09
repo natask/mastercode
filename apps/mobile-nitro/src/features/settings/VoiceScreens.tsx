@@ -15,6 +15,7 @@ import {
   AuthProvidersManageScope,
   AuthSettingsWriteScope,
   CLOUD_SPEECH_LABELS,
+  cloudSpeechUsesSignIn,
   CLOUD_SPEECH_PROVIDER_NAMES,
   CloudSpeechApiKey,
   CloudSpeechModelId,
@@ -794,27 +795,36 @@ export function CloudVoiceScreen() {
             const description =
               key === undefined
                 ? m(msg("Update the environment to use this provider"))
-                : isActive && routed
-                  ? canManage
-                    ? m(msg`${{ model: activeModel ?? "" }} · Tap to change model or key`)
-                    : m(msg`${{ model: activeModel ?? "" }} · Tap to change model`)
-                  : isActive && key && canManage
-                    ? m(msg("Tap to manage key"))
-                    : key
-                      ? routed
-                        ? m(msg("API key saved · choose a model to use it"))
-                        : m(msg("API key saved"))
-                      : canManage
-                        ? m(msg("Add an API key to use this provider"))
-                        : m(msg("Ask an environment administrator to add an API key"));
+                : cloudSpeechUsesSignIn(provider)
+                  ? key
+                    ? m(msg("Uses your Claude Code sign-in"))
+                    : m(msg("Sign in to Claude Code on this environment first"))
+                  : isActive && routed
+                    ? canManage
+                      ? m(msg`${{ model: activeModel ?? "" }} · Tap to change model or key`)
+                      : m(msg`${{ model: activeModel ?? "" }} · Tap to change model`)
+                    : isActive && key && canManage
+                      ? m(msg("Tap to manage key"))
+                      : key
+                        ? routed
+                          ? m(msg("API key saved · choose a model to use it"))
+                          : m(msg("API key saved"))
+                        : canManage
+                          ? m(msg("Add an API key to use this provider"))
+                          : m(msg("Ask an environment administrator to add an API key"));
             return (
               <ChoiceRow
                 key={provider}
                 title={label}
                 description={description}
                 selected={isActive}
-                disabled={key === undefined || (!key && !canManage) || saving}
+                disabled={
+                  key === undefined ||
+                  (cloudSpeechUsesSignIn(provider) ? !key : !key && !canManage) ||
+                  saving
+                }
                 onPress={() => {
+                  if (cloudSpeechUsesSignIn(provider) && isActive) return;
                   if (routed) {
                     beginEdit(provider, !isActive);
                     return;

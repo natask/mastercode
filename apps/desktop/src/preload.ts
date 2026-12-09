@@ -1,5 +1,6 @@
 import type {
   DesktopBridge,
+  DesktopGlobalDictationEvent,
   DesktopPreviewAnnotationVoiceEvent,
   DesktopPreviewFindResultEvent,
   DesktopPreviewOpenLinkEvent,
@@ -316,6 +317,19 @@ contextBridge.exposeInMainWorld("desktopBridge", {
     return () => {
       ipcRenderer.removeListener(IpcChannels.MENU_ACTION_CHANNEL, wrappedListener);
     };
+  },
+  globalDictation: {
+    onEvent: (listener) => {
+      const wrappedListener = (_event: Electron.IpcRendererEvent, event: unknown) => {
+        if (typeof event !== "object" || event === null || !("type" in event)) return;
+        listener(event as DesktopGlobalDictationEvent);
+      };
+      ipcRenderer.on(IpcChannels.GLOBAL_DICTATION_EVENT_CHANNEL, wrappedListener);
+      return () => {
+        ipcRenderer.removeListener(IpcChannels.GLOBAL_DICTATION_EVENT_CHANNEL, wrappedListener);
+      };
+    },
+    deliver: (input) => ipcRenderer.invoke(IpcChannels.GLOBAL_DICTATION_DELIVER_CHANNEL, input),
   },
   onSnapShotEvent: (listener) => {
     const wrappedListener = (_event: Electron.IpcRendererEvent, event: unknown) => {
