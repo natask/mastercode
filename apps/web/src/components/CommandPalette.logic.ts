@@ -241,10 +241,18 @@ export interface CommandPaletteItem {
   readonly secondary?: boolean;
 }
 
+export type CommandPaletteRunModifier = "shift" | "alt" | "mod";
+
 export interface CommandPaletteActionItem extends CommandPaletteItem {
   readonly kind: "action";
   readonly keepOpen?: boolean;
   readonly run: () => Promise<void>;
+  /** Footer label for Enter while the row is highlighted; "Select" when absent. */
+  readonly runLabel?: string;
+  /** What Enter or a click does with Shift, Option or Cmd held; without one, the plain run. */
+  readonly modifierRuns?: Partial<
+    Record<CommandPaletteRunModifier, { readonly label: string; readonly run: () => Promise<void> }>
+  >;
   /** A pin toggle on the row, also reached with the pin shortcut while the row is highlighted. */
   readonly pin?: CommandPaletteItemPin;
   /** Set on toggle rows; exposed to assistive technology as `aria-checked`. */
@@ -612,6 +620,8 @@ export function filterCommandPaletteGroups(
     };
     projectSearchItems: ReadonlyArray<CommandPaletteActionItem>;
     settingsSearchItems?: ReadonlyArray<CommandPaletteActionItem>;
+    /** macOS apps and window commands; on equal matches they rank above everything else. */
+    launcherSearchGroups?: ReadonlyArray<CommandPaletteGroup>;
     threadSearchItems: ReadonlyArray<CommandPaletteActionItem>;
     /** Threads whose messages match, best first; threads already listed are skipped. */
     threadMessageItems?: ReadonlyArray<CommandPaletteActionItem>;
@@ -648,7 +658,9 @@ export function filterCommandPaletteGroups(
   if (isActionsFilter) {
     baseGroups = baseGroups.filter((group) => group.value === "actions");
   } else if (!input.isInSubmenu) {
-    baseGroups = baseGroups.filter((group) => group.value !== "recent-threads");
+    baseGroups = baseGroups.filter(
+      (group) => group.value !== "recent-threads" && group.value !== "launcher-open-apps",
+    );
   }
 
   const searchableGroups = [...baseGroups];
@@ -656,6 +668,9 @@ export function filterCommandPaletteGroups(
   // On equal match classes, groups keep this order: threads, what people search
   // for most, right after commands.
   if (searchesEverything) {
+    searchableGroups.unshift(
+      ...(input.launcherSearchGroups ?? []).filter((group) => group.items.length > 0),
+    );
     if (input.allOptions && input.allOptions.nestedItems.length > 0) {
       searchableGroups.push({
         value: "nested-search",

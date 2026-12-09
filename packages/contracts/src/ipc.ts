@@ -1120,6 +1120,83 @@ export const DesktopAppleSpeechTranscribeInputSchema = Schema.Struct({
   pcm: Schema.Uint8Array,
 });
 
+export const DesktopLauncherAppSchema = Schema.Struct({
+  name: Schema.String,
+  bundleId: Schema.String,
+  path: Schema.String,
+});
+export type DesktopLauncherApp = typeof DesktopLauncherAppSchema.Type;
+
+export const DesktopLauncherWindowsSchema = Schema.Struct({
+  /** Without Accessibility, counts cover on-screen windows only and titles are empty. */
+  trusted: Schema.Boolean,
+  apps: Schema.Array(
+    Schema.Struct({
+      pid: Schema.Int,
+      bundleId: Schema.String,
+      count: Schema.Int,
+      titles: Schema.Array(Schema.String),
+    }),
+  ),
+});
+export type DesktopLauncherWindows = typeof DesktopLauncherWindowsSchema.Type;
+
+export const DesktopLauncherOpenModeSchema = Schema.Literals([
+  "new-window",
+  "new-instance",
+  "focus",
+]);
+export type DesktopLauncherOpenMode = typeof DesktopLauncherOpenModeSchema.Type;
+
+export const DesktopLauncherLayoutSchema = Schema.Literals([
+  "left",
+  "right",
+  "top",
+  "bottom",
+  "left-third",
+  "center-third",
+  "right-third",
+  "left-two-thirds",
+  "right-two-thirds",
+  "maximize",
+  "center",
+]);
+export type DesktopLauncherLayout = typeof DesktopLauncherLayoutSchema.Type;
+
+const DesktopLauncherBundleIdSchema = Schema.String.check(Schema.isMaxLength(256));
+
+/** `previous` is the app that was in front when the launcher hotkey brought Master forward. */
+const DesktopLauncherTargetSchema = Schema.Literals(["previous", "self"]);
+
+export const DesktopLauncherActionSchema = Schema.Union([
+  Schema.Struct({
+    kind: Schema.Literal("open"),
+    bundleId: DesktopLauncherBundleIdSchema,
+    mode: DesktopLauncherOpenModeSchema,
+  }),
+  Schema.Struct({
+    kind: Schema.Literal("tile"),
+    layout: DesktopLauncherLayoutSchema,
+    target: DesktopLauncherTargetSchema,
+  }),
+  Schema.Struct({
+    kind: Schema.Literal("split"),
+    bundleId: DesktopLauncherBundleIdSchema,
+    target: DesktopLauncherTargetSchema,
+  }),
+  Schema.Struct({ kind: Schema.Literal("tile-app"), target: DesktopLauncherTargetSchema }),
+]);
+export type DesktopLauncherAction = typeof DesktopLauncherActionSchema.Type;
+
+export const DesktopLauncherResultSchema = Schema.Union([
+  Schema.Struct({ ok: Schema.Literal(true) }),
+  Schema.Struct({
+    ok: Schema.Literal(false),
+    code: Schema.Literals(["permission-needed", "unavailable", "failed"]),
+  }),
+]);
+export type DesktopLauncherResult = typeof DesktopLauncherResultSchema.Type;
+
 export const SystemSettingsPaneSchema = Schema.Literals(["full-disk-access"]);
 export type SystemSettingsPane = typeof SystemSettingsPaneSchema.Type;
 
@@ -1269,6 +1346,17 @@ export interface DesktopBridge {
     supportedLocales: () => Promise<readonly string[]>;
     prepare: (locale: string) => Promise<DesktopAppleSpeechResult>;
     transcribe: (input: { locale: string; pcm: Uint8Array }) => Promise<DesktopAppleSpeechResult>;
+  };
+  /** The macOS app launcher and window manager; absent off macOS and in older desktop builds. */
+  launcher?: {
+    listApps: () => Promise<readonly DesktopLauncherApp[]>;
+    listWindows: () => Promise<DesktopLauncherWindows | null>;
+    /** A small PNG data URL, or null when macOS has no icon for the path. */
+    appIcon: (path: string) => Promise<string | null>;
+    run: (action: DesktopLauncherAction) => Promise<DesktopLauncherResult>;
+    /** Puts Master behind the app that was in front before the launcher hotkey. */
+    dismiss: () => Promise<void>;
+    openAccessibilitySettings: () => Promise<void>;
   };
 }
 

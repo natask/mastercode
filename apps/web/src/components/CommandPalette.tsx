@@ -89,6 +89,8 @@ import {
   WorkflowIcon,
 } from "lucide-react";
 import { openThreadFind } from "./chat/threadFindStore";
+import { useCommandPaletteLauncherItems } from "./CommandPaletteLauncherItems";
+import { endLauncherSession, keepMasterAfterLauncher } from "../launcher/launcherSession";
 import { preloadThreadPullRequestsPanel } from "./chat/rightPanelSurfacePreload";
 import { dispatchPreviewAction } from "./preview/previewActionBus";
 import { previewBridge } from "./preview/previewBridge";
@@ -232,6 +234,7 @@ import {
   RECENT_THREAD_LIMIT,
   createCommandPaletteSearchState,
   type CommandPaletteGroup,
+  type CommandPaletteRunModifier,
   resolveAddProjectEntry,
   type AddProjectCloneFlow,
   type AddProjectEnvironmentOption,
@@ -344,7 +347,10 @@ const NEW_THREAD_NO_PROJECT_VALUE = "new-thread-in:no-project";
 export function CommandPalette({ children }: { children: ReactNode }) {
   useCommandPaletteMount();
   const state = useCommandPaletteStore();
-  const setOpen = (open: boolean) => dispatchCommandPalette({ _tag: "SetOpen", open });
+  const setOpen = (open: boolean) => {
+    dispatchCommandPalette({ _tag: "SetOpen", open });
+    if (!open) endLauncherSession();
+  };
   const openChildSearch = (mode: "files" | "content", context: CommandPaletteReturnContext) =>
     dispatchCommandPalette({ _tag: "OpenChildSearch", mode, context });
   const composerHandleRef = useRef<ChatComposerHandle | null>(null);
@@ -549,6 +555,7 @@ function OpenCommandPaletteDialog(props: {
   const desktopLocalBootstraps = useDesktopLocalBootstraps();
   const primaryEnvironmentId = usePrimaryEnvironmentId();
   const settingsSearchItems = useCommandPaletteSettingsItems(deferredQuery.trim().length > 0);
+  const launcherItems = useCommandPaletteLauncherItems(deferredQuery.trim().length > 0);
   const { activeDraftThread, activeThread, defaultProjectRef, handleNewThread } =
     useHandleNewThread();
   const paletteRouteTarget = useThreadRouteTarget();
@@ -2030,7 +2037,10 @@ function OpenCommandPaletteDialog(props: {
     });
   }
 
-  const rootGroups = buildRootGroups({ actionItems, recentThreadItems }, messages);
+  const rootGroups = [
+    ...(launcherItems.openAppsGroup ? [launcherItems.openAppsGroup] : []),
+    ...buildRootGroups({ actionItems, recentThreadItems }, messages),
+  ];
   const sourceSelectionViewValue =
     addProjectEnvironmentId === null ? null : `sources:${addProjectEnvironmentId}`;
   const activeGroups =
@@ -2079,6 +2089,7 @@ function OpenCommandPaletteDialog(props: {
         : {}),
       projectSearchItems: projectSearchItems,
       settingsSearchItems,
+      launcherSearchGroups: launcherItems.searchGroups,
       threadSearchItems:
         isLinkedThreadSearch && linkedThreadSearch?.linkedThreads
           ? buildLinkedThreadActionItems(
@@ -3093,6 +3104,35 @@ function OpenCommandPaletteDialog(props: {
       return;
     }
 
+    if (event.key === "Enter" && !event.nativeEvent.isComposing && event.keyCode !== 229) {
+      const modifier: CommandPaletteRunModifier | null = event.shiftKey
+        ? "shift"
+        : event.altKey
+          ? "alt"
+          : isPrimaryModifierPressed(event)
+            ? "mod"
+            : null;
+      const highlightedItem = modifier
+        ? findHighlightedCommandPaletteItem(
+            displayedGroups,
+            highlightedItemValue ??
+              (autoHighlightsFirstRow ? resultRows.itemValues[0] : undefined) ??
+              null,
+          )
+        : null;
+      if (
+        modifier &&
+        highlightedItem?.kind === "action" &&
+        highlightedItem.modifierRuns?.[modifier]
+      ) {
+        (event as typeof event & { preventBaseUIHandler?: () => void }).preventBaseUIHandler?.();
+        event.preventDefault();
+        event.stopPropagation();
+        executeItem(highlightedItem, modifier);
+        return;
+      }
+    }
+
     if (event.ctrlKey || event.shiftKey || event.altKey || event.metaKey) return;
 
     if (
@@ -3176,7 +3216,10 @@ function OpenCommandPaletteDialog(props: {
     }
   }
 
-  function executeItem(item: CommandPaletteActionItem | CommandPaletteSubmenuItem): void {
+  function executeItem(
+    item: CommandPaletteActionItem | CommandPaletteSubmenuItem,
+    modifier?: CommandPaletteRunModifier,
+  ): void {
     if (item.disabled) {
       return;
     }
@@ -3186,11 +3229,13 @@ function OpenCommandPaletteDialog(props: {
       return;
     }
 
+    if (!item.value.startsWith("launcher:")) keepMasterAfterLauncher();
     if (!item.keepOpen) {
       setOpen(false);
     }
 
-    void item.run().catch((error: unknown) => {
+    const run = (modifier && item.modifierRuns?.[modifier]?.run) ?? item.run;
+    void run().catch((error: unknown) => {
       toastManager.add(
         stackedThreadToast({
           type: "error",
@@ -3417,18 +3462,26 @@ function OpenCommandPaletteDialog(props: {
       />
     ) : null;
 
+  const highlightedLauncherItem = findHighlightedCommandPaletteItem(
+    displayedGroups,
+    highlightedItemValue ?? (autoHighlightsFirstRow ? resultRows.itemValues[0] : undefined) ?? null,
+  );
+  const highlightedRunLabels =
+    highlightedLauncherItem?.kind === "action" ? highlightedLauncherItem : null;
   const footerActionLabel =
-    newProjectFlow !== null
-      ? highlightedItemValue === null
-        ? gt`Create`
-        : highlightedItemValue === newProjectPublishToggleValue
-          ? gt`Toggle`
-          : gt`Select`
-      : addProjectCloneFlow?.step === "repository"
-        ? (remoteProjectButtonLabel ?? gt`Continue`)
-        : !canSubmitBrowsePath || hasHighlightedBrowseItem
-          ? gt`Select`
-          : undefined;
+    highlightedRunLabels?.runLabel !== undefined
+      ? highlightedRunLabels.runLabel
+      : newProjectFlow !== null
+        ? highlightedItemValue === null
+          ? gt`Create`
+          : highlightedItemValue === newProjectPublishToggleValue
+            ? gt`Toggle`
+            : gt`Select`
+        : addProjectCloneFlow?.step === "repository"
+          ? (remoteProjectButtonLabel ?? gt`Continue`)
+          : !canSubmitBrowsePath || hasHighlightedBrowseItem
+            ? gt`Select`
+            : undefined;
 
   const footerTrailing = canOpenProjectFromFileManager ? (
     <CommandFooterAction
@@ -3453,6 +3506,7 @@ function OpenCommandPaletteDialog(props: {
       aria-label={gt`Command palette`}
       autoHighlight={autoHighlightsFirstRow ? "always" : false}
       footerActionLabel={footerActionLabel}
+      footerModifierHints={highlightedRunLabels?.modifierRuns}
       footerTrailing={footerTrailing}
       inputAccessory={inputAccessory}
       inputProps={{

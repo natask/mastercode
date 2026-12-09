@@ -158,3 +158,9 @@ export const COMPLETE_LEGACY_LOCAL_STORAGE_CHANNEL = "desktop:complete-legacy-lo
 export const RESTART_AUDIO_SERVICE_CHANNEL = "desktop:restart-audio-service";
 
 export const START_FILE_DRAG_CHANNEL = "desktop:start-file-drag";
+export const LAUNCHER_LIST_APPS_CHANNEL = "desktop:launcher-list-apps";
+export const LAUNCHER_LIST_WINDOWS_CHANNEL = "desktop:launcher-list-windows";
+export const LAUNCHER_APP_ICON_CHANNEL = "desktop:launcher-app-icon";
+export const LAUNCHER_RUN_CHANNEL = "desktop:launcher-run";
+export const LAUNCHER_DISMISS_CHANNEL = "desktop:launcher-dismiss";
+export const LAUNCHER_ACCESSIBILITY_SETTINGS_CHANNEL = "desktop:launcher-accessibility-settings";

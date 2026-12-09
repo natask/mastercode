@@ -4,6 +4,14 @@ import { type ComponentProps, type ReactNode, type RefObject } from "react";
 
 import { Command, CommandFooter, CommandInput, CommandPanel } from "./ui/command";
 import { Kbd, KbdGroup } from "./ui/kbd";
+import type { CommandPaletteRunModifier } from "./CommandPalette.logic";
+
+// Mac glyphs: these hints only appear for macOS launcher rows.
+const MODIFIER_HINT_ORDER: ReadonlyArray<readonly [CommandPaletteRunModifier, string]> = [
+  ["shift", "⇧↵"],
+  ["alt", "⌥↵"],
+  ["mod", "⌘↵"],
+];
 
 /**
  * A view replacing another inside an open dialog mounts with focus on the body,
@@ -40,6 +48,9 @@ type CommandPaletteContentProps = Omit<ComponentProps<typeof Command>, "children
   readonly children: ReactNode;
   readonly escapeLabel?: ReactNode;
   readonly footerActionLabel?: ReactNode;
+  readonly footerModifierHints?:
+    | Partial<Record<CommandPaletteRunModifier, { readonly label: string }>>
+    | undefined;
   readonly footerTrailing?: ReactNode;
   readonly inputAccessory?: ReactNode;
   readonly inputProps: ComponentProps<typeof CommandInput>;
@@ -53,6 +64,7 @@ export function CommandPaletteContent({
   children,
   escapeLabel,
   footerActionLabel,
+  footerModifierHints,
   footerTrailing,
   inputAccessory,
   inputProps,
@@ -107,6 +119,17 @@ export function CommandPaletteContent({
                 <span>{footerActionLabel}</span>
               </KbdGroup>
             ) : null}
+            {footerModifierHints
+              ? MODIFIER_HINT_ORDER.map(([modifier, key]) => {
+                  const hint = footerModifierHints[modifier];
+                  return hint ? (
+                    <KbdGroup key={modifier}>
+                      <Kbd>{key}</Kbd>
+                      <span>{hint.label}</span>
+                    </KbdGroup>
+                  ) : null;
+                })
+              : null}
             {showBackHint ? (
               <KbdGroup>
                 <Kbd>Backspace</Kbd>
