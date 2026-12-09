@@ -246,6 +246,16 @@ export const DesktopGlobalDictationDelivery = Schema.Struct({
   text: Schema.String.check(Schema.isMaxLength(100_000)),
   submit: Schema.Boolean,
 });
+/** The window that was focused when dictation started, for agent mode; null when unavailable. */
+export const DesktopGlobalDictationSnapShot = Schema.NullOr(
+  Schema.Struct({
+    capturedAt: Schema.String,
+    appName: Schema.String,
+    windowTitle: Schema.String,
+    sizeBytes: Schema.Number,
+    dataUrl: Schema.String,
+  }),
+);
 
 export const DesktopPendingSnapShot = Schema.Struct({
   id: DesktopSnapShotId,
@@ -1326,6 +1336,7 @@ export interface DesktopBridge {
   globalDictation?: {
     onEvent: (listener: (event: DesktopGlobalDictationEvent) => void) => () => void;
     deliver: (input: typeof DesktopGlobalDictationDelivery.Type) => Promise<void>;
+    snapShot: () => Promise<typeof DesktopGlobalDictationSnapShot.Type>;
   };
   onQuitShortcut: (listener: (event: QuitShortcutHintEvent) => void) => () => void;
   getWindowFullscreenState: () => boolean;

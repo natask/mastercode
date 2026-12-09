@@ -12033,6 +12033,8 @@
   "aed00530c8bb0c82": ["¿Añadir el backend en ", ["origin"], "?"],
   "f27e279e67a9c931": "Backend añadido",
   "7a8dae29148e27a5": "El entorno está guardado y se volverá a conectar al iniciar la app.",
+  "55581ab362451920": "No se pudo enviar a la bandeja de entrada",
+  "8c3e2723f9f971a6": "Enviado a la bandeja de entrada",
   "737e62481be13763": "Dictado",
   "558601d482b1febd": "La ventana capturada es demasiado grande para adjuntarla.",
   "93fbb6b070dc4427": "Quita un adjunto y vuelve a intentar esta captura.",

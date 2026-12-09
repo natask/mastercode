@@ -12117,6 +12117,8 @@
   "aed00530c8bb0c82": ["Ajouter le backend à l’adresse ", ["origin"], " ?"],
   "f27e279e67a9c931": "Backend ajouté",
   "7a8dae29148e27a5": "L’environnement est enregistré et se reconnectera au démarrage de l’app.",
+  "55581ab362451920": "Impossible d’envoyer dans la boîte de réception",
+  "8c3e2723f9f971a6": "Envoyé dans la boîte de réception",
   "737e62481be13763": "Dictée",
   "558601d482b1febd": "La fenêtre capturée est trop volumineuse pour être jointe.",
   "93fbb6b070dc4427": "Retirez une pièce jointe, puis relancez cette capture.",

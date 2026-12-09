@@ -13092,6 +13092,8 @@
   "aed00530c8bb0c82": ["Dodać backend pod ", ["origin"], "?"],
   "f27e279e67a9c931": "Backend dodany",
   "7a8dae29148e27a5": "Środowisko jest zapisane i połączy się ponownie przy uruchomieniu aplikacji.",
+  "55581ab362451920": "Nie udało się wysłać do skrzynki odbiorczej",
+  "8c3e2723f9f971a6": "Wysłano do skrzynki odbiorczej",
   "737e62481be13763": "Dyktowanie",
   "558601d482b1febd": "Przechwycone okno jest za duże do załączenia.",
   "93fbb6b070dc4427": "Usuń załącznik i spróbuj ponownie tego przechwycenia.",
