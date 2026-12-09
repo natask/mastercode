@@ -65,6 +65,10 @@ The most common defect in this repo is a change that works on the path you teste
 - **Languages.** Translate user-facing copy in `apps/{web,mobile}/src/i18n/translations` (`vp run i18n:generate` / `vp run i18n:check`) and `apps/marketing/src/i18n`. See [14_i18n.md](docs/internals/14_i18n.md).
 - **Docs.** Check whether the change makes existing guidance inaccurate. Follow [Documentation](#documentation).
 
+## Applying changes to the installed app
+
+When the user asks for a change to Master Code itself and wants it live, commit it to `main`, then run `scripts/install-mastercode.sh`. It builds, signs with the local "Personal" certificate, then quits, replaces and reopens `/Applications/Master Code.app`. The quit-and-reopen step runs detached, so the script works from a thread inside Master Code; that thread ends when the app quits, so tell the user before you run it.
+
 ## Dev servers and test data
 
 See [00_development.md](docs/operations/00_development.md) for setup, ports, seeding (`vp run migrate-dev-db`), and [reusable dev auth](docs/operations/00_development.md#reusable-dev-credential). Agent-specific rules:
