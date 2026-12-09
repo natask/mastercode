@@ -9,26 +9,37 @@ export const CloudSpeechApiKey = TrimmedNonEmptyString.check(
   Schema.isPattern(/^(?![a-z][a-z\d+.-]*:\/\/)[!-~]+$/i),
 );
 
-export const CloudSpeechProvider = Schema.Literals(["openai", "xai", "openrouter", "elevenlabs"]);
+export const CloudSpeechProvider = Schema.Literals([
+  "openai",
+  "xai",
+  "openrouter",
+  "elevenlabs",
+  "claude",
+]);
 export type CloudSpeechProvider = typeof CloudSpeechProvider.Type;
 export const CLOUD_SPEECH_LABELS = {
   openai: "OpenAI",
   xai: "Grok Voice Transcribe",
   openrouter: "OpenRouter",
   elevenlabs: "ElevenLabs",
+  claude: "Claude (your Claude Code sign-in)",
 } as const;
 export const CLOUD_SPEECH_PROVIDER_NAMES = {
   openai: "OpenAI",
   xai: "xAI",
   openrouter: "OpenRouter",
   elevenlabs: "ElevenLabs",
+  claude: "Anthropic",
 } as const;
+/** Providers that use a local agent sign-in instead of an API key. */
+export const cloudSpeechUsesSignIn = (provider: CloudSpeechProvider) => provider === "claude";
 /** Servers that predate OpenRouter report only the first two providers. */
 export const CloudSpeechKeys = Schema.Struct({
   openai: Schema.Boolean,
   xai: Schema.Boolean,
   openrouter: Schema.optionalKey(Schema.Boolean),
   elevenlabs: Schema.optionalKey(Schema.Boolean),
+  claude: Schema.optionalKey(Schema.Boolean),
 });
 export type CloudSpeechKeys = typeof CloudSpeechKeys.Type;
 

@@ -11928,6 +11928,7 @@
   "aed00530c8bb0c82": ["Lägga till backenden på ", ["origin"], "?"],
   "f27e279e67a9c931": "Backend tillagd",
   "7a8dae29148e27a5": "Miljön är sparad och återansluter när appen startar.",
+  "737e62481be13763": "Diktering",
   "558601d482b1febd": "Det inspelade fönstret är för stort för att bifogas.",
   "93fbb6b070dc4427": "Ta bort en bilaga och försök sedan med inspelningen igen.",
   "1da8e254fec84eb7": "Det inspelade fönstret kunde inte sparas i utkastet.",
@@ -16280,6 +16281,14 @@
       "v": "v"
     },
     ". Det här valet gäller bara den här enheten."
+  ],
+  "621eb25facc71abd": [
+    "Logga in på Claude Code på ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " först och försök sedan igen."
   ],
   "04d1b655740efd75": "Det här valet gäller bara den här enheten. Välj Av för att sluta dela.",
   "7c34683f9c12650d": "Ta bort nyckel…",

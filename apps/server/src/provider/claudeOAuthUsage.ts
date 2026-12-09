@@ -96,7 +96,7 @@ export function claudeOAuthUsageToUpdate(body: unknown): ProviderUsageLimitsUpda
 }
 
 /** Reads the account's sign-in the way Claude Code stores it: Keychain on macOS, a file elsewhere. */
-const readClaudeOAuthToken = Effect.fn("readClaudeOAuthToken")(function* (
+export const readClaudeOAuthToken = Effect.fn("readClaudeOAuthToken")(function* (
   configDir: string | undefined,
 ) {
   const platform = yield* HostProcess.Platform;

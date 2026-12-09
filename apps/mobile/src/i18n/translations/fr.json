@@ -3462,6 +3462,8 @@
   "6c91097864a2f81e": "Vérification des clés d’API…",
   "f48e45a740513248": ["L’audio est envoyé via ", ["environment"], " avec sa clé d’API."],
   "e4b437458f47d6e7": "Mettez à jour l’environnement pour utiliser ce fournisseur",
+  "9fd5a64c700e6379": "Utilise votre connexion Claude Code",
+  "209f546f5006c794": "Connectez-vous d’abord à Claude Code dans cet environnement",
   "48f6766374016e4a": [["model"], " · Touchez pour changer de modèle ou de clé"],
   "1923e86125bf5ba8": [["model"], " · Touchez pour changer de modèle"],
   "eda17bb5374ff774": "Touchez pour gérer la clé",

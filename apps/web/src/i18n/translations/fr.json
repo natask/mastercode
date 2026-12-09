@@ -12056,6 +12056,7 @@
   "aed00530c8bb0c82": ["Ajouter le backend à l’adresse ", ["origin"], " ?"],
   "f27e279e67a9c931": "Backend ajouté",
   "7a8dae29148e27a5": "L’environnement est enregistré et se reconnectera au démarrage de l’app.",
+  "737e62481be13763": "Dictée",
   "558601d482b1febd": "La fenêtre capturée est trop volumineuse pour être jointe.",
   "93fbb6b070dc4427": "Retirez une pièce jointe, puis relancez cette capture.",
   "1da8e254fec84eb7": "La fenêtre capturée n’a pas pu être enregistrée dans le brouillon.",
@@ -16435,6 +16436,14 @@
       "v": "v"
     },
     ". Ce choix ne s’applique qu’à cet appareil."
+  ],
+  "621eb25facc71abd": [
+    "Connectez-vous d’abord à Claude Code sur ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    ", puis réessayez."
   ],
   "04d1b655740efd75": "Ce choix ne s’applique qu’à cet appareil. Choisissez Désactivé pour arrêter le partage.",
   "7c34683f9c12650d": "Supprimer la clé…",

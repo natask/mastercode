@@ -3394,6 +3394,8 @@
   "6c91097864a2f81e": "Checking API keys…",
   "f48e45a740513248": ["Audio is sent through ", ["environment"], " using its API key."],
   "e4b437458f47d6e7": "Update the environment to use this provider",
+  "9fd5a64c700e6379": "Uses your Claude Code sign-in",
+  "209f546f5006c794": "Sign in to Claude Code on this environment first",
   "48f6766374016e4a": [["model"], " · Tap to change model or key"],
   "1923e86125bf5ba8": [["model"], " · Tap to change model"],
   "eda17bb5374ff774": "Tap to manage key",

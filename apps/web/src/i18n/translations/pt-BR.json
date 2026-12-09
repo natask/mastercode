@@ -12016,6 +12016,7 @@
   "aed00530c8bb0c82": ["Adicionar o backend em ", ["origin"], "?"],
   "f27e279e67a9c931": "Backend adicionado",
   "7a8dae29148e27a5": "O ambiente foi salvo e vai se reconectar quando o app iniciar.",
+  "737e62481be13763": "Ditado",
   "558601d482b1febd": "A janela capturada é grande demais para anexar.",
   "93fbb6b070dc4427": "Remova um anexo e tente esta captura novamente.",
   "1da8e254fec84eb7": "Não foi possível salvar a janela capturada no rascunho.",
@@ -16390,6 +16391,14 @@
       "v": "v"
     },
     ". Esta escolha vale só para este dispositivo."
+  ],
+  "621eb25facc71abd": [
+    "Entre no Claude Code em ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " primeiro e tente novamente."
   ],
   "04d1b655740efd75": "Esta escolha vale só para este dispositivo. Escolha Desativado para parar de compartilhar.",
   "7c34683f9c12650d": "Remover chave…",

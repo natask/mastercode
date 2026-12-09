@@ -419,7 +419,7 @@ export const VoiceTranscriptionDestination = Schema.Union([
   Schema.Struct({
     kind: Schema.Literal("cloud"),
     environmentId: EnvironmentId,
-    provider: Schema.Literals(["openai", "xai", "elevenlabs"]),
+    provider: Schema.Literals(["openai", "xai", "elevenlabs", "claude"]),
   }),
   Schema.Struct({
     kind: Schema.Literal("cloud"),
@@ -1446,6 +1446,8 @@ export const CloudSpeechCredentials = Schema.Struct({
   xai: CloudSpeechCredential,
   openrouter: CloudSpeechCredential,
   elevenlabs: CloudSpeechCredential,
+  // Claude transcribes with the local Claude Code sign-in, so this slot never holds a secret.
+  claude: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(""))),
 });
 
 export const ServerSettings = Schema.Struct({
@@ -1488,7 +1490,7 @@ export const ServerSettings = Schema.Struct({
   enablePreviewTunnel: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(true))),
   cloudSpeechCredentials: CloudSpeechCredentials.pipe(
     Schema.withDecodingDefault(
-      Effect.succeed({ openai: "", xai: "", openrouter: "", elevenlabs: "" }),
+      Effect.succeed({ openai: "", xai: "", openrouter: "", elevenlabs: "", claude: "" }),
     ),
   ),
   speechModelId: Schema.String.pipe(
@@ -2217,6 +2219,7 @@ export const ServerSettingsPatch = Schema.Struct({
       xai: Schema.optionalKey(SettingsSecretValue),
       openrouter: Schema.optionalKey(SettingsSecretValue),
       elevenlabs: Schema.optionalKey(SettingsSecretValue),
+      claude: Schema.optionalKey(Schema.String),
     }),
   ),
   speechModelId: Schema.optionalKey(Schema.String),

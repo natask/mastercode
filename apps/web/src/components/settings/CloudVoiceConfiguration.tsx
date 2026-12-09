@@ -19,6 +19,7 @@ import {
   DEFAULT_OPENROUTER_TRANSCRIPTION_MODEL,
   CLOUD_SPEECH_LABELS,
   CLOUD_SPEECH_PROVIDER_NAMES,
+  cloudSpeechUsesSignIn,
   isSecretReference,
   type CloudSpeechModel,
   type CloudSpeechProvider,
@@ -226,7 +227,8 @@ export function CloudVoiceConfiguration({
     );
   const connected = canUse && prepared !== null;
   // Fixed providers edit the key only when nothing is saved or the device already uses them.
-  const editingKey = canManage && saved !== undefined && (routed || active || !saved);
+  const signIn = cloudSpeechUsesSignIn(provider);
+  const editingKey = !signIn && canManage && saved !== undefined && (routed || active || !saved);
   const keyReady = draft.trim() ? credential !== undefined : Boolean(saved);
   // The model is chosen in voice settings once OpenRouter is set up; it starts at the default.
   const destination = (): CloudDestination =>
@@ -424,6 +426,12 @@ export function CloudVoiceConfiguration({
               >
                 {keyField}
               </form>
+            ) : signIn && !saved ? (
+              <p>
+                <T>
+                  Sign in to Claude Code on <Var>{environment.label}</Var> first, then try again.
+                </T>
+              </p>
             ) : !saved ? (
               <p>
                 <T>
@@ -443,7 +451,7 @@ export function CloudVoiceConfiguration({
           </p>
         )}
         <DialogFooter>
-          {connected && canManage && saved && (active || routed) && !remove && (
+          {connected && canManage && saved && !signIn && (active || routed) && !remove && (
             <div className="sm:mr-auto">
               <Button
                 type="button"

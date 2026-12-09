@@ -3411,6 +3411,8 @@
   "6c91097864a2f81e": "Kontrollerar API-nycklar…",
   "f48e45a740513248": ["Ljudet skickas via ", ["environment"], " med dess API-nyckel."],
   "e4b437458f47d6e7": "Uppdatera miljön för att använda den här leverantören",
+  "9fd5a64c700e6379": "Använder din Claude Code-inloggning",
+  "209f546f5006c794": "Logga in på Claude Code i den här miljön först",
   "48f6766374016e4a": [["model"], " · Tryck för att byta modell eller nyckel"],
   "1923e86125bf5ba8": [["model"], " · Tryck för att byta modell"],
   "eda17bb5374ff774": "Tryck för att hantera nyckeln",

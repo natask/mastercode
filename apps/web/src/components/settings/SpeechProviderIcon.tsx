@@ -23,6 +23,14 @@ export function SpeechProviderIcon({
     return <ProviderPackageIcon icon={elevenLabsIcon} aria-hidden className="size-4 shrink-0" />;
   if (provider === "xai")
     return <ProviderPackageIcon icon={xaiIcon} aria-hidden className="size-4 shrink-0" />;
+  if (provider === "claude")
+    return (
+      <ProviderInstanceIcon
+        driverKind={ProviderDriverKind.make("claudeAgent")}
+        displayName={CLOUD_SPEECH_LABELS.claude}
+        iconClassName="size-4"
+      />
+    );
   return (
     <ProviderInstanceIcon
       driverKind={ProviderDriverKind.make("codex")}
