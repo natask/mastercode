@@ -1,6 +1,6 @@
 {
   "2f12aac186faed40": "Nie udało się uruchomić Master App",
-  "eb7a98801da6a8d7": "Ten katalog domowy T3 jest niedostępny",
+  "98e9100caada7118": "Ten katalog domowy Master App jest niedostępny",
   "0d4569fb5cff90e0": "Sprawdzanie, czy jest nowsza wersja…",
   "be924a534cb8ecc5": ["Wersja ", ["version"], " jest dostępna. Może zawierać poprawkę."],
   "72dea87608e4858d": ["Zaktualizuj do wersji ", ["version"]],
@@ -39,25 +39,25 @@
   "fd20df8395ac3f8f": "Przy tym uruchomieniu Master App użyje backendu Windows i spróbuje ponownie z WSL przy następnym starcie aplikacji.",
   "1d2cdba7f33a334f": "Nie udało się uruchomić backendu WSL",
   "5fda256b407f52cf": "Przechodzimy na backend Windows, aby Master App mógł się otworzyć. Po naprawieniu dystrybucji WSL włącz ponownie backend WSL w Ustawienia > Udostępnianie i dostęp.",
-  "89dfdf17923afd23": "Inny serwer Master App, na przykład usługa w tle, korzysta z tego katalogu danych albo jest dla niego skonfigurowana starsza usługa w tle. Zatrzymaj ten serwer lub wykonaj `t3 update`. Jeśli starszy program uruchamiający nie może się zaktualizować, wykonaj `t3 service uninstall`, a opcjonalnie zainstaluj ponownie poleceniem `t3 service install` z aktualnego interfejsu CLI. Użyj `npx t3@latest`, jeśli polecenie `t3` nie istnieje lub jest nieaktualne, i do każdego polecenia przekaż `--base-dir` z katalogiem domowym T3 usługi. Następnie otwórz Master App ponownie. Możesz też ustawić oddzielne T3CODE_HOME i sparować się z uruchomionym serwerem.",
-  "fbe55faba6242b25": [
-    "Usługa w tle Master App korzysta z tego katalogu domowego T3 (PID ",
+  "803357ed2625f5a7": "Inny serwer Master App, na przykład usługa w tle, korzysta z tego katalogu danych albo jest dla niego skonfigurowana starsza usługa w tle. Zatrzymaj ten serwer lub wykonaj `t3 update`. Jeśli starszy program uruchamiający nie może się zaktualizować, wykonaj `t3 service uninstall`, a opcjonalnie zainstaluj ponownie poleceniem `t3 service install` z aktualnego interfejsu CLI. Użyj `npx t3@latest`, jeśli polecenie `t3` nie istnieje lub jest nieaktualne, i do każdego polecenia przekaż `--base-dir` z katalogiem domowym Master App usługi. Następnie otwórz Master App ponownie. Możesz też ustawić oddzielne T3CODE_HOME i sparować się z uruchomionym serwerem.",
+  "c143958feb2ceca9": [
+    "Usługa w tle Master App korzysta z tego katalogu domowego Master App (PID ",
     ["pid"],
     ", port ",
     ["port"],
     ", wersja ",
     ["version"],
-    "). Zatrzymaj ją poleceniem `t3 service uninstall`, przekazując `--base-dir` z tym katalogiem domowym T3, a następnie otwórz Master App ponownie. Możesz też ustawić oddzielne T3CODE_HOME i sparować się z uruchomionym serwerem."
+    "). Zatrzymaj ją poleceniem `t3 service uninstall`, przekazując `--base-dir` z tym katalogiem domowym Master App, a następnie otwórz Master App ponownie. Możesz też ustawić oddzielne T3CODE_HOME i sparować się z uruchomionym serwerem."
   ],
-  "5fc43482097eec5e": [
-    "Usługa w tle Master App korzysta z tego katalogu domowego T3 (PID ",
+  "950eb9bca2e9356e": [
+    "Usługa w tle Master App korzysta z tego katalogu domowego Master App (PID ",
     ["pid"],
     ", port ",
     ["port"],
-    "). Zatrzymaj ją poleceniem `t3 service uninstall`, przekazując `--base-dir` z tym katalogiem domowym T3, a następnie otwórz Master App ponownie. Możesz też ustawić oddzielne T3CODE_HOME i sparować się z uruchomionym serwerem."
+    "). Zatrzymaj ją poleceniem `t3 service uninstall`, przekazując `--base-dir` z tym katalogiem domowym Master App, a następnie otwórz Master App ponownie. Możesz też ustawić oddzielne T3CODE_HOME i sparować się z uruchomionym serwerem."
   ],
-  "23c77583b4043c21": [
-    "Inny serwer Master App (na przykład `t3 serve` albo serwer uruchomiony przez SSH) korzysta z tego katalogu domowego T3 (PID ",
+  "3214cd3263dd3ad7": [
+    "Inny serwer Master App (na przykład `t3 serve` albo serwer uruchomiony przez SSH) korzysta z tego katalogu domowego Master App (PID ",
     ["pid"],
     ", port ",
     ["port"],
@@ -65,8 +65,8 @@
     ["version"],
     "). Jeśli aplikacja Master App na innym komputerze uruchomiła go przez SSH, ta aplikacja zrestartuje go ponownie: usuń lub rozłącz tam to środowisko SSH albo zamknij tę aplikację. Następnie zatrzymaj serwer i otwórz Master App ponownie. Możesz też ustawić oddzielne T3CODE_HOME i sparować się z uruchomionym serwerem."
   ],
-  "a9d77b651d58ddae": [
-    "Inny serwer Master App (na przykład `t3 serve` albo serwer uruchomiony przez SSH) korzysta z tego katalogu domowego T3 (PID ",
+  "fb8842de81967d9e": [
+    "Inny serwer Master App (na przykład `t3 serve` albo serwer uruchomiony przez SSH) korzysta z tego katalogu domowego Master App (PID ",
     ["pid"],
     ", port ",
     ["port"],

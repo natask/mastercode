@@ -2578,7 +2578,7 @@
   "27c4ea0622dd8d08": "No environments connected yet.",
   "20fb17df3ae85930": "Tap + to add one.",
   "30744965b7824336": "Off",
-  "a0027242afc82925": "Agents send no feedback to the T3 team.",
+  "c8e99b7bc020d7f5": "Agents send no feedback to the Master App team.",
   "67b629d0f2dcabdb": "When I ask",
   "0c642bfe7530bfda": "When you ask, you see a short report and send it if you approve.",
   "7649181bd2173f19": "Automatic",
@@ -2590,8 +2590,8 @@
   "1c1929d5704758d3": "Linked environments",
   "c7bf5f50c9f01bd4": "Let agents on a machine work on your other machines, and theirs on it. Turn it on for each machine. While off, nothing new starts over a link; running tasks finish.",
   "eaa192350a5a77de": "Fast worktree checkout",
-  "852caba091be79ab": "On a Mac, clone new worktrees from a checkout cached in the T3 home folder instead of writing every file. Uses Git’s normal checkout when it can’t. Turning it off deletes the cache.",
-  "6bcab932555ed08c": "Reports go to the T3 team. A report you ask for is shown to you first in a card, with an outline of recent turns. Turn on Include the conversation there to add the messages of the turns the report is about.",
+  "7a7f8df590f9516f": "On a Mac, clone new worktrees from a checkout cached in the Master App home folder instead of writing every file. Uses Git’s normal checkout when it can’t. Turning it off deletes the cache.",
+  "1fcd3f43aaafae06": "Reports go to the Master App team. A report you ask for is shown to you first in a card, with an outline of recent turns. Turn on Include the conversation there to add the messages of the turns the report is about.",
   "e16a9dad2a2b646f": "Connect an environment to try its betas.",
   "115808deb6cce3ae": "Beta: Agent feedback",
   "0679c5c182b11ff5": ["Beta: Agent feedback · ", ["label"]],
@@ -3620,8 +3620,8 @@
   "334d39ccc4da3883": "Enter values securely",
   "60bdf5a1798475b3": "Enter securely",
   "11635de46626cc0f": "Decline",
-  "40a7e6fe2f6fce24": "Feedback for the T3 team",
-  "04c01f2b2fd9f85e": "Send this report to the T3 team?",
+  "36008bc7d44dab04": "Feedback for the Master App team",
+  "4b5b79aa5b7da2d0": "Send this report to the Master App team?",
   "b8cf226928423636": "This is everything that leaves your machine. Nothing is sent unless you tap Send.",
   "840a2c62208b6191": "Include the conversation",
   "3edaf4f782a485b3": "Only someone who can run agents on this machine can send or decline it.",
@@ -7678,7 +7678,7 @@
   "805d4132c9755233": "Versions have not been checked. Reconnect the host and check versions.",
   "ee8f10f9673d9aa2": "Update pending. Required tools will install automatically when next used. The host needs network access; an older install is not used as a fallback.",
   "97ecf466ac79272d": "Required tools are installed automatically when needed. Checking versions does not install or start anything.",
-  "6f99299bcc321604": "This environment's T3 server chooses device tool versions for itself and its SSH hosts. Update that server to receive newer tool versions; updating only your browser or mobile app does not update a remote server.",
+  "6cae5d674b976931": "This environment's Master App server chooses device tool versions for itself and its SSH hosts. Update that server to receive newer tool versions; updating only your browser or mobile app does not update a remote server.",
   "eb6ece736b73c30b": "No DPoP signer is available to authorize the environment request.",
   "1cc3606699b32265": "Could not create the environment request authorization proof.",
   "b99d23b1147d1483": "No relay authorization service is available for the environment request.",
@@ -8920,87 +8920,87 @@
       }
     ]
   ],
-  "f07ed192005ff2e7": [
+  "62a41f94fe6f4599": [
     [
       "status",
       "select",
       {
-        "completed": "Created T3 threads",
-        "declined": "Declined to create T3 threads",
-        "failed": "Failed to create T3 threads",
-        "inProgress": "Creating T3 threads",
-        "other": "Creating T3 threads",
-        "stopped": "Stopped creating T3 threads"
+        "completed": "Created Master App threads",
+        "declined": "Declined to create Master App threads",
+        "failed": "Failed to create Master App threads",
+        "inProgress": "Creating Master App threads",
+        "other": "Creating Master App threads",
+        "stopped": "Stopped creating Master App threads"
       }
     ]
   ],
-  "8cba2374c6af2325": [
+  "526597f9897d595e": [
     [
       "status",
       "select",
       {
-        "completed": "Started a T3 thread",
-        "declined": "Declined to start a T3 thread",
-        "failed": "Failed to start a T3 thread",
-        "inProgress": "Starting a T3 thread",
-        "other": "Starting a T3 thread",
-        "stopped": "Stopped starting a T3 thread"
+        "completed": "Started a Master App thread",
+        "declined": "Declined to start a Master App thread",
+        "failed": "Failed to start a Master App thread",
+        "inProgress": "Starting a Master App thread",
+        "other": "Starting a Master App thread",
+        "stopped": "Stopped starting a Master App thread"
       }
     ]
   ],
-  "7143e444132a8d5a": [
+  "724390bccf5e1d89": [
     [
       "status",
       "select",
       {
-        "completed": "Listed T3 threads",
-        "declined": "Declined to list T3 threads",
-        "failed": "Failed to list T3 threads",
-        "inProgress": "Listing T3 threads",
-        "other": "Listing T3 threads",
-        "stopped": "Stopped listing T3 threads"
+        "completed": "Listed Master App threads",
+        "declined": "Declined to list Master App threads",
+        "failed": "Failed to list Master App threads",
+        "inProgress": "Listing Master App threads",
+        "other": "Listing Master App threads",
+        "stopped": "Stopped listing Master App threads"
       }
     ]
   ],
-  "9361a5a94ab1a281": [
+  "06e1209a0532daa0": [
     [
       "status",
       "select",
       {
-        "completed": "Read a T3 thread",
-        "declined": "Declined to read a T3 thread",
-        "failed": "Failed to read a T3 thread",
-        "inProgress": "Reading a T3 thread",
-        "other": "Reading a T3 thread",
-        "stopped": "Stopped reading a T3 thread"
+        "completed": "Read a Master App thread",
+        "declined": "Declined to read a Master App thread",
+        "failed": "Failed to read a Master App thread",
+        "inProgress": "Reading a Master App thread",
+        "other": "Reading a Master App thread",
+        "stopped": "Stopped reading a Master App thread"
       }
     ]
   ],
-  "6a0a61799496d235": [
+  "c979906a09bf7079": [
     [
       "status",
       "select",
       {
-        "completed": "Sent to a T3 thread",
-        "declined": "Declined to send to a T3 thread",
-        "failed": "Failed to send to a T3 thread",
-        "inProgress": "Sending to a T3 thread",
-        "other": "Sending to a T3 thread",
-        "stopped": "Stopped sending to a T3 thread"
+        "completed": "Sent to a Master App thread",
+        "declined": "Declined to send to a Master App thread",
+        "failed": "Failed to send to a Master App thread",
+        "inProgress": "Sending to a Master App thread",
+        "other": "Sending to a Master App thread",
+        "stopped": "Stopped sending to a Master App thread"
       }
     ]
   ],
-  "3632732db1ce1416": [
+  "9a246c7514163ba6": [
     [
       "status",
       "select",
       {
-        "completed": "Waited for a T3 thread",
-        "declined": "Declined to wait for a T3 thread",
-        "failed": "Failed to wait for a T3 thread",
-        "inProgress": "Waiting for a T3 thread",
-        "other": "Waiting for a T3 thread",
-        "stopped": "Stopped waiting for a T3 thread"
+        "completed": "Waited for a Master App thread",
+        "declined": "Declined to wait for a Master App thread",
+        "failed": "Failed to wait for a Master App thread",
+        "inProgress": "Waiting for a Master App thread",
+        "other": "Waiting for a Master App thread",
+        "stopped": "Stopped waiting for a Master App thread"
       }
     ]
   ],
@@ -9032,17 +9032,17 @@
       }
     ]
   ],
-  "0f51af35ebc9e0b0": [
+  "6f10a343e0cb876f": [
     [
       "status",
       "select",
       {
-        "completed": "Requested an interrupt of a T3 thread",
-        "declined": "Declined to interrupt a T3 thread",
-        "failed": "Failed to interrupt a T3 thread",
-        "inProgress": "Interrupting a T3 thread",
-        "other": "Interrupting a T3 thread",
-        "stopped": "Stopped interrupting a T3 thread"
+        "completed": "Requested an interrupt of a Master App thread",
+        "declined": "Declined to interrupt a Master App thread",
+        "failed": "Failed to interrupt a Master App thread",
+        "inProgress": "Interrupting a Master App thread",
+        "other": "Interrupting a Master App thread",
+        "stopped": "Stopped interrupting a Master App thread"
       }
     ]
   ],
@@ -9690,17 +9690,17 @@
       }
     ]
   ],
-  "8b317df13b514c87": [
+  "082202f9c2cdbd15": [
     [
       "status",
       "select",
       {
-        "completed": "Updated T3 thread metadata",
-        "declined": "Declined to update T3 thread metadata",
-        "failed": "Failed to update T3 thread metadata",
-        "inProgress": "Updating T3 thread metadata",
-        "other": "Updating T3 thread metadata",
-        "stopped": "Stopped updating T3 thread metadata"
+        "completed": "Updated Master App thread metadata",
+        "declined": "Declined to update Master App thread metadata",
+        "failed": "Failed to update Master App thread metadata",
+        "inProgress": "Updating Master App thread metadata",
+        "other": "Updating Master App thread metadata",
+        "stopped": "Stopped updating Master App thread metadata"
       }
     ]
   ],
@@ -10182,10 +10182,10 @@
   "8d1fc83e061b120e": "This link names a pull request Master App cannot read.",
   "7e2a2a42f64ae9aa": "This link has no prompt.",
   "270f2ad565077ce7": "This link names a repository Master App cannot read.",
-  "f6dd82054d2c8b75": [
+  "7695fa7eeff59de6": [
     "After you stop, ",
     ["environment"],
-    " sends the recording to OpenRouter. OpenRouter chooses who runs your model. T3 requests zero data retention; your OpenRouter account may allow safety retention."
+    " sends the recording to OpenRouter. OpenRouter chooses who runs your model. Master App requests zero data retention; your OpenRouter account may allow safety retention."
   ],
   "3dddfb8a85fbfab9": [
     "After you stop, ",
@@ -10230,15 +10230,15 @@
   "40c8e225eed10ca7": "Update a scheduled task",
   "0e50139ae52e8574": "Delete a scheduled task",
   "426e688beafeafb5": "Ask for a secret",
-  "65c6ae1b8c479bd9": "Create T3 threads",
-  "0bf893cf81f4d690": "Start a T3 thread",
-  "991645bf3b64de7e": "List T3 threads",
-  "fd3ad10da61be23e": "Read a T3 thread",
-  "a4ec28193a956093": "Send to a T3 thread",
-  "aff5dac41c1f2c66": "Wait for a T3 thread",
+  "34fd3041fa0ebe3a": "Create Master App threads",
+  "a0c80b3cfecd1c39": "Start a Master App thread",
+  "f427d9b310a31a1c": "List Master App threads",
+  "da743ada5139f3ca": "Read a Master App thread",
+  "a1acd8c84d09aaa5": "Send to a Master App thread",
+  "e91ea03488c0de45": "Wait for a Master App thread",
   "6c0f36e93d8e8707": "Stop a workflow",
   "ad9eee7524568002": "Update background waits",
-  "19b48fcc52328f1a": "Interrupt a T3 thread",
+  "fb1cd94447c36578": "Interrupt a Master App thread",
   "c2df5bdda884d8bc": "Hand off thread to a git worktree",
   "d27ed5407327d529": "Get thread worktree status",
   "fc504215ae399b8d": "Get preview browser status",
@@ -10285,7 +10285,7 @@
   "b8f026420851a65e": "Search thread content",
   "5f92fd5ae0997594": "Read thread transfers",
   "51dba0dc3fafe4af": "Organize a thread",
-  "aabc7679b1936396": "Update T3 thread metadata",
+  "d98bfbb47c167cdc": "Update Master App thread metadata",
   "bfe15d7f26aa7012": "List workspace branches",
   "509b376752a0aaac": "List preview tabs",
   "289a225a6b746ff3": "Close a preview tab",
@@ -12324,7 +12324,7 @@
   "c8c52fccfab3ed12": "Inactive days",
   "bd1801b4c1402c9f": "Auto-settle defaults differ",
   "a39859173ceced06": "Fold working and monitoring threads into a Working section. They return to the top of the list when they need you. While this is on, active threads are ordered by time and cannot be moved.",
-  "3a260203f2c67208": "Reports go to the T3 team. A report you ask for is shown to you first in a card, with an outline of recent turns. Turn on Include the conversation there to add the messages of the turns the report is about.",
+  "3172d4bfe58ea712": "Reports go to the Master App team. A report you ask for is shown to you first in a card, with an outline of recent turns. Turn on Include the conversation there to add the messages of the turns the report is about.",
   "dd96626316161779": ["Download ", ["model"], "?"],
   "99efdf5c165f63db": [
     ["environment"],
@@ -12486,7 +12486,7 @@
   ],
   "cd33167e7c49cac0": "This action needs a saved thread.",
   "bd011a70a5d3a000": "Could not pull",
-  "4e0710d19dfc2e7e": "Send this report to the T3 team?",
+  "3212bb720956c182": "Send this report to the Master App team?",
   "bddfc683c21e1362": "This is everything that leaves your machine. Nothing is sent unless you tap Send.",
   "bf19826f81484328": "Include the conversation",
   "ddb7e6f8ce99e657": "Only someone who can run agents on this machine can send or decline it.",

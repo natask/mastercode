@@ -1,6 +1,6 @@
 {
   "2f12aac186faed40": "Master App kunde inte starta",
-  "eb7a98801da6a8d7": "Den här T3-hemkatalogen är inte tillgänglig",
+  "98e9100caada7118": "Den här Master App-hemkatalogen är inte tillgänglig",
   "0d4569fb5cff90e0": "Söker efter en nyare version…",
   "be924a534cb8ecc5": [
     "Version ",
@@ -43,25 +43,25 @@
   "fd20df8395ac3f8f": "Master App använder Windows-backend för den här starten och försöker med WSL igen nästa gång appen startar.",
   "1d2cdba7f33a334f": "WSL-backend kunde inte starta",
   "5fda256b407f52cf": "Faller tillbaka på Windows-backend så att Master App kan öppnas. Aktivera WSL-backend igen i Inställningar > Delning och åtkomst när WSL-distributionen är åtgärdad.",
-  "89dfdf17923afd23": "En annan Master App-server, till exempel bakgrundstjänsten, använder den här datakatalogen, eller så är en äldre bakgrundstjänst konfigurerad för den. Stoppa den servern eller prova `t3 update`. Om den äldre startaren inte kan uppdatera kör du `t3 service uninstall` och installerar eventuellt om med `t3 service install` från ett aktuellt CLI. Använd `npx t3@latest` om `t3` saknas eller är inaktuellt, och skicka med `--base-dir` med tjänstens T3-hemkatalog till varje kommando. Öppna sedan Master App igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs.",
-  "fbe55faba6242b25": [
-    "Master Apps bakgrundstjänst använder den här T3-hemkatalogen (PID ",
+  "803357ed2625f5a7": "En annan Master App-server, till exempel bakgrundstjänsten, använder den här datakatalogen, eller så är en äldre bakgrundstjänst konfigurerad för den. Stoppa den servern eller prova `t3 update`. Om den äldre startaren inte kan uppdatera kör du `t3 service uninstall` och installerar eventuellt om med `t3 service install` från ett aktuellt CLI. Använd `npx t3@latest` om `t3` saknas eller är inaktuellt, och skicka med `--base-dir` med tjänstens Master App-hemkatalog till varje kommando. Öppna sedan Master App igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs.",
+  "c143958feb2ceca9": [
+    "Master Apps bakgrundstjänst använder den här Master App-hemkatalogen (PID ",
     ["pid"],
     ", port ",
     ["port"],
     ", version ",
     ["version"],
-    "). Stoppa den med `t3 service uninstall`, med `--base-dir` satt till den här T3-hemkatalogen, och öppna Master App igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs."
+    "). Stoppa den med `t3 service uninstall`, med `--base-dir` satt till den här Master App-hemkatalogen, och öppna Master App igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs."
   ],
-  "5fc43482097eec5e": [
-    "Master Apps bakgrundstjänst använder den här T3-hemkatalogen (PID ",
+  "950eb9bca2e9356e": [
+    "Master Apps bakgrundstjänst använder den här Master App-hemkatalogen (PID ",
     ["pid"],
     ", port ",
     ["port"],
-    "). Stoppa den med `t3 service uninstall`, med `--base-dir` satt till den här T3-hemkatalogen, och öppna Master App igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs."
+    "). Stoppa den med `t3 service uninstall`, med `--base-dir` satt till den här Master App-hemkatalogen, och öppna Master App igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs."
   ],
-  "23c77583b4043c21": [
-    "En annan Master App-server (till exempel `t3 serve` eller en som startats över SSH) använder den här T3-hemkatalogen (PID ",
+  "3214cd3263dd3ad7": [
+    "En annan Master App-server (till exempel `t3 serve` eller en som startats över SSH) använder den här Master App-hemkatalogen (PID ",
     ["pid"],
     ", port ",
     ["port"],
@@ -69,8 +69,8 @@
     ["version"],
     "). Om en Master App-app på en annan dator startade den över SSH startar den appen om den: ta bort eller koppla från SSH-miljön där, eller avsluta appen. Stoppa sedan servern och öppna Master App igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs."
   ],
-  "a9d77b651d58ddae": [
-    "En annan Master App-server (till exempel `t3 serve` eller en som startats över SSH) använder den här T3-hemkatalogen (PID ",
+  "fb8842de81967d9e": [
+    "En annan Master App-server (till exempel `t3 serve` eller en som startats över SSH) använder den här Master App-hemkatalogen (PID ",
     ["pid"],
     ", port ",
     ["port"],
