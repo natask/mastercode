@@ -2038,7 +2038,7 @@ function OpenCommandPaletteDialog(props: {
   }
 
   const rootGroups = [
-    ...(launcherItems.openAppsGroup ? [launcherItems.openAppsGroup] : []),
+    ...launcherItems.openGroups,
     ...buildRootGroups({ actionItems, recentThreadItems }, messages),
   ];
   const sourceSelectionViewValue =

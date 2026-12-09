@@ -659,7 +659,7 @@ export function filterCommandPaletteGroups(
     baseGroups = baseGroups.filter((group) => group.value === "actions");
   } else if (!input.isInSubmenu) {
     baseGroups = baseGroups.filter(
-      (group) => group.value !== "recent-threads" && group.value !== "launcher-open-apps",
+      (group) => group.value !== "recent-threads" && !group.value.startsWith("launcher-open-"),
     );
   }
 

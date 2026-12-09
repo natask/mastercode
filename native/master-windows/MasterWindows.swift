@@ -4,13 +4,14 @@ import Foundation
 
 // One-shot window helper for the launcher. Prints one JSON value on stdout.
 //   apps                          installed app bundles
-//   windows                       window counts per running app (titles when Accessibility is granted)
+//   windows                       windows per running app (ids and titles when Accessibility is granted)
 //   trusted                       whether Accessibility is granted (never prompts)
 //   frontmost                     the frontmost app's pid
 //   open <bundleId> <mode>        mode: new-window | new-instance | focus
 //   tile <pid> <layout>           move that app's focused window
 //   split <pid> <bundleId>        new window of bundleId on the right, pid's window on the left
 //   tile-app <pid>                tile all windows of that pid's app in a grid
+//   focus-window <pid> <id>       bring one window to the front, restoring it if minimized
 // Exit 0 on success, 3 when Accessibility is needed, 1 on any other failure.
 
 func emit(_ value: Any) {
@@ -58,6 +59,15 @@ func installedApps() -> [[String: String]] {
 }
 
 // MARK: AX helpers
+
+// Private but stable since 10.x; window switchers (AltTab, Rectangle) rely on it for a window's CGWindowID.
+@_silgen_name("_AXUIElementGetWindow")
+func _AXUIElementGetWindow(_ element: AXUIElement, _ id: UnsafeMutablePointer<CGWindowID>) -> AXError
+
+func windowId(_ window: AXUIElement) -> Int {
+  var id = CGWindowID(0)
+  return _AXUIElementGetWindow(window, &id) == .success ? Int(id) : 0
+}
 
 func attribute<T>(_ element: AXUIElement, _ name: String) -> T? {
   var value: CFTypeRef?
@@ -179,20 +189,23 @@ func windowCounts() -> [String: Any] {
   var apps: [[String: Any]] = []
   if trusted {
     let running = runningRegularApps()
-    var titles = [[String]](repeating: [], count: running.count)
+    var windows = [[[String: Any]]](repeating: [], count: running.count)
     let lock = NSLock()
     // Each app answers AX queries on its own main thread; ask them all at once.
     DispatchQueue.concurrentPerform(iterations: running.count) { index in
-      let found = standardWindows(running[index].processIdentifier).map {
-        (attribute($0, kAXTitleAttribute) as String?) ?? ""
+      let found: [[String: Any]] = standardWindows(running[index].processIdentifier).map {
+        [
+          "id": windowId($0), "title": (attribute($0, kAXTitleAttribute) as String?) ?? "",
+          "minimized": (attribute($0, kAXMinimizedAttribute) as Bool?) ?? false,
+        ]
       }
       lock.lock()
-      titles[index] = found
+      windows[index] = found
       lock.unlock()
     }
-    for (app, found) in zip(running, titles) {
+    for (app, found) in zip(running, windows) {
       apps.append([
-        "pid": Int(app.processIdentifier), "bundleId": app.bundleIdentifier!, "titles": found,
+        "pid": Int(app.processIdentifier), "bundleId": app.bundleIdentifier!, "windows": found,
         "count": found.count,
       ])
     }
@@ -208,7 +221,7 @@ func windowCounts() -> [String: Any] {
     }
     for app in runningRegularApps() {
       apps.append([
-        "pid": Int(app.processIdentifier), "bundleId": app.bundleIdentifier!, "titles": [String](),
+        "pid": Int(app.processIdentifier), "bundleId": app.bundleIdentifier!, "windows": [[String: Any]](),
         "count": counts[app.processIdentifier] ?? 0,
       ])
     }
@@ -300,6 +313,20 @@ func open(_ bundleId: String, mode: String) {
   }
 }
 
+func focusWindow(_ pid: pid_t, _ id: Int) {
+  requireTrusted()
+  guard let app = NSRunningApplication(processIdentifier: pid),
+    let window = standardWindows(pid).first(where: { windowId($0) == id })
+  else { fail("no-window") }
+  if (attribute(window, kAXMinimizedAttribute) as Bool?) == true {
+    AXUIElementSetAttributeValue(window, kAXMinimizedAttribute as CFString, kCFBooleanFalse)
+  }
+  app.unhide()
+  app.activate()
+  AXUIElementSetAttributeValue(window, kAXMainAttribute as CFString, kCFBooleanTrue)
+  AXUIElementPerformAction(window, kAXRaiseAction as CFString)
+}
+
 // MARK: Tiling
 
 func tile(_ pid: pid_t, _ layout: String) {
@@ -368,9 +395,13 @@ case "tile" where args.count == 3:
 case "split" where args.count == 3:
   split(pid(1), args[2])
   emit(true)
+case "focus-window" where args.count == 3:
+  guard let id = Int(args[2]) else { fail("bad-window") }
+  focusWindow(pid(1), id)
+  emit(true)
 case "tile-app" where args.count == 2:
   tileApp(pid(1))
   emit(true)
 default:
-  fail("usage: master-windows apps|windows|trusted|frontmost|open|tile|split|tile-app")
+  fail("usage: master-windows apps|windows|trusted|frontmost|open|tile|split|tile-app|focus-window")
 }
