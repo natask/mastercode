@@ -308,6 +308,10 @@
       "types": "./src/state/filesystem.ts",
       "default": "./src/state/filesystem.ts"
     },
+    "./state/workstreams": {
+      "types": "./src/state/workstreams.ts",
+      "default": "./src/state/workstreams.ts"
+    },
     "./state/git": {
       "types": "./src/state/git.ts",
       "default": "./src/state/git.ts"
