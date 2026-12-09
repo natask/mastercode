@@ -19,9 +19,9 @@ export interface ProviderMaintenanceCapabilities {
   readonly compareVersions?: (current: string, latest: string) => number;
   /** Resolved executable path for advisories when no update command is proven. */
   readonly installPath?: string;
-  /** Displayed for manual updates; never executed by Master Code. */
+  /** Displayed for manual updates; never executed by Master App. */
   readonly manualCommand?: string;
-  /** Updates a runtime Master Code installed itself, used when there is no `update` command. */
+  /** Updates a runtime Master App installed itself, used when there is no `update` command. */
   readonly managedUpdate?: ProviderMaintenanceManagedAction;
 }
 

@@ -547,7 +547,7 @@ export function SettingsScreen() {
     <View layout={{ flex: 1 }}>
       <NavigationBar
         title={
-          showsBrandHeader ? { text: "Master Code", brand: true } : { text: m(msg("Settings")) }
+          showsBrandHeader ? { text: "Master App", brand: true } : { text: m(msg("Settings")) }
         }
         railCompose
         search={{ placeholder: m(msg("Search settings")), onChange: setQuery }}

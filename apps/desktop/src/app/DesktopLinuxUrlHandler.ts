@@ -127,7 +127,7 @@ export function renderAppImageUrlHandler(input: {
 }): string {
   return [
     "#!/bin/sh",
-    "# Written by Master Code: opens links in the AppImage without mounting it again.",
+    "# Written by Master App: opens links in the AppImage without mounting it again.",
     `app=${shellWord(input.appImagePath)}`,
     `exe=${shellWord(input.executablePath)}`,
     `pid=${input.pid}`,

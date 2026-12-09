@@ -111,8 +111,8 @@ function EmptyMobileClients() {
         </EmptyTitle>
         <EmptyDescription>
           <T>
-            Install Master Code on your phone and sign in to T3 Connect to get push notifications
-            and Live Activities.
+            Install Master App on your phone and sign in to T3 Connect to get push notifications and
+            Live Activities.
           </T>
         </EmptyDescription>
       </EmptyHeader>

@@ -55,7 +55,7 @@ export const makePiTextGeneration = Effect.fn("makePiTextGeneration")(function* 
             : null;
         const broken =
           version === null
-            ? "Master Code could not determine the Pi version. Update Pi and try again."
+            ? "Master App could not determine the Pi version. Update Pi and try again."
             : brokenVersionDetail({
                 name: "Pi",
                 version,

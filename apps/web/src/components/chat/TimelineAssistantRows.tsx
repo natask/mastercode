@@ -50,7 +50,7 @@ export function AssistantTimelineRow({ row }: { row: Extract<TimelineRow, { kind
   return (
     <>
       <div className="relative min-w-0 px-1 py-0.5">
-        <MessageAuthorHeading>Master Code</MessageAuthorHeading>
+        <MessageAuthorHeading>Master App</MessageAuthorHeading>
         <div
           data-thread-find-text="true"
           ref={readAloudHighlightRoot(readAloudId)}
@@ -120,7 +120,7 @@ export function SentMessageTimelineRow({
 
   return (
     <div className="min-w-0 px-1 py-0.5">
-      <MessageAuthorHeading>Master Code</MessageAuthorHeading>
+      <MessageAuthorHeading>Master App</MessageAuthorHeading>
       {/* Sent messages have no message id; citations name their turn item instead. */}
       <AssistantCitationSource
         messageId={MessageId.make(row.id)}

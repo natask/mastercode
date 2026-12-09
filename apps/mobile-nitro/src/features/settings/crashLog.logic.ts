@@ -79,8 +79,8 @@ export function formatStartupCrashReport(
   app: { readonly version: string; readonly build?: string },
 ): string {
   const header = app.build
-    ? `Master Code ${app.version} (${app.build})`
-    : `Master Code ${app.version}`;
+    ? `Master App ${app.version} (${app.build})`
+    : `Master App ${app.version}`;
   // oxlint-disable-next-line t3code/no-untranslated-copy -- crash report text shared with maintainers
   if (records.length === 0) return `${header}\nNo startup crashes recorded.`;
   return [

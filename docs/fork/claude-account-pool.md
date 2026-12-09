@@ -6,9 +6,9 @@ How to edit: change any line. Each "Decide" line has a default after "Default:".
 
 ## Goal
 
-Sign in to two or more Claude accounts in Master Code. Pick one choice, "Claude (auto)", in the model picker. T3 sends each turn to an account that is under its usage limit. When an account hits its limit mid-thread, the thread continues on another account. I never pick an account by hand.
+Sign in to two or more Claude accounts in Master App. Pick one choice, "Claude (auto)", in the model picker. T3 sends each turn to an account that is under its usage limit. When an account hits its limit mid-thread, the thread continues on another account. I never pick an account by hand.
 
-## What Master Code does today
+## What Master App does today
 
 - Each Claude account is a separate "instance" with its own config folder (`CLAUDE_CONFIG_DIR`) and its own sign-in.
 - T3 reads each account's usage limits and reset time from Claude's `rate_limit_event`.

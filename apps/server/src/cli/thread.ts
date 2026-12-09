@@ -63,7 +63,7 @@ export class ThreadServerNotRunningError extends Schema.TaggedError<ThreadServer
 ) {
   override readonly [Runtime.errorReported] = false;
   override get message(): string {
-    return `No running Master Code server uses ${this.baseDir}. Start Master Code, then retry.`;
+    return `No running Master App server uses ${this.baseDir}. Start Master App, then retry.`;
   }
 }
 
@@ -74,7 +74,7 @@ export class ThreadServerUnreachableError extends Schema.TaggedError<ThreadServe
   override readonly [Runtime.errorReported] = false;
   override get message(): string {
     const reason = this.cause instanceof Error ? ` ${this.cause.message}` : "";
-    return `Could not reach the Master Code server at ${this.origin}.${reason}`;
+    return `Could not reach the Master App server at ${this.origin}.${reason}`;
   }
 }
 
@@ -95,7 +95,7 @@ class ThreadToolMissingError extends Schema.TaggedError<ThreadToolMissingError>(
 ) {
   override readonly [Runtime.errorReported] = false;
   override get message(): string {
-    return `This Master Code server has no ${this.tool} tool. Update Master Code, then retry.`;
+    return `This Master App server has no ${this.tool} tool. Update Master App, then retry.`;
   }
 }
 
@@ -114,7 +114,7 @@ export class ThreadProjectNotFoundError extends Schema.TaggedError<ThreadProject
 ) {
   override readonly [Runtime.errorReported] = false;
   override get message(): string {
-    return `No Master Code project matches '${this.identifier}'. Pass a project id or a path inside a project.`;
+    return `No Master App project matches '${this.identifier}'. Pass a project id or a path inside a project.`;
   }
 }
 
@@ -127,7 +127,7 @@ export class ThreadNeedsInputError extends Schema.TaggedError<ThreadNeedsInputEr
   override readonly [Runtime.errorExitCode] = 2;
 
   override get message(): string {
-    return `Thread ${this.threadId} is waiting for an answer. Open it in Master Code to respond.`;
+    return `Thread ${this.threadId} is waiting for an answer. Open it in Master App to respond.`;
   }
 }
 

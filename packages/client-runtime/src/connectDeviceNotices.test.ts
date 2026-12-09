@@ -28,7 +28,7 @@ describe("mergeUnseenConnectDevices", () => {
   it("counts one key once across hosts and skips hosts with nothing new", () => {
     const phone = (ipAddress: string): AuthConnectDevice => ({
       ...device("phone", 2_000),
-      client: { deviceType: "mobile", label: "Master Code Mobile", ipAddress },
+      client: { deviceType: "mobile", label: "Master App Mobile", ipAddress },
     });
     const merged = mergeUnseenConnectDevices([
       { label: "BeeBox", unseen: [phone("172.56.46.52")] },
@@ -40,7 +40,7 @@ describe("mergeUnseenConnectDevices", () => {
     expect(merged.devices).toEqual([
       {
         proofKeyThumbprint: "phone",
-        client: { deviceType: "mobile", label: "Master Code Mobile" },
+        client: { deviceType: "mobile", label: "Master App Mobile" },
       },
       { proofKeyThumbprint: "laptop" },
     ]);

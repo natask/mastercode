@@ -1,3 +1,3 @@
 # Server
 
-Node.js WebSocket server for the Master Code app.
+Node.js WebSocket server for the Master App app.

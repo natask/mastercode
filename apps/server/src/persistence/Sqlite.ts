@@ -20,7 +20,7 @@ export class ServerOwnsDatabaseError extends Schema.TaggedError<ServerOwnsDataba
   { stateDir: Schema.String },
 ) {
   override get message(): string {
-    return `Another Master Code process, usually a running server, owns ${this.stateDir}, and this CLI would change its database schema. Use the \`t3\` that matches the running server, or stop that server, then retry. The database was not changed.`;
+    return `Another Master App process, usually a running server, owns ${this.stateDir}, and this CLI would change its database schema. Use the \`t3\` that matches the running server, or stop that server, then retry. The database was not changed.`;
   }
 }
 
@@ -46,7 +46,7 @@ const damagedDatabaseError = (dbPath: string, cause: SqlError.SqlError) =>
     reason: new SqlError.UnknownError({
       cause,
       operation: "open",
-      message: `The Master Code database at ${dbPath} is damaged or is not a SQLite database, so Master Code cannot start. To recover, quit Master Code, then move that file and any -wal and -shm files next to it out of the folder, or replace them with a backup. Master Code creates a new database on the next start.`,
+      message: `The Master App database at ${dbPath} is damaged or is not a SQLite database, so Master App cannot start. To recover, quit Master App, then move that file and any -wal and -shm files next to it out of the folder, or replace them with a backup. Master App creates a new database on the next start.`,
     }),
   });
 

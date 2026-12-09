@@ -1,19 +1,19 @@
 # MCP servers and skills
 
-Master Code can add MCP servers to the agent sessions on an environment and hide skills from its
+Master App can add MCP servers to the agent sessions on an environment and hide skills from its
 agents. Add, edit and remove servers in **Settings → Tools**, or ask an agent to add one: it asks you
-for any key in a private card. Either way, a value marked **Secret** goes to Master Code's secret store,
+for any key in a private card. Either way, a value marked **Secret** goes to Master App's secret store,
 never into settings.json. You can also edit the environment's `<t3-home>/userdata/settings.json`
-(`~/.t3/userdata/settings.json` by default) yourself. Master Code reads the file as soon as it's saved.
+(`~/.t3/userdata/settings.json` by default) yourself. Master App reads the file as soon as it's saved.
 Agent sessions get the change when they next start.
 
 **Found in your agents** in Settings → Tools lists the servers Claude, Codex, Grok Build, Kiro,
 Antigravity and fx load from their own config files on that environment. **Add** copies one
-into Master Code's list, so every agent gets it. `${NAME}` references come along; keys and other values
-written into the agent's config don't, so the form asks for them again. Master Code never changes those
-files. A server that signs in with OAuth needs signing in again in Master Code.
+into Master App's list, so every agent gets it. `${NAME}` references come along; keys and other values
+written into the agent's config don't, so the form asks for them again. Master App never changes those
+files. A server that signs in with OAuth needs signing in again in Master App.
 
-If the file isn't valid JSON or holds a value Master Code can't read, Master Code runs on default settings
+If the file isn't valid JSON or holds a value Master App can't read, Master App runs on default settings
 until the file is fixed. The server log says what it couldn't read.
 
 ## MCP servers
@@ -35,14 +35,14 @@ works as written. Never put a key or token in this file. Name an environment var
 }
 ```
 
-Master Code fills in variables when an agent session starts, from the environment Master Code runs in. On
+Master App fills in variables when an agent session starts, from the environment Master App runs in. On
 macOS and Linux it also reads them from your login shell, so an `export` in your shell profile works
 for the desktop app too. A server that names a variable that isn't set is left out of the session,
 and the server log says which variable.
 
 A key an agent saved shows in the file as an empty value with `"valueRedacted": true`. Leave that
 line as it is to keep the key. Keys are stored under the server's name, so after renaming a server,
-ask an agent to set its keys again. Master Code reads a value you write as written: a key typed into the
+ask an agent to set its keys again. Master App reads a value you write as written: a key typed into the
 file reaches the server as written. Header values and OAuth client secrets show hidden in the app,
 and the next settings save moves them to the secret store.
 
@@ -66,18 +66,18 @@ agent like any other key:
 }
 ```
 
-With **Settings → Labs → MCP gateway** on, Master Code signs in to such servers itself, and every agent
-that gets your servers reaches them through Master Code, which keeps the sign-in out of the agent's
+With **Settings → Labs → MCP gateway** on, Master App signs in to such servers itself, and every agent
+that gets your servers reaches them through Master App, which keeps the sign-in out of the agent's
 config. With it off, only Claude and Codex use `oauth`; other agents connect without it.
 
 Set `"enabled": false` on a server to switch it off without removing it. The names `t3-code` and
-`t3-code-direct` are taken by Master Code's own servers.
+`t3-code-direct` are taken by Master App's own servers.
 
-These servers come on top of the ones each agent loads from its own config, which Master Code never
+These servers come on top of the ones each agent loads from its own config, which Master App never
 edits. Claude, Codex, Grok Build, OpenCode and the ACP agents (such as Kiro and Antigravity) get
 them. An ACP agent that doesn't support URL servers gets only the command ones, plus the servers
-Master Code signed in to through the MCP gateway. OpenCode 1.x gets
-them only when Master Code starts the OpenCode server, not on one set by URL. Muse Code and Pi aren't
+Master App signed in to through the MCP gateway. OpenCode 1.x gets
+them only when Master App starts the OpenCode server, not on one set by URL. Muse Code and Pi aren't
 supported yet.
 
 ## Skills

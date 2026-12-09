@@ -135,7 +135,7 @@
   "e5d6452f7cc33d19": "Spara bild",
   "206e7ded56e57bd0": "Sparat i Bilder",
   "5d9ec13a4496fad2": "Kunde inte spara bilden",
-  "696d7bdd3c1383ae": "Tillåt Master Code att lägga till bilder i Inställningar.",
+  "5c94e5993f5d9911": "Tillåt Master App att lägga till bilder i Inställningar.",
   "2d73953823ca7484": [["position"], " av ", ["total"]],
   "222febaf80bd2401": "Inaktuell",
   "8f29268b15b0a3c9": "Misslyckades",
@@ -277,12 +277,12 @@
     ["reason"],
     " Du kan fortfarande använda den strömmade webbläsaren för den här fliken."
   ],
-  "6267970ba4589478": ["Uppdatera Master Code på ", ["environment"]],
+  "2b8794ebeb460842": ["Uppdatera Master App på ", ["environment"]],
   "75468727bc97f171": ["Inte ansluten till ", ["environment"]],
   "ef0966762e0bc8a2": ["Kan inte nå ", ["host"]],
-  "b42920077327108c": [
+  "f37d45c8158e5513": [
     ["environment"],
-    " kör en version av Master Code som inte kan öppna sina localhost-sidor på den här enheten. Uppdatera den där och försök sedan igen."
+    " kör en version av Master App som inte kan öppna sina localhost-sidor på den här enheten. Uppdatera den där och försök sedan igen."
   ],
   "e0024a2eaf9b5531": [
     "Sidor på localhost i ",
@@ -339,13 +339,13 @@
       }
     ]
   ],
-  "a8315b01b9f1715f": [
+  "7166736260e05037": [
     ["device"],
     " anslöt via ",
     ["product"],
-    ". Om det inte var du, ta bort den under Inställningar → Åtkomst i Master Code på den datorn."
+    ". Om det inte var du, ta bort den under Inställningar → Åtkomst i Master App på den datorn."
   ],
-  "8e409fd44a70cbfb": [
+  "7de909878591d74f": [
     [
       "count",
       "plural",
@@ -356,15 +356,15 @@
     ],
     " anslöt via ",
     ["product"],
-    ". Om det inte var du, ta bort dem under Inställningar → Åtkomst i Master Code på den datorn."
+    ". Om det inte var du, ta bort dem under Inställningar → Åtkomst i Master App på den datorn."
   ],
-  "c9aeefa55b43c9f2": [
+  "0c4f058fabb59734": [
     ["device"],
     " anslöt via ",
     ["product"],
-    ". Om det inte var du, ta bort den under Inställningar → Åtkomst i Master Code på varje dator."
+    ". Om det inte var du, ta bort den under Inställningar → Åtkomst i Master App på varje dator."
   ],
-  "e3771841e5a2853b": [
+  "9699b3d6907f5f0c": [
     [
       "count",
       "plural",
@@ -375,7 +375,7 @@
     ],
     " anslöt via ",
     ["product"],
-    ". Om det inte var du, ta bort dem under Inställningar → Åtkomst i Master Code på varje dator."
+    ". Om det inte var du, ta bort dem under Inställningar → Åtkomst i Master App på varje dator."
   ],
   "1b724aa461039271": "Neka",
   "24cb27df6ff1c9fc": "Godkänn",
@@ -631,9 +631,9 @@
   "20de429f218cecde": [["name"], " är överbelastad"],
   "cc68f10e6c5a1150": "Agenterna väntar hela tiden medan systemet frigör minne och kan sluta svara. Att stoppa den största agenten hjälper resten.",
   "86bfd4007360f1b2": "Agenterna misslyckas när disken är full. Ta bort worktrees du inte längre behöver.",
-  "5a854cec705f26e4": [
+  "d62c9b416c79f004": [
     ["free"],
-    " kvar där Master Code sparar sina data och worktrees. Agenterna misslyckas när det är fullt. Ta bort worktrees du inte längre behöver."
+    " kvar där Master App sparar sina data och worktrees. Agenterna misslyckas när det är fullt. Ta bort worktrees du inte längre behöver."
   ],
   "79c1175191d93fb9": "Arbetet väntar på en ledig processor större delen av tiden, så agenter och byggen går långsamt.",
   "a6932d527b6e3772": "Arbetet väntar på läsningar och skrivningar till disken större delen av tiden, så agenterna går långsamt.",
@@ -1061,7 +1061,7 @@
   "06f372b474ad4cc7": "Miljön är offline",
   "d499607681259951": "Anslut igen för att läsa in ärenden.",
   "9d4dd7d1d3c2c1bf": "Ärenden är inte tillgängliga",
-  "adb9c00ace25f10e": "Uppdatera miljöns Master Code-server för att bläddra bland ärenden.",
+  "d67723bc2b966efd": "Uppdatera miljöns Master App-server för att bläddra bland ärenden.",
   "a20baba0c6f9c47f": "Anslut en miljö",
   "6302509a41c43566": "Lägg till en miljö i Inställningar för att bläddra bland dess ärenden.",
   "ee07a37a7d4fa36f": "Nästa sida misslyckades.",
@@ -2582,7 +2582,7 @@
   "67b629d0f2dcabdb": "När jag ber om det",
   "0c642bfe7530bfda": "När du ber om det visas en kort rapport som du kan godkänna och skicka.",
   "7649181bd2173f19": "Automatisk",
-  "444926beaab2c139": "Agenter rapporterar även problem med Master Code som de själva stöter på.",
+  "bb00bbe621e12522": "Agenter rapporterar även problem med Master App som de själva stöter på.",
   "6274c9c302ffafc6": "Sidofält",
   "305873990baf4738": "Gruppera trådar i sidofältet i projektmappar. Fästa trådar ligger överst, och Snoozade och Klara ligger under mapparna.",
   "ccc1e5c173b087a2": "Enkelt sidofält (gruppera per projekt)",
@@ -3824,7 +3824,7 @@
   "6d49600afc9dede2": "Inga meddelanden väntar i kön.",
   "509a461bc24d0107": "Bilagor",
   "7ac271fd763812bc": "Köat meddelande",
-  "2163a2e95de85e02": "Skickat av Master Code",
+  "6bed1d9e617996aa": "Skickat av Master App",
   "79dc8f0e03d92a29": "Redigeras",
   "a4a5a4c55a65e00d": ["Åtgärder för köat meddelande ", ["number"]],
   "30acc752519ca54c": "Skicka nu",
@@ -4646,10 +4646,10 @@
   "ece7c59acc26a52f": "Löser deltan",
   "72ff7998c0bc5796": "Checkar ut filer",
   "f999afca00c8768e": "Har stannat",
-  "868140cedce0ac2b": [["organization"], " hanterar uppdateringar av Master Code."],
-  "5004ada28516326e": [
+  "4160ab9d8718c485": [["organization"], " hanterar uppdateringar av Master App."],
+  "7d4325620ec764ed": [
     ["organization"],
-    " hanterar uppdateringar av Master Code. Bara stabila versioner kan installeras."
+    " hanterar uppdateringar av Master App. Bara stabila versioner kan installeras."
   ],
   "78f24f0bffc911e5": [["organization"], " begränsar trådar till Övervakat."],
   "3d01047596ba4f86": [["organization"], " begränsar trådar till Godkänn ändringar automatiskt."],
@@ -4687,7 +4687,7 @@
   "173fdc5b4643db9d": "Inte installerad på den här datorn.",
   "844111bf06abda7b": "Behöver åtkomst till nyckelringen för att läsa sina cookies.",
   "5200d1e06ba2b6af": "Ingen krypteringsnyckel i nyckelringen. Logga in i webbläsaren en gång och försök sedan igen.",
-  "c6a413035e068f85": "Ge Master Code Full skivåtkomst i Systeminställningar → Integritet och säkerhet och försök sedan igen.",
+  "8d5f8bfd9a557ecc": "Ge Master App Full skivåtkomst i Systeminställningar → Integritet och säkerhet och försök sedan igen.",
   "0014fd338f658c7e": "Avsluta webbläsaren först så att dess cookie-databas kan läsas.",
   "a9c9b92f663fa340": "Import från den här webbläsaren går inte på den här plattformen.",
   "d8429a8868b599d8": "Systemets nyckelring kunde inte nås. Kontrollera att skrivbordets nyckelring körs och är upplåst och försök sedan igen.",
@@ -7321,23 +7321,23 @@
     ["host"],
     "."
   ],
-  "74ecd319c292343b": [
-    "Den här klienten kräver en nyare server. Uppdatera Master Code på ",
+  "de28253100c9c5ca": [
+    "Den här klienten kräver en nyare server. Uppdatera Master App på ",
     ["host"],
     " för att ansluta."
   ],
   "061db4286660c980": "Den här enheten är offline",
   "7ada273df5553bca": "Den här enheten läser fortfarande in sin T3 Connect-inloggning",
   "bc1e9f13486ec3a5": [["host"], " väntar på att någon ska godkänna den här enheten"],
-  "3f485e238667bdf0": [["host"], " kör en äldre Master Code"],
+  "ae9b48e53805dc8f": [["host"], " kör en äldre Master App"],
   "1264a8595d7f54c0": "Den här enhetens klocka går fel",
   "7f1fbbeca06af652": [["host"], " är inte länkad till ditt T3 Connect-konto"],
   "a74cb03733de05dd": "T3 Connect returnerade ett fel",
   "9cb566bb725d2984": ["Tunneln för ", ["host"], " håller fortfarande på att konfigureras"],
   "57dea97fc7fb406f": ["T3 Connect är inte aktiverat för ", ["host"]],
   "ec84381209552a7a": ["Tunneln för ", ["host"], " är offline"],
-  "a2655d9fec3de97e": ["Tunneln fungerar, men Master Code på ", ["host"], " svarade inte"],
-  "8efdb767391c4e04": ["Master Code på ", ["host"], " skickade ett oväntat svar"],
+  "d8f1db812633aad7": ["Tunneln fungerar, men Master App på ", ["host"], " svarade inte"],
+  "7fd67261930413c3": ["Master App på ", ["host"], " skickade ett oväntat svar"],
   "1eaee247ae41504e": ["Tunneladressen för ", ["host"], " kunde inte slås upp"],
   "e10f24b8aaffb6cc": ["Den säkra anslutningen till tunneln för ", ["host"], " misslyckades"],
   "89afd6fd3f7e1da0": ["Tunneln för ", ["host"], " nekade anslutningen"],
@@ -7347,16 +7347,16 @@
   "c987a6d0235cc6c4": "Den här enheten når inte T3 Connect",
   "8f820ec6dbabefd2": ["Den här enheten når inte tunneln för ", ["host"]],
   "5ec39810fe974f5c": ["T3 Connect kunde inte nå tunneln för ", ["host"]],
-  "8c42979c50301f8b": ["Master Code på ", ["host"], " godtog inte den här enheten"],
-  "9c360ce13719f78b": ["Master Code på ", ["host"], " svarade inte"],
+  "5cff2351da0a924b": ["Master App på ", ["host"], " godtog inte den här enheten"],
+  "081543848e1a5d32": ["Master App på ", ["host"], " svarade inte"],
   "bb54c41bcdcd711b": [
     "Öppna Inställningar > Delning och åtkomst på ",
     ["host"],
     " eller kör `t3 connect status`."
   ],
-  "c23fdf0efd3d2015": "Anslut den här enheten till internet. Master Code återansluter av sig själv.",
-  "d6925a40d062fcf9": "Vänta en stund. Master Code försöker igen av sig själv.",
-  "c568710b48be886f": "Om den fortsätter att vänta, läs in igen eller starta om Master Code på den här enheten.",
+  "40fe354ff377e65d": "Anslut den här enheten till internet. Master App återansluter av sig själv.",
+  "f4ddf6db010e3eca": "Vänta en stund. Master App försöker igen av sig själv.",
+  "b56a085c643b1db2": "Om den fortsätter att vänta, läs in igen eller starta om Master App på den här enheten.",
   "d8acbd125d2486c5": [
     "Öppna Inställningar > Delning och åtkomst på en enhet som redan är ansluten till ",
     ["host"],
@@ -7376,7 +7376,7 @@
     ["host"],
     "."
   ],
-  "424726afaf5bc23f": ["Uppdatera Master Code på ", ["host"], "."],
+  "0c80d21f7c815960": ["Uppdatera Master App på ", ["host"], "."],
   "1bac9f2b328d0f1a": [
     "Aktivera automatiskt datum och tid på den här enheten och på ",
     ["host"],
@@ -7388,18 +7388,18 @@
     ["host"],
     " och aktivera T3 Connect."
   ],
-  "6bfe82a273e6d6ac": "Vänta en minut. Master Code försöker igen av sig själv.",
-  "a8a6b7fc09f62fa5": "Vänta några minuter. Master Code försöker igen av sig själv.",
+  "ea271127e4706328": "Vänta en minut. Master App försöker igen av sig själv.",
+  "03362876d450f567": "Vänta några minuter. Master App försöker igen av sig själv.",
   "e3f82d69d5f4af68": "Om det fortsätter att misslyckas, kopiera diagnostiken och rapportera det.",
-  "8a2d7676ecd4e44b": ["Se till att ", ["host"], " är vaken och att Master Code körs på den."],
+  "aca426f137190898": ["Se till att ", ["host"], " är vaken och att Master App körs på den."],
   "39eb7a38b5f05efa": [
     "Ett VPN eller en Tailscale-exitnod på ",
     ["host"],
     " kan blockera tunneln (port 7844). Stäng av det eller tillåt tunneln."
   ],
-  "4bc2bed2248627df": ["Öppna eller starta om Master Code på ", ["host"], "."],
+  "f6f3796e9dd0631d": ["Öppna eller starta om Master App på ", ["host"], "."],
   "9bf7e48e6694d2cf": ["Se till att ", ["host"], " är vaken och online."],
-  "a5888151abd2c4c5": "Starta om Master Code på den här enheten.",
+  "e5575e85bd87868a": "Starta om Master App på den här enheten.",
   "a06bdd94d9a766d7": [
     "Om det fortsätter att misslyckas, ta bort ",
     ["host"],
@@ -7417,10 +7417,10 @@
     ["host"],
     "."
   ],
-  "44c4e0ec6b70d830": ["Se till att Master Code körs på ", ["host"], "."],
+  "410c41dd2937ea69": ["Se till att Master App körs på ", ["host"], "."],
   "908211dc25baaa25": "Försök igen. Om det fortsätter att misslyckas, kopiera diagnostiken.",
   "febd60fc49e52e52": ["Tunnel för ", ["host"]],
-  "dfd3379a145a5487": ["Master Code på ", ["host"]],
+  "9de53e8b91487c39": ["Master App på ", ["host"]],
   "19525502f7f9d83d": "Orsak",
   "142615b813f083e3": "HTTP-status",
   "5097e97ca9105f0b": "Försök",
@@ -7438,8 +7438,8 @@
     ["connectionId"],
     " är inte tillgänglig."
   ],
-  "b958d85e92a96858": [
-    "Den här adressen kör nu en annan Master Code-installation (",
+  "8e6c131dde1f7973": [
+    "Den här adressen kör nu en annan Master App-installation (",
     ["actual"],
     ", inte ",
     ["expected"],
@@ -7466,7 +7466,7 @@
     ],
     ")."
   ],
-  "ed6362ff0a741bb6": ["Master Code på ", ["host"], " var för upptagen för att svara."],
+  "e2dd365a43882f27": ["Master App på ", ["host"], " var för upptagen för att svara."],
   "8abbb805af80b2a5": "Uppgifterna för parkopplingen är ogiltiga.",
   "f0d1a3ad1f6a872f": [
     "Den adressen leder till ",
@@ -7476,12 +7476,12 @@
   "9e0bfb0117e752dd": "Miljöns URL är ogiltig.",
   "78b74c9039fcde9a": "Bara sparade bearer-miljöer kan redigeras.",
   "3aebd53b885b54da": "Den sparade bearer-uppgiften är inte tillgänglig.",
-  "04d5b44c367996e8": [
-    "Uppdatera Master Code på ",
+  "c6c58ba2d1750bf5": [
+    "Uppdatera Master App på ",
     ["host"],
     " manuellt; det kan inte uppdatera sig självt."
   ],
-  "54f27a86e7447456": [["host"], " kom inte tillbaka med en kompatibel version av Master Code."],
+  "d34c21eb8a22e559": [["host"], " kom inte tillbaka med en kompatibel version av Master App."],
   "967e098b5f1cd486": "Tillgänglig",
   "e5178e2feb17b236": "Ansluter...",
   "fc6c336587b4276a": "Väntar på godkännande på värden",
@@ -7616,7 +7616,7 @@
   "95690dfe04bff138": ["Reläet råkade ut för ett internt fel (", ["reason"], ")."],
   "451052f59781a678": "Reläet fick timeout innan begäran var klar (HTTP 504). Försök igen om några minuter. Om det fortsätter att misslyckas, kopiera spårnings-ID:t när du rapporterar det.",
   "cd1b7f7fe4209f60": ["Reläet returnerade en oväntad HTTP ", ["status"], "."],
-  "c7c997f6e54814ca": "Har varit offline ett tag, så dess T3 Connect-tunnel togs bort. Starta Master Code på den datorn och uppdatera till den senaste versionen för att återansluta.",
+  "686f01d58c1afba1": "Har varit offline ett tag, så dess T3 Connect-tunnel togs bort. Starta Master App på den datorn och uppdatera till den senaste versionen för att återansluta.",
   "2047a3b7ca77f365": "Kunde inte läsa in reläets DPoP-bevisnyckel.",
   "9516251633488486": "Tidsgränsen nåddes vid utbyte av reläets DPoP-åtkomsttoken.",
   "1860144bdea16f13": "Tidsgränsen nåddes vid listning av reläets miljöer.",
@@ -7994,12 +7994,12 @@
   "94e485621988ab44": ["Sökväg: ", ["path"]],
   "ff56417bdb195448": ["Miljö: ", ["environment"]],
   "d4c2ae84e841347e": ["Det här tar bort ", ["count"], " grupperade projektposter."],
-  "2f49d02cb0694b28": "De trådarna och eventuella arkiverade trådar tas bort från Master Code. Leverantörssessioner behålls.",
-  "72a83649f66b2a42": "Eventuella arkiverade trådar tas bort från Master Code. Leverantörssessioner behålls.",
+  "8a32bc96b5654de0": "De trådarna och eventuella arkiverade trådar tas bort från Master App. Leverantörssessioner behålls.",
+  "6abd97f408b95590": "Eventuella arkiverade trådar tas bort från Master App. Leverantörssessioner behålls.",
   "bebcd316dae945d9": "Det här tar bara bort projektposterna, inte filerna på disken.",
   "35dbd4fa0d95b57e": "Andra poster i det här grupperade projektet påverkas inte.",
   "0e54bead1984a4c7": "Den här åtgärden kan inte ångras.",
-  "9a2ec3d1498a250e": "Den här miljösessionen är inte längre giltig (invalid_credential). Uppdatera sidan eller avsluta och öppna Master Code igen.",
+  "8e9906cdbac22084": "Den här miljösessionen är inte längre giltig (invalid_credential). Uppdatera sidan eller avsluta och öppna Master App igen.",
   "f35ed412353e4761": "Miljön svarade inte på PR-begäran.",
   "fbd8f6c6e68baa18": "Miljön togs bort.",
   "d08ccb18ce9f350f": "Miljöns HTTP-anslutning är inte klar.",
@@ -8231,7 +8231,7 @@
   "86fd5e56fce46f08": "Konfigurerad hook",
   "983f531acc51c3c2": "Varför får jag den här frågan?",
   "2f74dfe54d8347e3": "Full åtkomst hoppar över godkännanden, men en fråga-regel i agentens egna inställningar matchar den här åtgärden, så den frågar ändå. Ta bort eller begränsa regeln för att slippa de här frågorna.",
-  "a5e3f608facebb4a": "Full åtkomst hoppar över godkännanden, men agenten stannar ändå för några egna säkerhetskontroller som ingen inställning kan hoppa över, till exempel en radering vars sökväg den inte kan verifiera. Master Code kan inte stänga av dem, så kontrollera begäran och godkänn den om den är vad du väntar dig.",
+  "599c4e3d1bdc8894": "Full åtkomst hoppar över godkännanden, men agenten stannar ändå för några egna säkerhetskontroller som ingen inställning kan hoppa över, till exempel en radering vars sökväg den inte kan verifiera. Master App kan inte stänga av dem, så kontrollera begäran och godkänn den om den är vad du väntar dig.",
   "1c7d050a23500052": [
     [
       "count",
@@ -10261,15 +10261,15 @@
   "b6696b946a92478c": [["name"], " (installation, när klar)"],
   "28876a1af0f91aaf": [["name"], " (installation)"],
   "88cabe9d3d76aa3c": [["name"], " (när klar)"],
-  "b6da7a6351fb3efb": [
+  "d00eda1328b4b0a3": [
     "Den här prompten är längre än ",
     ["maxLength"],
-    " tecken, så Master Code öppnade den inte."
+    " tecken, så Master App öppnade den inte."
   ],
-  "b0056a581dadb3b0": "Den här prompten innehöll bara dolda tecken, så den kan vara skadlig. Master Code öppnade den inte.",
-  "af0966b4cd927e11": "Den här länken pekar på en pull request som Master Code inte kan läsa.",
+  "f69745d0a522b014": "Den här prompten innehöll bara dolda tecken, så den kan vara skadlig. Master App öppnade den inte.",
+  "8d1fc83e061b120e": "Den här länken pekar på en pull request som Master App inte kan läsa.",
   "7e2a2a42f64ae9aa": "Den här länken har ingen prompt.",
-  "49c97e8eef3d58a0": "Den här länken pekar på ett repo som Master Code inte kan läsa.",
+  "270f2ad565077ce7": "Den här länken pekar på ett repo som Master App inte kan läsa.",
   "f6dd82054d2c8b75": [
     "När du stoppar skickar ",
     ["environment"],
@@ -10519,7 +10519,7 @@
   "359a378d204fef31": "Dev",
   "5d4dcc8a1fbee6bf": "Förhandsversion",
   "72204cfcf2944f48": "Mobil kontrollyta för dina aktiva kodmiljöer",
-  "d4193771f91a3a94": "Master Code, trådar",
+  "352aca3304b39db0": "Master App, trådar",
   "fef8fba3d31d6e90": ["Försök ladda upp ", ["name"], " igen"],
   "c487d01b5d9e8bf4": ["Laddar upp ", ["name"], ", ", ["percent"], " %"],
   "b7fc3c8b11777d62": ["Öppna ", ["name"]],
@@ -11200,7 +11200,7 @@
       "t": "s"
     }
   },
-  "0f39ac98b22dd412": "Hjälper Master Code-teamet att åtgärda anslutningsproblem. Spårningar innehåller tider, feltyper, ett ID för den här appsessionen och appversionen, aldrig dina trådar, prompter eller din kod. Du kan ändra det under Inställningar > Om Master Code > Diagnostik.",
+  "19f2d00e1e96a1b5": "Hjälper Master App-teamet att åtgärda anslutningsproblem. Spårningar innehåller tider, feltyper, ett ID för den här appsessionen och appversionen, aldrig dina trådar, prompter eller din kod. Du kan ändra det under Inställningar > Om Master App > Diagnostik.",
   "53d86c6c1d6bd54c": "Lägg bara till den om datorn visar den här koden.",
   "ed5a32eddd489a9d": "Väntar på att datorn ansluter",
   "60886391b6fa0380": "Nyckeln i begäran matchar inte. Avvisa den.",
@@ -11368,14 +11368,14 @@
   "7464b878a45eda77": "Poster om krascher vid start sparas bara i App Store- och TestFlight-versioner.",
   "b769ecfb64585798": "Kraschrapporter",
   "dc7bb245682702c3": "Skicka kraschrapporter",
-  "c552f930d480fcd4": [
+  "6cbb1aa96d3b2680": [
     "När appen ansluter till en dator via ",
     ["product"],
-    " skickar den hur lång tid varje steg tog, feltypen, ett ID för den här appsessionen och appversionen till Master Code-teamet. Spårningar innehåller aldrig dina trådar, prompter eller din kod."
+    " skickar den hur lång tid varje steg tog, feltypen, ett ID för den här appsessionen och appversionen till Master App-teamet. Spårningar innehåller aldrig dina trådar, prompter eller din kod."
   ],
   "93eb8ae0bf209025": "Läser kraschloggen…",
   "4429ccae147b2b2f": "Klistra in rapporten i ett GitHub-ärende. Den innehåller appversionen, JavaScript-felmeddelandet och komponentstacken. Felmeddelanden kan citera värden från appen, så läs igenom den innan du delar den.",
-  "5555ae97ad566f05": "När appen kraschar eller stöter på ett fel skickas felmeddelandet, stackspårningen, appversionen samt enhetsmodell och OS-version till Master Code-teamet. Varje start skickar också starttider. Rapporterna har ett slumpmässigt id för den här installationen.",
+  "e959ef7e96126397": "När appen kraschar eller stöter på ett fel skickas felmeddelandet, stackspårningen, appversionen samt enhetsmodell och OS-version till Master App-teamet. Varje start skickar också starttider. Rapporterna har ett slumpmässigt id för den här installationen.",
   "1dd993097b000338": "Kunde inte visa diffen",
   "9f5803fbf9c4c9f2": "Försök läsa in diff-vyn igen.",
   "6303d25312581389": "Försök med diffen igen",
@@ -12125,7 +12125,7 @@
   "06159fe223ae0433": "Hoppa över kodblock",
   "95be9183d2878d55": "Stoppa förhandsvisningen",
   "92d17671e6a4dff8": "Spela upp förhandsvisning",
-  "b9dc1fd419f47a10": "Det här är Master Code. Agentens svar är redo att läsas upp.",
+  "b83583ebfa926fc3": "Det här är Master App. Agentens svar är redo att läsas upp.",
   "8ed56457c94b3078": "Körs på den valda miljön, så svar läses upp utan att lämna den.",
   "635dac88b4f0e978": ["Avbryt nedladdningen av ", ["name"]],
   "f3df412f1662e110": [["percent"], " % nedladdat"],
@@ -13348,7 +13348,7 @@
   ],
   "1f8486f9b5a75976": "Kunde inte spara användningsåtkomst",
   "411d9136c9e0dae3": "Visa agenternas användning?",
-  "189dc9cbfcd51f12": "Master Code läser det här från varje agent, i hela systemet. Välj vilka agenter du tillåter.",
+  "909191b85b57333b": "Master App läser det här från varje agent, i hela systemet. Välj vilka agenter du tillåter.",
   "16d1331d666983ae": "Du kan ändra detta för varje agent under Inställningar → Leverantörer på webben eller i skrivbordsappen.",
   "20b2af0ee024aed5": [["environment"], " · ", ["detail"]],
   "a4620bf76d66be52": "Tillåt",
@@ -13520,7 +13520,7 @@
   "c43ff42b3f7fabea": "Döljer dikteringskontroller",
   "6cd19936ba9f9f89": "Försök diktera igen",
   "136e886dfbe5951a": "Röstinspelaren är inte redo. Försök igen.",
-  "446efeee037dc1c4": "Uppdatera Master Code för att transkribera i en miljö.",
+  "e5cf4d0abd8673a1": "Uppdatera Master App för att transkribera i en miljö.",
   "60fbd9ca94b40a70": ["Skäl för ", ["title"]],
   "5609160185fd6322": [
     "frågade",

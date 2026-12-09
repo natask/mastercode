@@ -853,7 +853,7 @@ it("a delegated thread names its source by the environment's current name in bot
     ...threadWithHistory("thread-delegated", 1),
     linkOrigin: {
       sessionId: "session-source",
-      label: "Master Code · old-name",
+      label: "Master App · old-name",
       access: "full-access",
     },
     delegatedFrom: {

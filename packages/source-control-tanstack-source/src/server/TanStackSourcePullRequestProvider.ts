@@ -797,7 +797,7 @@ export const make = Effect.gen(function* () {
         default:
           return yield* failure(
             input.action,
-            `TanStack Source cannot ${input.action} from Master Code.`,
+            `TanStack Source cannot ${input.action} from Master App.`,
           );
       }
     }),

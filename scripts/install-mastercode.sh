@@ -1,5 +1,5 @@
 #!/bin/sh
-# Build Master Code, sign it with the shared local "Personal" certificate, and
+# Build Master App, sign it with the shared local "Personal" certificate, and
 # install it to /Applications.
 #
 # A stable signature keeps the app's identity the same across rebuilds, so macOS
@@ -11,7 +11,7 @@ set -eu
 
 repo_root=$(cd "$(dirname "$0")/.." && pwd)
 identity="${MASTERCODE_SIGN_IDENTITY:-Personal}"
-app_name="Master Code"
+app_name="Master App"
 target="/Applications/$app_name.app"
 
 export PATH="$HOME/.local/share/vite-plus/js_runtime/node/26.14.0/bin:$HOME/.local/share/vite-plus/package_manager/pnpm/12.26.0/pnpm/bin:$HOME/.local/share/vite-plus/bin:$PATH"
@@ -42,7 +42,7 @@ codesign --verify --deep --strict "$stage/$app_name.app"
 # The build can delete tracked fixtures under .repos; put them back.
 git checkout -- .repos 2>/dev/null || true
 
-# An agent running inside Master Code dies when the app quits, so the swap and
+# An agent running inside Master App dies when the app quits, so the swap and
 # relaunch run detached and finish on their own.
 log="$HOME/Library/Logs/mastercode-install.log"
 nohup perl -MPOSIX -e 'POSIX::setsid(); exec @ARGV' sh -c '
@@ -55,4 +55,4 @@ nohup perl -MPOSIX -e 'POSIX::setsid(); exec @ARGV' sh -c '
   echo "$(date) Installed $2, signed by $5."
 ' mastercode-install "$app_name" "$target" "$stage/$app_name.app" "$repo_root/$stage" "$identity" >>"$log" 2>&1 &
 
-echo "Built and signed. Master Code will quit, update, and reopen in a few seconds (log: $log)."
+echo "Built and signed. Master App will quit, update, and reopen in a few seconds (log: $log)."

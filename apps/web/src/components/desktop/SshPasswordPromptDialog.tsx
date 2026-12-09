@@ -177,8 +177,8 @@ function ActiveSshPasswordPrompt({
               <code>
                 <Var>{target}</Var>
               </code>
-              . Master Code passes your response to the local SSH process and keeps it in memory to
-              reuse for this host. Master Code does not write it to disk.
+              . Master App passes your response to the local SSH process and keeps it in memory to
+              reuse for this host. Master App does not write it to disk.
             </T>
           </DialogDescription>
         </DialogHeader>

@@ -73,7 +73,7 @@ export function getProviderSummary(
       headline: resolve(msg({ context: "provider status" })`Disabled`),
       detail:
         provider.message ??
-        resolve(msg("This provider is installed but disabled for new sessions in Master Code.")),
+        resolve(msg("This provider is installed but disabled for new sessions in Master App.")),
     };
   }
   if (!provider.installed) {

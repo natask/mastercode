@@ -70,7 +70,7 @@ export function useFileChipShare(
         if (AsyncResult.isFailure(saved)) throw squashAtomCommandFailure(saved);
         void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
         if (Platform.OS === "android") {
-          const folder = libraryKind === "video" ? "Movies/Master Code" : "Pictures/Master Code";
+          const folder = libraryKind === "video" ? "Movies/Master App" : "Pictures/Master App";
           ToastAndroid.show(gt`Saved to ${{ folder }}`, ToastAndroid.SHORT);
         } else if (Platform.OS === "ios") {
           if (onSavedToPhotos) onSavedToPhotos();

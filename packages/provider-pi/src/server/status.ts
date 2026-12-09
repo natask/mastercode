@@ -413,7 +413,7 @@ export const buildInitialPiProviderSnapshot = Effect.fn(
         version: null,
         status: "warning",
         auth: { status: "unknown" },
-        message: "Pi is disabled in Master Code settings.",
+        message: "Pi is disabled in Master App settings.",
       },
     });
   }
@@ -452,7 +452,7 @@ export const checkPiProviderStatus = Effect.fn("checkPiProviderStatus")(function
         version: null,
         status: "warning",
         auth: { status: "unknown" },
-        message: "Pi is disabled in Master Code settings.",
+        message: "Pi is disabled in Master App settings.",
       },
     });
   }
@@ -531,7 +531,7 @@ export const checkPiProviderStatus = Effect.fn("checkPiProviderStatus")(function
         status: "error",
         auth: { status: "unknown" },
         message:
-          "Master Code could not determine the Pi version. Update Pi, then refresh its status.",
+          "Master App could not determine the Pi version. Update Pi, then refresh its status.",
       },
     });
   }
@@ -606,7 +606,7 @@ export const checkPiProviderStatus = Effect.fn("checkPiProviderStatus")(function
         status: "ready",
         auth: { status: "unknown" },
         message:
-          "Pi is available, but Master Code could not refresh its models and commands. The live session will retry startup.",
+          "Pi is available, but Master App could not refresh its models and commands. The live session will retry startup.",
       },
     });
   }

@@ -487,11 +487,11 @@ function ManagedCodexSetup({
             ? installation?.installedVersion
               ? installation?.source === "local"
                 ? gt`Using your installed Codex · v${{ version: installation.installedVersion }}.`
-                : gt`Managed by Master Code · v${{ version: installation.installedVersion }}.`
+                : gt`Managed by Master App · v${{ version: installation.installedVersion }}.`
               : installation?.source === "local"
                 ? gt`Using your installed Codex.`
-                : gt`Managed by Master Code.`
-            : (installation?.message ?? gt`Master Code downloads and manages Codex for you.`);
+                : gt`Managed by Master App.`
+            : (installation?.message ?? gt`Master App downloads and manages Codex for you.`);
   const accountDescription = finishingSignIn ? (
     gt`Finishing sign-in...`
   ) : installActive ? (
@@ -569,7 +569,7 @@ function ManagedCodexSetup({
       <div className="flex w-full flex-col gap-3 text-xs leading-relaxed text-muted-foreground">
         <p>
           <T>
-            If sign-in doesn't return to Master Code, paste the URL from the final localhost page.
+            If sign-in doesn't return to Master App, paste the URL from the final localhost page.
           </T>
         </p>
         <form
@@ -846,7 +846,7 @@ export function CodexManagedRuntimeFields({
     <>
       <SettingsRow
         title={gt`Binary path`}
-        description={gt`Selected by Master Code.`}
+        description={gt`Selected by Master App.`}
         control={
           <div className="w-full sm:w-80">
             <Input

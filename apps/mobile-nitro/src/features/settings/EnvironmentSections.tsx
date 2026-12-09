@@ -161,7 +161,7 @@ function supportsEnvironmentUpdate(capabilities: {
   );
 }
 
-/** The Master Code version on the environment, a release check and the update itself. */
+/** The Master App version on the environment, a release check and the update itself. */
 export function ServerUpdateSection(props: {
   readonly environmentId: EnvironmentId;
   readonly connected: boolean;
@@ -244,7 +244,7 @@ export function ServerUpdateSection(props: {
         ? m(msg("Installing update…"))
         : m(msg("Downloading update…"))
     : props.outdated && release === null
-      ? m(msg`This app needs a newer version of ${{ product: "Master Code" }} on this machine.`)
+      ? m(msg`This app needs a newer version of ${{ product: "Master App" }} on this machine.`)
       : release === null
         ? null
         : release.targetVersion === null
@@ -252,7 +252,7 @@ export function ServerUpdateSection(props: {
           : m(msg`Version ${{ version: release.targetVersion }} is available.`);
 
   return (
-    <GroupedSection title="Master Code">
+    <GroupedSection title="Master App">
       <TextBlock
         title={version === null ? m(msg("Update required")) : m(msg`Version ${{ version }}`)}
         lines={[

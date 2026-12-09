@@ -73,8 +73,8 @@ export function RelayClientInstallDialog() {
           </DialogTitle>
           <DialogDescription>
             {isInstalling
-              ? gt`Master Code is preparing this environment for secure access through T3 Connect.`
-              : gt`Master Code needs the relay client to make this environment available through T3 Connect.`}
+              ? gt`Master App is preparing this environment for secure access through T3 Connect.`
+              : gt`Master App needs the relay client to make this environment available through T3 Connect.`}
           </DialogDescription>
         </DialogHeader>
         <DialogPanel scrollFade={false}>
@@ -95,7 +95,7 @@ export function RelayClientInstallDialog() {
                 value={activeStepIndex + 1}
               />
               <p className="text-xs leading-relaxed text-muted-foreground">
-                <T>Keep Master Code open while the relay client is installed.</T>
+                <T>Keep Master App open while the relay client is installed.</T>
               </p>
             </div>
           ) : (
@@ -105,7 +105,7 @@ export function RelayClientInstallDialog() {
               </p>
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                 <T>
-                  Master Code will download and install version{" "}
+                  Master App will download and install version{" "}
                   <Var>{view.status === "confirming" ? view.version : ""}</Var> locally.
                 </T>
               </p>

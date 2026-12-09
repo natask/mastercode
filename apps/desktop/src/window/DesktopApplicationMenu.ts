@@ -85,7 +85,7 @@ const checkForUpdatesFromMenu = Effect.gen(function* () {
       type: "info",
       title: m(msg("You're up to date!")),
       message: m(
-        msg`Master Code ${{ version: updateState.currentVersion }} is currently the newest version available.`,
+        msg`Master App ${{ version: updateState.currentVersion }} is currently the newest version available.`,
       ),
       buttons: [m(msg("OK"))],
     });
@@ -95,9 +95,9 @@ const checkForUpdatesFromMenu = Effect.gen(function* () {
       title: m(msg("Update available")),
       message:
         updateState.availableVersion === null
-          ? m(msg("A new version of Master Code is available."))
-          : m(msg`Master Code ${{ version: updateState.availableVersion }} is available.`),
-      detail: m(msg`You're running Master Code ${{ version: updateState.currentVersion }}.`),
+          ? m(msg("A new version of Master App is available."))
+          : m(msg`Master App ${{ version: updateState.availableVersion }} is available.`),
+      detail: m(msg`You're running Master App ${{ version: updateState.currentVersion }}.`),
       buttons: [m(msg({ context: "button, downloads an app update" })`Download`), m(msg("Later"))],
       defaultId: 0,
       cancelId: 1,
@@ -109,10 +109,8 @@ const checkForUpdatesFromMenu = Effect.gen(function* () {
       title: m(msg("Update downloading")),
       message:
         updateState.availableVersion === null
-          ? m(msg("A new version of Master Code is already downloading."))
-          : m(
-              msg`Master Code ${{ version: updateState.availableVersion }} is already downloading.`,
-            ),
+          ? m(msg("A new version of Master App is already downloading."))
+          : m(msg`Master App ${{ version: updateState.availableVersion }} is already downloading.`),
       buttons: [m(msg("OK"))],
     });
   } else if (updateState.status === "downloaded") {
@@ -122,10 +120,10 @@ const checkForUpdatesFromMenu = Effect.gen(function* () {
       title: m(msg("Update ready")),
       message:
         version === null
-          ? m(msg("A new version of Master Code is ready to install."))
-          : m(msg`Master Code ${{ version }} is ready to install.`),
+          ? m(msg("A new version of Master App is ready to install."))
+          : m(msg`Master App ${{ version }} is ready to install.`),
       detail: m(
-        msg("Master Code will restart to install it. Any running tasks will be interrupted."),
+        msg("Master App will restart to install it. Any running tasks will be interrupted."),
       ),
       buttons: [m(msg({ context: "button, restarts the app" })`Restart`), m(msg("Later"))],
       defaultId: 0,

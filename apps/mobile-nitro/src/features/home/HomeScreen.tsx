@@ -1484,7 +1484,7 @@ function ChatsContent() {
     <View layout={{ flex: 1 }} style={{ background: inSidebar ? theme.drawer : theme.screen }}>
       <NavigationBar
         title={{
-          text: "Master Code",
+          text: "Master App",
           brand: true,
           ...(connectionStatus === null
             ? {}

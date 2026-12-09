@@ -16,10 +16,10 @@
   "ece7c59acc26a52f": "Resolving deltas",
   "72ff7998c0bc5796": "Checking out files",
   "f999afca00c8768e": "Stalled",
-  "868140cedce0ac2b": [["organization"], " manages Master Code updates."],
-  "5004ada28516326e": [
+  "4160ab9d8718c485": [["organization"], " manages Master App updates."],
+  "7d4325620ec764ed": [
     ["organization"],
-    " manages Master Code updates. Only stable releases can be installed."
+    " manages Master App updates. Only stable releases can be installed."
   ],
   "78f24f0bffc911e5": [["organization"], " limits threads to Supervised."],
   "3d01047596ba4f86": [["organization"], " limits threads to Auto-accept edits."],
@@ -48,7 +48,7 @@
   "173fdc5b4643db9d": "Not installed on this machine.",
   "844111bf06abda7b": "Needs Keychain access to read its cookies.",
   "5200d1e06ba2b6af": "No encryption key in your Keychain. Sign in to that browser once, then retry.",
-  "c6a413035e068f85": "Give Master Code Full Disk Access in System Settings → Privacy & Security, then retry.",
+  "8d5f8bfd9a557ecc": "Give Master App Full Disk Access in System Settings → Privacy & Security, then retry.",
   "0014fd338f658c7e": "Quit the browser first so its cookie database can be read.",
   "a9c9b92f663fa340": "Importing from this browser isn't possible on this platform.",
   "d8429a8868b599d8": "The system keyring could not be accessed. Make sure your desktop keyring is running and unlocked, then retry.",
@@ -2672,23 +2672,23 @@
     ["host"],
     "."
   ],
-  "74ecd319c292343b": [
-    "This client requires a newer server. Update Master Code on ",
+  "de28253100c9c5ca": [
+    "This client requires a newer server. Update Master App on ",
     ["host"],
     " to connect."
   ],
   "061db4286660c980": "This device is offline",
   "7ada273df5553bca": "This device is still loading its T3 Connect sign-in",
   "bc1e9f13486ec3a5": [["host"], " is waiting for someone to approve this device"],
-  "3f485e238667bdf0": [["host"], " runs an older Master Code"],
+  "ae9b48e53805dc8f": [["host"], " runs an older Master App"],
   "1264a8595d7f54c0": "This device's clock is off",
   "7f1fbbeca06af652": [["host"], " is not linked to your T3 Connect account"],
   "a74cb03733de05dd": "T3 Connect returned an error",
   "9cb566bb725d2984": [["host"], "'s tunnel is still being set up"],
   "57dea97fc7fb406f": ["T3 Connect is not turned on for ", ["host"]],
   "ec84381209552a7a": [["host"], "'s tunnel is offline"],
-  "a2655d9fec3de97e": ["Tunnel works, but Master Code on ", ["host"], " did not answer"],
-  "8efdb767391c4e04": ["Master Code on ", ["host"], " sent an unexpected answer"],
+  "d8f1db812633aad7": ["Tunnel works, but Master App on ", ["host"], " did not answer"],
+  "7fd67261930413c3": ["Master App on ", ["host"], " sent an unexpected answer"],
   "1eaee247ae41504e": [["host"], "'s tunnel address did not resolve"],
   "e10f24b8aaffb6cc": ["Secure connection to ", ["host"], "'s tunnel failed"],
   "89afd6fd3f7e1da0": [["host"], "'s tunnel refused the connection"],
@@ -2698,16 +2698,16 @@
   "c987a6d0235cc6c4": "This device can't reach T3 Connect",
   "8f820ec6dbabefd2": ["This device can't reach ", ["host"], "'s tunnel"],
   "5ec39810fe974f5c": ["T3 Connect could not reach ", ["host"], "'s tunnel"],
-  "8c42979c50301f8b": ["Master Code on ", ["host"], " did not accept this device"],
-  "9c360ce13719f78b": ["Master Code on ", ["host"], " did not answer"],
+  "5cff2351da0a924b": ["Master App on ", ["host"], " did not accept this device"],
+  "081543848e1a5d32": ["Master App on ", ["host"], " did not answer"],
   "bb54c41bcdcd711b": [
     "On ",
     ["host"],
     ", check Settings > Sharing & access or run `t3 connect status`."
   ],
-  "c23fdf0efd3d2015": "Connect this device to the internet. Master Code reconnects on its own.",
-  "d6925a40d062fcf9": "Wait a moment. Master Code retries on its own.",
-  "c568710b48be886f": "If it keeps waiting, reload or restart Master Code on this device.",
+  "40fe354ff377e65d": "Connect this device to the internet. Master App reconnects on its own.",
+  "f4ddf6db010e3eca": "Wait a moment. Master App retries on its own.",
+  "b56a085c643b1db2": "If it keeps waiting, reload or restart Master App on this device.",
   "d8acbd125d2486c5": [
     "On a device already connected to ",
     ["host"],
@@ -2721,7 +2721,7 @@
     ", open Settings > Sharing & access and approve this device."
   ],
   "f3e316ff9ac84c8f": ["Or run `t3 auth connect-device approve ", ["code"], "` on ", ["host"], "."],
-  "424726afaf5bc23f": ["Update Master Code on ", ["host"], "."],
+  "0c80d21f7c815960": ["Update Master App on ", ["host"], "."],
   "1bac9f2b328d0f1a": [
     "Turn on automatic date and time on this device and on ",
     ["host"],
@@ -2733,18 +2733,18 @@
     ["host"],
     ", open Settings > Sharing & access and turn T3 Connect on."
   ],
-  "6bfe82a273e6d6ac": "Wait a minute. Master Code retries on its own.",
-  "a8a6b7fc09f62fa5": "Wait a few minutes. Master Code retries on its own.",
+  "ea271127e4706328": "Wait a minute. Master App retries on its own.",
+  "03362876d450f567": "Wait a few minutes. Master App retries on its own.",
   "e3f82d69d5f4af68": "If it keeps failing, copy the diagnostics and report it.",
-  "8a2d7676ecd4e44b": ["Make sure ", ["host"], " is awake and Master Code is running on it."],
+  "aca426f137190898": ["Make sure ", ["host"], " is awake and Master App is running on it."],
   "39eb7a38b5f05efa": [
     "A VPN or Tailscale exit node on ",
     ["host"],
     " can block the tunnel (port 7844). Turn it off or allow the tunnel."
   ],
-  "4bc2bed2248627df": ["Open or restart Master Code on ", ["host"], "."],
+  "f6f3796e9dd0631d": ["Open or restart Master App on ", ["host"], "."],
   "9bf7e48e6694d2cf": ["Make sure ", ["host"], " is awake and online."],
-  "a5888151abd2c4c5": "Restart Master Code on this device.",
+  "e5575e85bd87868a": "Restart Master App on this device.",
   "a06bdd94d9a766d7": [
     "If it keeps failing, remove ",
     ["host"],
@@ -2762,11 +2762,11 @@
     ["host"],
     "."
   ],
-  "44c4e0ec6b70d830": ["Make sure Master Code is running on ", ["host"], "."],
+  "410c41dd2937ea69": ["Make sure Master App is running on ", ["host"], "."],
   "908211dc25baaa25": "Retry. If it keeps failing, copy the diagnostics.",
   "d794ec1b0592d85a": "This device",
   "febd60fc49e52e52": [["host"], " tunnel"],
-  "dfd3379a145a5487": ["Master Code on ", ["host"]],
+  "9de53e8b91487c39": ["Master App on ", ["host"]],
   "19525502f7f9d83d": "Cause",
   "142615b813f083e3": "HTTP status",
   "5097e97ca9105f0b": "Attempts",
@@ -2780,8 +2780,8 @@
   "1a0b465bc6ae14a6": [["host"], " did not answer on any saved route."],
   "f5ab5f07f6647836": ["Connection profile ", ["connectionId"], " is unavailable."],
   "1b71a62f4551088c": ["Connection credential ", ["connectionId"], " is unavailable."],
-  "b958d85e92a96858": [
-    "This address now runs a different Master Code install (",
+  "8e6c131dde1f7973": [
+    "This address now runs a different Master App install (",
     ["actual"],
     ", not ",
     ["expected"],
@@ -2808,7 +2808,7 @@
     ],
     ")."
   ],
-  "ed6362ff0a741bb6": ["Master Code on ", ["host"], " was too busy to answer."],
+  "e2dd365a43882f27": ["Master App on ", ["host"], " was too busy to answer."],
   "8abbb805af80b2a5": "The pairing details are invalid.",
   "f0d1a3ad1f6a872f": [
     "That address reaches ",
@@ -2818,8 +2818,8 @@
   "9e0bfb0117e752dd": "The environment URL is invalid.",
   "78b74c9039fcde9a": "Only saved bearer environments can be edited.",
   "3aebd53b885b54da": "The saved bearer credential is unavailable.",
-  "04d5b44c367996e8": ["Update Master Code on ", ["host"], " manually; it cannot update itself."],
-  "54f27a86e7447456": [["host"], " did not come back on a compatible Master Code version."],
+  "c6c58ba2d1750bf5": ["Update Master App on ", ["host"], " manually; it cannot update itself."],
+  "d34c21eb8a22e559": [["host"], " did not come back on a compatible Master App version."],
   "967e098b5f1cd486": "Available",
   "7ca97056e5a14fad": "Offline",
   "e5178e2feb17b236": "Connecting...",
@@ -2950,7 +2950,7 @@
   "95690dfe04bff138": ["Relay encountered an internal error (", ["reason"], ")."],
   "451052f59781a678": "Relay timed out before it finished the request (HTTP 504). Try again in a few minutes. If it keeps failing, copy the trace ID when you report it.",
   "cd1b7f7fe4209f60": ["Relay returned an unexpected HTTP ", ["status"], "."],
-  "c7c997f6e54814ca": "Offline for a while, so its T3 Connect tunnel was removed. Start Master Code on that computer and update it to the latest version to reconnect.",
+  "686f01d58c1afba1": "Offline for a while, so its T3 Connect tunnel was removed. Start Master App on that computer and update it to the latest version to reconnect.",
   "2047a3b7ca77f365": "Could not load relay DPoP proof key.",
   "9516251633488486": "Relay DPoP access token exchange timed out.",
   "1860144bdea16f13": "Relay environment listing timed out.",
@@ -3333,12 +3333,12 @@
   "94e485621988ab44": ["Path: ", ["path"]],
   "ff56417bdb195448": ["Environment: ", ["environment"]],
   "d4c2ae84e841347e": ["This removes ", ["count"], " grouped project entries."],
-  "2f49d02cb0694b28": "Those threads and any archived threads are deleted from Master Code. Provider sessions are kept.",
-  "72a83649f66b2a42": "Any archived threads are deleted from Master Code. Provider sessions are kept.",
+  "8a32bc96b5654de0": "Those threads and any archived threads are deleted from Master App. Provider sessions are kept.",
+  "6abd97f408b95590": "Any archived threads are deleted from Master App. Provider sessions are kept.",
   "bebcd316dae945d9": "This removes only the project entries, not the files on disk.",
   "35dbd4fa0d95b57e": "Other entries in this grouped project are unaffected.",
   "0e54bead1984a4c7": "This action cannot be undone.",
-  "9a2ec3d1498a250e": "This environment session is no longer valid (invalid_credential). Refresh the page or quit and reopen Master Code.",
+  "8e9906cdbac22084": "This environment session is no longer valid (invalid_credential). Refresh the page or quit and reopen Master App.",
   "f35ed412353e4761": "The environment did not respond to the PR request.",
   "fbd8f6c6e68baa18": "The environment was removed.",
   "d08ccb18ce9f350f": "The environment HTTP connection is not ready.",
@@ -3591,7 +3591,7 @@
   "86fd5e56fce46f08": "Configured hook",
   "983f531acc51c3c2": "Why am I being asked this?",
   "2f74dfe54d8347e3": "Full access skips approvals, but an ask rule in the agent's own settings matches this action, so it still asks. Remove or narrow that rule to stop these prompts.",
-  "a5e3f608facebb4a": "Full access skips approvals, but the agent still stops for a few safety checks of its own that no setting can skip, such as a delete whose path it can't verify. Master Code can't turn these off, so check the request and approve it if it's what you expect.",
+  "599c4e3d1bdc8894": "Full access skips approvals, but the agent still stops for a few safety checks of its own that no setting can skip, such as a delete whose path it can't verify. Master App can't turn these off, so check the request and approve it if it's what you expect.",
   "1c7d050a23500052": [
     [
       "count",
@@ -5635,15 +5635,15 @@
   "b6696b946a92478c": [["name"], " (setup, on settle)"],
   "28876a1af0f91aaf": [["name"], " (setup)"],
   "88cabe9d3d76aa3c": [["name"], " (on settle)"],
-  "b6da7a6351fb3efb": [
+  "d00eda1328b4b0a3": [
     "This prompt is longer than ",
     ["maxLength"],
-    " characters, so Master Code did not open it."
+    " characters, so Master App did not open it."
   ],
-  "b0056a581dadb3b0": "This prompt had only hidden characters, so it may be malicious. Master Code did not open it.",
-  "af0966b4cd927e11": "This link names a pull request Master Code cannot read.",
+  "f69745d0a522b014": "This prompt had only hidden characters, so it may be malicious. Master App did not open it.",
+  "8d1fc83e061b120e": "This link names a pull request Master App cannot read.",
   "7e2a2a42f64ae9aa": "This link has no prompt.",
-  "49c97e8eef3d58a0": "This link names a repository Master Code cannot read.",
+  "270f2ad565077ce7": "This link names a repository Master App cannot read.",
   "f6dd82054d2c8b75": [
     "After you stop, ",
     ["environment"],
@@ -6103,7 +6103,7 @@
   "6d29eb163aa86dc7": ["Expires in ", ["duration"]],
   "33097b99f6ffff3b": "The file is unavailable on this computer.",
   "5e082ee6394012c0": "Unable to drag file",
-  "7182d1a2f02fc4b9": "Version mismatch. Try syncing the client and server to the same Master Code version.",
+  "6fb894b3044cdf7f": "Version mismatch. Try syncing the client and server to the same Master App version.",
   "5a9071da109c45cb": "That theme file is not valid JSON.",
   "891e0ec4c7b45484": "VS Code theme",
   "a7bcc4ed3e4e3383": "That VS Code theme has no \"editor.background\" color, so there is nothing to build a palette from.",
@@ -6178,8 +6178,8 @@
   "71ef516a6e88d519": "Could not load DPoP proof key.",
   "3f9563182b529c14": "Could not sign DPoP proof.",
   "ff1dd4ea3170126c": "Could not check relay client availability.",
-  "dd55bdfaecabd926": [
-    "Master Code cannot install the relay client automatically on ",
+  "eb68f22a70a3dc98": [
+    "Master App cannot install the relay client automatically on ",
     ["platform"],
     "-",
     ["arch"],
@@ -6479,7 +6479,7 @@
   "a3bf0c85c10be78d": "Side chats cannot start side chats.",
   "809d0e3585ae77f9": "Subagent threads cannot start side chats.",
   "2bf8fbd744403f7e": "Side chats are not ready yet. Try again in a moment.",
-  "5965e98583221ffc": "Update this environment's Master Code server to use side chats.",
+  "0664c10fa4f10fd7": "Update this environment's Master App server to use side chats.",
   "04c97ae61f290b83": "Side chats start after the first message.",
   "48b6684ebd5e0190": "Available once the thread's worktree is set up.",
   "f8abce94738017ae": "Failed to compact context.",
@@ -6545,7 +6545,7 @@
   "7ad1ff3a368cfe88": "New thread in...",
   "571ffaa4bc0b1432": "New thread without a project",
   "9a9813c9ac981d18": "Triage an issue",
-  "e611e05bc50540a6": "An agent investigates a Master Code problem and helps file an issue",
+  "5a9999b68e63e7d8": "An agent investigates a Master App problem and helps file an issue",
   "f6386ab1adfc0f0a": "Find in current thread",
   "0a11016604287688": "Find on page in browser",
   "1e4799a24780496c": "Copy prompt link",
@@ -6563,7 +6563,7 @@
   "5e80a98bcdfca4b7": "Open WSL folder",
   "62b66356b58cb841": "Open pull requests",
   "6e63446be265174c": "Open issues",
-  "a6fc02b4ff62997d": "Use Master Code in another app (MCP)",
+  "ccece4c1794986a0": "Use Master App in another app (MCP)",
   "c4a57796810f295b": "Open workflows",
   "cb786d50180baabf": "Open usage",
   "43bf8f748f083289": "Focus Next Workspace Area",
@@ -6872,7 +6872,7 @@
   "2c7dd1701c1e4878": "The provider recorded file content without a diff.",
   "7af7238975f15a8f": "Loading code...",
   "0b9f7b7a24d4faf3": ["Machine, ", ["label"]],
-  "ed1f5f734be31da8": "Master Code environment",
+  "4b5f17cd55c6390d": "Master App environment",
   "6f06b922ea9c03e7": "Machine not in this app",
   "ad68fc61081a248e": "Cloud VM",
   "4d1054ac404cc03d": "Linux/WSL",
@@ -7207,9 +7207,9 @@
   "809d74fd98dd8b0f": "Check out feature branch & continue",
   "cfb1a85746fe42a4": "Starring…",
   "567b7f461cf778d0": "Thanks for the star!",
-  "96be173c88c32b00": "It really helps Master Code grow.",
+  "b77319693d315e43": "It really helps Master App grow.",
   "3c5be802ccc64b05": "Open GitHub",
-  "db8301dbc14548f7": "Enjoying Master Code?",
+  "a684245aaca32383": "Enjoying Master App?",
   "99020a2649fd8ba8": "Give us a star on GitHub to let us know!",
   "0bd1b8f50cb4b363": "Star on GitHub",
   "a9c009ddc444e832": "Dismiss",
@@ -7217,7 +7217,7 @@
   "ae659281075cedc6": "No computer connected",
   "3ad17519c118edf8": "Turn it back on, or connect a different computer.",
   "1fa714c0c7855545": "Your agents run on your computer.",
-  "d9e287c719519569": "Your agents run on your computer. Start Master Code there first.",
+  "9eccc3a9dc67bf83": "Your agents run on your computer. Start Master App there first.",
   "0e2f68b7c6915c72": "Open Environments",
   "6b4bbecf3df324fa": "Retry sign-in",
   "83be7aade7ff6360": "Signed in",
@@ -7560,7 +7560,7 @@
   "d71dae2d1974f886": ["Press ", ["shortcut"], " again to quit"],
   "95edd468c7119d8f": "Could not reopen view",
   "158a785cabe10dda": "Workspace panel",
-  "96b58a5a6d80d7e4": "Browser previews are only available in the Master Code desktop app.",
+  "da4cfc417d5e44e2": "Browser previews are only available in the Master App desktop app.",
   "0391227db64b87f9": "Terminal surfaces are only available from a project thread.",
   "102c7f0fb471514a": "Files are only available when a project is open.",
   "f50dec606ae09c8d": "Diff is only available for server threads in Git repositories.",
@@ -7676,8 +7676,8 @@
   "a44c52a5872e5f6a": "Failed to copy update command to the clipboard.",
   "d301890d58e8e79d": "Clipboard API is unavailable while copying relaunch command.",
   "2bf4d5fc40e2f0fa": "Failed to copy relaunch command to the clipboard.",
-  "960d153050175e35": [
-    "Update the Master Code desktop apps on ",
+  "f4d0c2fdc06ceb6c": [
+    "Update the Master App desktop apps on ",
     ["servers"],
     "? They will close and relaunch on those machines."
   ],
@@ -7699,8 +7699,8 @@
     "` using the same subcommand and options. This does not update an installed t3 command."
   ],
   "bb3c0629dd10fa7b": "Could not copy update command",
-  "14a442bfe9d9a630": [
-    "Update the Master Code desktop app that runs the ",
+  "9124bb656b202ea3": [
+    "Update the Master App desktop app that runs the ",
     ["serverLabel"],
     "? It will close and relaunch on that machine."
   ],
@@ -8361,9 +8361,9 @@
   "d8b012879dd4aea8": ["Image attachment, ", ["name"], ", ", ["size"]],
   "c8cd74c7315ff2e9": ["Unavailable context, ", ["label"]],
   "37f1cbba3275d771": "This install is using the correct architecture.",
-  "08d97acf18aad508": "This Mac has Apple Silicon, but Master Code is still running the Intel build under Rosetta. Download the available update to switch to the native Apple Silicon build.",
-  "f8ea6bd36af6f473": "This Mac has Apple Silicon, but Master Code is still running the Intel build under Rosetta. Restart to install the downloaded Apple Silicon build.",
-  "27853dcaea3b4dda": "This Mac has Apple Silicon, but Master Code is still running the Intel build under Rosetta. The next app update will replace it with the native Apple Silicon build.",
+  "2af7d7e121d4deb9": "This Mac has Apple Silicon, but Master App is still running the Intel build under Rosetta. Download the available update to switch to the native Apple Silicon build.",
+  "147f264b03473b3f": "This Mac has Apple Silicon, but Master App is still running the Intel build under Rosetta. Restart to install the downloaded Apple Silicon build.",
+  "b52e79962766c95c": "This Mac has Apple Silicon, but Master App is still running the Intel build under Rosetta. The next app update will replace it with the native Apple Silicon build.",
   "58403ab5a809153d": ["Update ", ["version"], " did not apply. Click to retry."],
   "5bfbd8914c1139f8": ["Download failed for ", ["version"], ". Click to retry."],
   "2e6c772c4d4be938": "Update available ready to download",
@@ -8384,12 +8384,12 @@
   "da7dbb06eb0521bc": "Up to date",
   "1d45e88138b4a837": "Update ready to download",
   "f44a122983fb1952": "Update ready to install",
-  "dda481fbfac2cace": [
+  "a2ec8a638440a5fc": [
     "Install update ",
     ["version"],
-    " and restart Master Code?\n\nAny running tasks will be interrupted. Make sure you're ready before continuing."
+    " and restart Master App?\n\nAny running tasks will be interrupted. Make sure you're ready before continuing."
   ],
-  "24a68520742765e3": "Install update and restart Master Code?\n\nAny running tasks will be interrupted. Make sure you're ready before continuing.",
+  "0f74a56c474c0de1": "Install update and restart Master App?\n\nAny running tasks will be interrupted. Make sure you're ready before continuing.",
   "592fa6b64e637926": "Automatic updates are not available in this build.",
   "21f3082feec7a4a3": "Updates unavailable",
   "785d723afe13e35d": "Check for updates",
@@ -8516,9 +8516,9 @@
     ["label"],
     ", a different machine. Add it as its own environment instead."
   ],
-  "dcde95edc0f67f41": [
+  "6d5b62b4e62e232d": [
     ["label"],
-    " runs Master Code ",
+    " runs Master App ",
     ["serverVersion"],
     ", but this desktop is ",
     ["appVersion"],
@@ -8704,7 +8704,7 @@
   "d13cfe60eca8e859": ["Created ", ["name"], " without a first commit"],
   "9415847bb6dca558": [["error"], " The project is in ", ["path"], "."],
   "6d9a543832f6486a": [["error"], " It will appear in the sidebar once this client catches up."],
-  "fa166279a68a1aab": "Master Code could not add the project.",
+  "ac2ac672b0129585": "Master App could not add the project.",
   "fb68ae7ea4686b5e": "Connect the selected environment and try again.",
   "12c17fc60b42a941": ["Connect ", ["environment"], " and try again."],
   "03a98c96b3759e56": [["title"], " on the current environment"],
@@ -8743,7 +8743,7 @@
     ["command"],
     " in a terminal on that machine instead."
   ],
-  "a13c15adfc9b0df4": "Master Code could not open a new thread.",
+  "e15200458ff841e1": "Master App could not open a new thread.",
   "6e01e12de3f3f856": "This machine cannot start threads without a project.",
   "2154e532c4f5d9e7": "Starting triage…",
   "73a5d7d37a9886ae": "Thread actions unavailable",
@@ -8971,7 +8971,7 @@
     " to change its settings."
   ],
   "886648d451e3a22e": "Preview is desktop-only",
-  "b8b0d43db9e86498": "Open Master Code in the desktop app to use the in-app preview.",
+  "ab21ca26e304e857": "Open Master App in the desktop app to use the in-app preview.",
   "ea57f4b5a0a6b25f": [
     [
       "mode",
@@ -9142,8 +9142,8 @@
   ],
   "c54cc9c75db9dc58": "Only approve a sign-in you just started.",
   "e9f4b93c4ec30453": "Sign-in code",
-  "e5b8044bc4c866ce": [
-    "Get one from Use Master Code in another app (MCP), Settings → Sharing & access, or",
+  "503b1474757fc164": [
+    "Get one from Use Master App in another app (MCP), Settings → Sharing & access, or",
     " ",
     {
       "t": "code",
@@ -9887,7 +9887,7 @@
   ],
   "247271111f0b1553": ["Sign in to ", ["server"]],
   "03266c0790a8be16": ["Signed in to ", ["server"]],
-  "91a442168fed3b97": [["server"], " needs a sign-in in Master Code"],
+  "485a22b76765e8e7": [["server"], " needs a sign-in in Master App"],
   "40444c5493b45927": "The agent needs this sign-in to use the server. You'll finish it in your browser.",
   "8aecbd38f1facf71": "Approve access in your browser. It then opens a page that may not load: copy that page's address and paste it here.",
   "2281dc87b05d4a4c": "Starting the sign-in…",
@@ -10176,7 +10176,7 @@
   "0a390286be34ef82": "Saving",
   "aa48b4d278b7fae5": "Editing in the composer",
   "49414ffb9aed57ab": "Remove from queue",
-  "a5841d049117c500": "Sent by Master Code",
+  "9a9e25d11d0f5f7c": "Sent by Master App",
   "ded43a280aed9f20": "Open thread",
   "7635dd64bbbe10ec": "Open automation",
   "a5f0bcfda41e0b8c": "Resume reading",
@@ -10190,9 +10190,9 @@
   "88e63f144acff25e": "Stop reading",
   "912fdb97fe4427d7": "Cancel speech generation",
   "6f0e108a57a89d78": "Pull requests unavailable",
-  "54982d625c02226e": "Update this environment's Master Code server to browse pull requests.",
+  "248b30dafefa8e50": "Update this environment's Master App server to browse pull requests.",
   "9d4dd7d1d3c2c1bf": "Issues unavailable",
-  "1189e3b5e4c220b3": "Update this environment's Master Code server to browse issues.",
+  "c84146d05bc4e6b6": "Update this environment's Master App server to browse issues.",
   "d11234c744676a1e": ["Show ", ["label"]],
   "993dcd04611f9571": "Save securely",
   "c4e024a0269050de": ["Delete side chat \"", ["title"], "\"?"],
@@ -10936,7 +10936,7 @@
   "75cdbffdefbbae3a": "Ultrafast mode on",
   "79c3a186139f8c86": "Fast mode on",
   "a772b49a38a3db40": "What went wrong?",
-  "2350b8507d9e37f2": "The agent reads Master Code's logs and source here, and asks before it applies a fix or posts anything.",
+  "db73f45dc4c46ca3": "The agent reads Master App's logs and source here, and asks before it applies a fix or posts anything.",
   "b29e1856c4aab31f": "This machine",
   "275a97b4af3c6482": "Copy command, for a terminal",
   "e7588632064e0364": "Copied",
@@ -11470,7 +11470,7 @@
   "491887c4084c9d9a": "Could not disconnect server",
   "edf6969e56e3b571": "Failed to disconnect.",
   "bc57fdef2cf44507": [["environment"], " server"],
-  "3a579bdfcfcc8cea": "server",
+  "81f90a750a5019bf": "server",
   "d64269d2c1506700": "Hide this server's threads. Switch it on again in Environments.",
   "b06850d51cab5711": [["environment"], " is waiting to approve this device"],
   "a6528cf818473317": [["environment"], " is reconnecting"],
@@ -11519,7 +11519,7 @@
   "5f22769ea6e0ca23": "Mobile clients",
   "e3fdf96d0915cc82": "Mobile devices that get notifications from your environments.",
   "fe4e834cd36123fe": "No mobile clients",
-  "81cfc8df41fac2e4": "Install Master Code on your phone and sign in to T3 Connect to get push notifications and Live Activities.",
+  "b4d5c52118e8bd8b": "Install Master App on your phone and sign in to T3 Connect to get push notifications and Live Activities.",
   "de111af2fe5653a6": "Could not load mobile clients",
   "789f6d23627d33da": "T3 Connect settings",
   "095fd3460c161958": "It's no longer on your T3 Connect account.",
@@ -11698,7 +11698,7 @@
   "8b883c038d6b98a6": "Could not reject machine",
   "d87189f4efe88d9a": "Try again in a moment.",
   "cd54512f1e4f9f95": "Machines waiting to join",
-  "95173a85d88566f5": [
+  "5c7117b64c65453e": [
     "Reported: ",
     {
       "i": 1,
@@ -11709,7 +11709,7 @@
       "i": 2,
       "v": "v"
     },
-    ", Master Code",
+    ", Master App",
     " ",
     {
       "i": 3,
@@ -11743,14 +11743,14 @@
   "cc1b93a186ef9ecd": "Validating executable",
   "3d8d39f959fa89d0": "Activating installation",
   "3b60fb128c3c1e17": "Install relay client?",
-  "fe3eb5d9751ff8ab": "Master Code is preparing this environment for secure access through T3 Connect.",
-  "3f0c2d1b84d12f82": "Master Code needs the relay client to make this environment available through T3 Connect.",
+  "ce72e3fb4f8c0a80": "Master App is preparing this environment for secure access through T3 Connect.",
+  "f25ea6d257de3380": "Master App needs the relay client to make this environment available through T3 Connect.",
   "6ea64dac7a097177": [["step"], " of ", ["total"]],
   "8ad71d41ce8a808e": "Relay client installation progress",
-  "14c3f536600fea07": "Keep Master Code open while the relay client is installed.",
+  "d15d9f6786a64318": "Keep Master App open while the relay client is installed.",
   "0932e0330e2f409d": "Managed relay client",
-  "89d6f5ffb60a9d00": [
-    "Master Code will download and install version",
+  "9b4fcdb9444e8600": [
+    "Master App will download and install version",
     " ",
     {
       "i": 1,
@@ -11802,7 +11802,7 @@
   "be40f211fbbc30c2": "SSH verification prompt failed.",
   "525b4957642458df": "This SSH verification prompt expired. Try connecting again.",
   "f76ea65218a25f9f": "SSH verification required",
-  "64da9e53a9035dc2": [
+  "43ffbbe932254c92": [
     "Enter the password or verification code required by",
     " ",
     {
@@ -11813,7 +11813,7 @@
         "v": "v"
       }
     },
-    ". Master Code passes your response to the local SSH process and keeps it in memory to reuse for this host. Master Code does not write it to disk."
+    ". Master App passes your response to the local SSH process and keeps it in memory to reuse for this host. Master App does not write it to disk."
   ],
   "1c26f62937f27d39": "SSH keys may replace a password, but your server can still require a verification code.",
   "542ef10ed251b050": "Fold command timed out.",
@@ -12732,7 +12732,7 @@
     " that address. Each app still needs your approval."
   ],
   "0433d09e488ada99": ["Connect to ", ["environment"], " first."],
-  "6267970ba4589478": ["Update Master Code on ", ["environment"]],
+  "2b8794ebeb460842": ["Update Master App on ", ["environment"]],
   "77270e69fabec88c": ["This device needs the View relay permission on ", ["environment"], "."],
   "a9698336bd4db2c3": ["Fix: ", ["fix"]],
   "36416b5a3acb3ea3": ["Turn on T3 Connect for ", ["environment"]],
@@ -12767,8 +12767,8 @@
   "9ec433045537acfc": "Check again",
   "88f60e3d23ebcdd8": "Checking T3 Connect…",
   "5492129175e04f8d": "Your T3 Connect account is out of tunnels.",
-  "e7628ccb40ec0da3": [
-    "Restart Master Code on ",
+  "0acccba11610a8c9": [
+    "Restart Master App on ",
     {
       "i": 1,
       "v": "v"
@@ -12862,7 +12862,7 @@
   "4c55f95d7bf70897": "Could not read settings",
   "a88b5d1676f9a308": "Still connecting",
   "a57764994115b134": "Your saved settings could not be loaded.",
-  "6eba9665d30cc661": "Master Code could not confirm this workspace.",
+  "e7ae53fd897a83a4": "Master App could not confirm this workspace.",
   "cc423ba542c74378": "Reload",
   "148cf2b3cf1dc68a": "Clipboard API is unavailable while copying the sign-in code.",
   "462408c0af7ee994": "Failed to copy the sign-in code to the clipboard.",
@@ -13012,7 +13012,7 @@
   ],
   "7f07dbeb56cf7789": ["Could not check projects again. ", ["error"]],
   "37594e7aadec2c39": "Phone",
-  "dc91036567ebe261": "Master Code app for iPhone and Android",
+  "305d933ff9067b13": "Master App app for iPhone and Android",
   "d555ef79e7e50037": "Check T3 Connect",
   "13cf23e550bff7c3": "T3 Connect is on, but the app cannot reach this computer.",
   "2a87380f9cfca8b4": "Signed in. Share this computer so the app can reach it.",
@@ -13062,8 +13062,8 @@
   ],
   "e91952ce5869d80c": "now",
   "216ab7514aea1d61": "Start without an agent",
-  "cd4432abe7f04e14": [
-    "Master Code collects pseudonymous product usage data to improve the app. To opt out, see the",
+  "6c3309985f721aa2": [
+    "Master App collects pseudonymous product usage data to improve the app. To opt out, see the",
     " ",
     {
       "t": "a",
@@ -13095,8 +13095,8 @@
   "41c978af6006ea19": "More agents in the ACP Registry",
   "2e2db5059c528f47": "Browse",
   "53d6f3510e1d2505": "Bring in your projects",
-  "e87d589d3a08a2e2": [
-    "Master Code can read your ",
+  "4153aa7605a320d0": [
+    "Master App can read your ",
     {
       "i": 1,
       "v": "v"
@@ -13121,7 +13121,7 @@
     },
     " history"
   ],
-  "f0638df69b93c076": "Use Master Code on your phone",
+  "bbcae819f8bee637": "Use Master App on your phone",
   "37c66042ce1906da": "Scan with your phone to get the app.",
   "1b4364ef89b07f35": "Could not check T3 Connect.",
   "7b10d40dd15938e5": "Your phone can reach this computer. Sign in to the app with the same account.",
@@ -13225,7 +13225,7 @@
   ],
   "ea8745cfdf25286d": "Clear cookies",
   "2f7b5572591cd41e": "Clear cache",
-  "e279137f160636f2": "Preview is only available in the Master Code desktop app.",
+  "a2708843f511fc96": "Preview is only available in the Master App desktop app.",
   "4c3c081c81a78125": "Pair this client again with preview access to control browser previews.",
   "62b5ae473fdf126c": ["Remove ", ["url"], " from history"],
   "88520f583bd9918c": "Hide details",
@@ -13294,7 +13294,7 @@
   "b0a1af4e89b4e8f3": "Could not capture the picked element",
   "41ac21fdaa637d6d": "The annotation was kept without the screenshot.",
   "9549a160004549ab": "Page didn't load. Pick is unavailable until the page renders",
-  "234ac3f2c380cb17": "This tab is open in the Master Code desktop app.",
+  "03d6c87b0d547eb9": "This tab is open in the Master App desktop app.",
   "f106196e1bc1a00a": "Unable to pop out preview",
   "0e3e43dd1a4b9723": "Floating browser preview",
   "8e68e7854bab1b9f": "Close popped-out preview",
@@ -13325,23 +13325,23 @@
   "38227f5b6b4c543f": "Open this prompt",
   "167cf684e9d85641": "It opens as a draft. Nothing runs until you press Send.",
   "7c0f0bd5e505a698": "Open this thread",
-  "b8ca6d9b360e4ed6": "It opens in Master Code if you're connected to the machine it runs on.",
+  "6d1235e1cc9d630b": "It opens in Master App if you're connected to the machine it runs on.",
   "cbc73ea0c2e9b6cb": "Opens one of your threads.",
   "368639f5fb5b6e49": ["Pull request ", ["pullRequest"]],
   "b70691c3397cbb6f": ["Repository ", ["repository"]],
   "cd186c9e57ca07aa": ["Model ", ["model"]],
-  "4acfb5e7fa9d2308": [
+  "9a9a1236ad6f7cd5": [
     [
       "count",
       "plural",
       {
         "one": [
-          "Master Code removed ",
+          "Master App removed ",
           ["count"],
           " hidden character. Read the prompt before you send it."
         ],
         "other": [
-          "Master Code removed ",
+          "Master App removed ",
           ["count"],
           " hidden characters. Read the prompt before you send it."
         ]
@@ -13352,7 +13352,7 @@
   "60abb7032bfcfda5": "Open in desktop app",
   "74da45ffb53c3ab1": "This prompt had hidden characters, it may be malicious",
   "2053d7c11214c657": "Continue here",
-  "78ae59a9dcee06ea": "Get Master Code",
+  "e5d9c370385a0205": "Get Master App",
   "d2e48075c05360e5": "Remember my choice",
   "f3498c9e655a4498": [
     "The link asked for ",
@@ -13367,7 +13367,7 @@
     " does not offer here, so its default model is used."
   ],
   "4b20f4873b1cf837": "None of your machines can start a thread without a project right now.",
-  "4fe3a878d4e4c5e6": "This machine cannot clone from a link. Update Master Code on it, or clone the repository from the command palette.",
+  "391d41851777467d": "This machine cannot clone from a link. Update Master App on it, or clone the repository from the command palette.",
   "d15324f768b3e25e": "The clone started, but its project did not appear.",
   "59be9c259fa76f57": ["Cloning ", ["repository"]],
   "1fe57bd1a1dcff23": "Open this link again when the clone finishes.",
@@ -15084,7 +15084,7 @@
   "a29603c0eaad2794": "Search pull requests, or label:bug",
   "15ee8bc75c1646fe": "Select a pull request first",
   "73b5306b70c02abc": "Loading pull requests…",
-  "531da191dbad5a3d": "Update your Master Code servers to browse pull requests.",
+  "79bbfaa5942a9083": "Update your Master App servers to browse pull requests.",
   "afacf4f25b6a2a2a": [["error"], " Showing the last pull requests loaded."],
   "0dbb6316a2cd3f42": "Updating pull requests",
   "46980a32845968e2": "Loading more",
@@ -15852,8 +15852,8 @@
   "cd5e05a529847cb4": "Could not open System Settings. Try Allow again.",
   "47fc369e9a4a7dd4": "Full Disk Access",
   "a7d90441942c4c42": ["Read ", ["browser"], "'s cookies for this import."],
-  "e22c79e6a8c3fc41": "Access is still required. Quit and reopen Master Code if you just allowed it, then retry the import.",
-  "26ca5e08d095cd6f": "If access doesn't update after you allow it, quit and reopen Master Code, then retry the import.",
+  "5f42a6e52ea6fbcd": "Access is still required. Quit and reopen Master App if you just allowed it, then retry the import.",
+  "7942ea80ee9bb25d": "If access doesn't update after you allow it, quit and reopen Master App, then retry the import.",
   "e4955b221bd7c8ed": "You've reached the profile limit. Choose an existing profile to import into.",
   "85ad4f28189b521f": "From",
   "d61bde17529b8cf1": "Into",
@@ -15930,21 +15930,21 @@
     " is open, so its cookies can’t be read yet. Quit it, then continue."
   ],
   "33e46d95a6e43975": "I’ve quit it",
-  "f9b65fc430c4feff": [
-    "Let Master Code read ",
+  "494b03bdd0e76466": [
+    "Let Master App read ",
     {
       "i": 1,
       "v": "v"
     },
     "’s cookies"
   ],
-  "5b68bd3120f8640b": [
+  "f11adaa39102413a": [
     "To import cookies from ",
     {
       "i": 1,
       "v": "v"
     },
-    ", Master Code needs Full Disk Access. Turn it on in System Settings, then come back to finish the import. You can revoke it again once the import is done."
+    ", Master App needs Full Disk Access. Turn it on in System Settings, then come back to finish the import. You can revoke it again once the import is done."
   ],
   "defcbc970d66a405": [
     "Import from ",
@@ -15995,7 +15995,7 @@
   "23c1cb8450787fa4": "Preparing changes…",
   "e5303c69b96c06dc": "Review changes",
   "c2ab637b0bf64772": "Connecting to your desktop…",
-  "72b12d84d2dff388": "Restart Master Code to finish connecting your shortcut.",
+  "9d94e89177d4b9b6": "Restart Master App to finish connecting your shortcut.",
   "85474a0da7454f91": "Use your desktop's shortcut settings file. A custom --config or NIRI_CONFIG can change its location.",
   "b62fb1454a000d47": "Use your desktop's shortcut settings file. On Omarchy, use your own bindings file, not its defaults.",
   "1fea9b88e86bfcea": ["Backup: ", ["path"]],
@@ -16009,10 +16009,10 @@
   "256a718904049152": "Shortcut",
   "8e69f303e7e62311": "Press your shortcut. Esc cancels.",
   "8ab8ef3dc5c9ccbe": "Only these changes will be saved. We'll keep a backup.",
-  "212486047922d1d3": "Allow Master Code to read your desktop settings. You'll review any changes here before saving.",
+  "d2dc7020962803ad": "Allow Master App to read your desktop settings. You'll review any changes here before saving.",
   "0f3ce8b38a3b806f": "Troubleshooting",
   "b472a7b2482b54bf": "Settings file",
-  "10e9c64f7697ca08": "Master Code also reads any files included by this file.",
+  "ca46cc7f81a136bb": "Master App also reads any files included by this file.",
   "527020f2ae8b43af": [
     "Linked to ",
     {
@@ -16025,8 +16025,8 @@
   "e1fcc4b74faaae02": "Remove shortcut…",
   "efa55bbb1d3aa45e": "Review changes",
   "3e02b74615e20d82": "Manual setup",
-  "eb8126b1403410d5": [
-    "Turn capture off in Master Code to stop it. Remove the shortcut from",
+  "9db3fb4e3ed1b9ac": [
+    "Turn capture off in Master App to stop it. Remove the shortcut from",
     " ",
     {
       "i": 1,
@@ -16042,7 +16042,7 @@
   "647aa17e2ff223b1": "Remove connection",
   "182883a609f139c2": "Continue with ChatGPT",
   "6b9b6ebc5d641bc1": "Your ChatGPT plan is connected",
-  "a59c8002fae93c8c": "Eligible usage in Master Code uses your ChatGPT plan. Manage your shared usage and any credit settings in ChatGPT.",
+  "d1763edca91253ef": "Eligible usage in Master App uses your ChatGPT plan. Manage your shared usage and any credit settings in ChatGPT.",
   "9fab133b45263f32": [
     {
       "i": 1,
@@ -16056,10 +16056,10 @@
   ],
   "4766b49435f3928a": "Sign in to another Claude account. Claude (auto) runs every thread on one account and moves them all to the next account when it hits a usage limit.",
   "564c1e888336c98c": "Add Claude account",
-  "bf74f9f9c278de10": [
+  "b03dd59697464109": [
     "Each account gets its own folder (",
     ["home"],
-    ") and sign-in. Chat history, settings, skills and plugins are shared with ~/.claude. Master Code reads its usage to skip accounts at their limit."
+    ") and sign-in. Chat history, settings, skills and plugins are shared with ~/.claude. Master App reads its usage to skip accounts at their limit."
   ],
   "518173459abbb666": "Claude account",
   "96e0b0d8c9ffbc58": "Preparing sign-in.",
@@ -16071,12 +16071,12 @@
   "e2965944edd98775": "Could not install t3",
   "53d25c6a8148e181": "Could not remove t3",
   "c5e4d388ae5d901d": "Could not add t3 to PATH",
-  "1bd19f51d81a0fcb": [
+  "05ef6eabd7a442ea": [
     "Another t3 at ",
     ["path"],
-    " runs first in a new terminal. Remove it to use Master Code's."
+    " runs first in a new terminal. Remove it to use Master App's."
   ],
-  "4b2037ec91b8780e": "Run Master Code's CLI as `t3` from any terminal.",
+  "4246ad31341dea91": "Run Master App's CLI as `t3` from any terminal.",
   "497204e7b2dfae2d": ["Installed at ", ["path"], ". Open a new terminal to use it."],
   "08a21c563e58a6e1": [
     "Installed at ",
@@ -16183,10 +16183,10 @@
   "73e395d4cb08ad28": "Installing Codex.",
   "2d911c334e9f2a0d": "Checking Codex.",
   "cbbe7293960a5d6f": ["Using your installed Codex · v", ["version"], "."],
-  "733b9359b570b92d": ["Managed by Master Code · v", ["version"], "."],
+  "0c6a79ea72cf2a43": ["Managed by Master App · v", ["version"], "."],
   "ce84e0c74d921247": "Using your installed Codex.",
-  "d065d13459eb23db": "Managed by Master Code.",
-  "f36b7102cbaa91f1": "Master Code downloads and manages Codex for you.",
+  "490b76068ac6f2ff": "Managed by Master App.",
+  "881e2e3ab5f82ed4": "Master App downloads and manages Codex for you.",
   "66f98835467ce801": "Finishing sign-in...",
   "222f13f4adfb81ed": ["Continue as ", ["email"], " on OpenAI."],
   "ba40572040ee5f0f": "Finish signing in in your browser.",
@@ -16207,7 +16207,7 @@
   "06356117a40f80ea": "Reconnect account",
   "564d9e9e3de4ea8d": "Could not read Codex setup status. Reconnect and try again.",
   "9a12ec418f919ea5": "Binary path",
-  "eab69c7d6bc46bb9": "Selected by Master Code.",
+  "4c8ef0019f6424bf": "Selected by Master App.",
   "5154ad8f04662671": "Codex binary path",
   "3dade534f028d632": "Could not read runtime path",
   "9fe8ab688d5a67b8": "CODEX_HOME path",
@@ -16229,7 +16229,7 @@
     },
     "."
   ],
-  "998465ac31e736ae": "If sign-in doesn't return to Master Code, paste the URL from the final localhost page.",
+  "7719c35f73e5e111": "If sign-in doesn't return to Master App, paste the URL from the final localhost page.",
   "90f46dbf8782cfde": "Connect",
   "2c2103f711ffceb5": "Try sign-in in your browser",
   "f2400365e53495c3": "Other ways to connect",
@@ -16373,7 +16373,7 @@
   "4b3ae2362abf9fda": "WSL backend",
   "40054beb65cb31c5": "(default)",
   "d239ed7c6e542da6": "WSL only",
-  "6c2e62eb7ae4bd64": "Run only the WSL backend. Master Code restarts when this changes.",
+  "c273ff7603567cfc": "Run only the WSL backend. Master App restarts when this changes.",
   "ba3bf51fa2a6ae22": "Run WSL only",
   "6a8d63ab52d247dd": "Use Tailscale Serve to expose this backend through a MagicDNS HTTPS URL.",
   "98d6a6eacdf5ff2b": "Enable Tailscale HTTPS",
@@ -16398,8 +16398,8 @@
   "a353886ba6693ab7": "Authorized clients",
   "320abbac2c297ca3": "Enable network access?",
   "e3f8e8aa11137a18": "Disable network access?",
-  "b60ec8193c546c44": "Let your other devices connect to Master Code over the network. Pair devices to give them access. Master Code will restart.",
-  "1d32623eab3a5e7c": "Devices connected over your local network will disconnect. Existing tunnels, such as T3 Connect or Tailscale HTTPS, keep working. Master Code will restart.",
+  "b74e411699d7d444": "Let your other devices connect to Master App over the network. Pair devices to give them access. Master App will restart.",
+  "0dcc4be7d66bf9f6": "Devices connected over your local network will disconnect. Existing tunnels, such as T3 Connect or Tailscale HTTPS, keep working. Master App will restart.",
   "cbe80eca0e698d0a": "Restart and enable",
   "2628614d596fcd69": "Restart and disable",
   "a2d5eb6f5a1d67ea": "Turn off WSL and switch back to Windows?",
@@ -16408,12 +16408,12 @@
   "25514bc3306419ab": "Start the WSL backend",
   "05274816cd0b8669": "Run only the WSL backend?",
   "c3e67c8230a47a12": "Re-enable the Windows backend?",
-  "b77059f72a358597": "Master Code will restart on the Windows backend. Threads and projects opened against WSL stay safe inside the distro and become available again when you re-enable WSL.",
-  "9abc7695fd213dc8": "The WSL backend will stop. Threads and projects opened against WSL stay safe inside the distro, but they'll be unavailable in Master Code until you re-enable WSL.",
-  "09ffffb0f2a3f68f": "Master Code will restart the WSL backend on the new distro. Sessions still running on the current distro will be interrupted.",
+  "771aff08a529392b": "Master App will restart on the Windows backend. Threads and projects opened against WSL stay safe inside the distro and become available again when you re-enable WSL.",
+  "c43414e6c76ee772": "The WSL backend will stop. Threads and projects opened against WSL stay safe inside the distro, but they'll be unavailable in Master App until you re-enable WSL.",
+  "40d152ad89519e4f": "Master App will restart the WSL backend on the new distro. Sessions still running on the current distro will be interrupted.",
   "bf5ef5a44a36a059": "Run the WSL backend alongside the Windows one, or stop the Windows backend and use only WSL? You can change this later from Settings.",
-  "2a4288d26e5385fa": "Master Code will restart and start only the WSL backend. Your Windows-side projects won't be accessible until you turn this off again.",
-  "cdea00100c75fb33": "Master Code will restart and bring the Windows backend back up alongside WSL.",
+  "7fb8311400e1c10e": "Master App will restart and start only the WSL backend. Your Windows-side projects won't be accessible until you turn this off again.",
+  "8763516a74a9091d": "Master App will restart and bring the Windows backend back up alongside WSL.",
   "033c5775e5fb5b00": "Use only WSL",
   "c920939b5c6dd8af": "Run both backends",
   "81c78109f4ae0e38": "Switch to Windows",
@@ -16443,10 +16443,10 @@
   "5efa21c55ba2ac54": "This connection can create access links but cannot view authorized clients.",
   "40335d08877bc746": "Applying…",
   "84fc63fcbcce915e": "Disable Tailscale HTTPS?",
-  "dd4c0c9eefd41301": "Master Code will restart the local backend without Tailscale Serve.",
+  "535a1263a94c8aa2": "Master App will restart the local backend without Tailscale Serve.",
   "336b538d6e55ed78": "Restarting…",
   "cd7ad8d91a063d09": "Set up Tailscale HTTPS?",
-  "4ae58e4fc857e9df": "Master Code will restart the local backend with Tailscale Serve enabled and ask Tailscale to proxy HTTPS traffic to this backend.",
+  "a184ea9db9aec4d1": "Master App will restart the local backend with Tailscale Serve enabled and ask Tailscale to proxy HTTPS traffic to this backend.",
   "2a0148ea9068a814": "HTTPS port",
   "7f4f2ba57d3d1c76": "Enter a port from 1 to 65535.",
   "82af9c66caf2f40c": "HTTPS endpoint",
@@ -16480,10 +16480,10 @@
   "60edca873aeab5aa": "These databases still hold space freed by history cleanup. Run the command on each machine to reclaim it. It restarts the background service. Quit the desktop app first if it hosts the environment.",
   "63e94f9165c2d8be": [["amount"], " on ", ["environment"]],
   "5e566004b35a229c": ["Reclaiming ", ["amount"], " on ", ["environment"]],
-  "3eae0056eeb3fc68": ["Master Code there restarts and is back in about ", ["minutes"], " min."],
+  "8a8d4e7d369eacf8": ["Master App there restarts and is back in about ", ["minutes"], " min."],
   "891e6a0042a5823d": ["Could not reclaim space on ", ["environment"]],
-  "be48c9d8f96e942b": [
-    "Restarts Master Code there. It will be offline for about ",
+  "29a731f006300815": [
+    "Restarts Master App there. It will be offline for about ",
     ["minutes"],
     " min."
   ],
@@ -16503,8 +16503,8 @@
     },
     "?"
   ],
-  "3c73b0c02f49144d": [
-    "Master Code on ",
+  "fd93995620745502": [
+    "Master App on ",
     {
       "i": 1,
       "v": "v"
@@ -17102,9 +17102,9 @@
   "82af8a0e0d14fc69": "Custom search URL",
   "31d7676b713825e4": "Use %s where the search terms go.",
   "a34a786b38317a5a": "Enter an http or https URL containing %s. Searches use DuckDuckGo until then.",
-  "ae0ca1058efaa35c": "Clicking a pull request link opens it in Master Code. Turn off to open pull request links like any other link, on your git host.",
-  "fdad86b52f193917": "Reset open pull requests in Master Code to default",
-  "17b50574c965ab04": "Open pull requests in Master Code",
+  "8125110ea9bfa353": "Clicking a pull request link opens it in Master App. Turn off to open pull request links like any other link, on your git host.",
+  "7b64c6b0a74e9e7d": "Reset open pull requests in Master App to default",
+  "15ee3ad894d6e8ed": "Open pull requests in Master App",
   "62017ef7b25bf4cd": "Device settings not saved on all environments",
   "1fa14cc049b3d8bc": ["Could not update ", ["environments"], "."],
   "b54d5742ca89d371": "Update",
@@ -17326,7 +17326,7 @@
   "0d1271defa812dae": "Open keybindings.json",
   "ba861fd9cbf4595e": "Connect an environment to change keybindings.",
   "d2579ef5c9a5da83": "This connection can view keybindings but cannot change them.",
-  "445cfb82d1e028c4": "Master Code does not recognize this condition yet. It can still be saved, but it may not match unless the runtime provides it.",
+  "2e53b2e893939af5": "Master App does not recognize this condition yet. It can still be saved, but it may not match unless the runtime provides it.",
   "be1f3ea0fa490562": "The most recent matching binding wins when both conditions can apply.",
   "bc73d7a0c9ccc021": "Fix the expression above to continue editing visually.",
   "7189314b73d9fe61": "Unassigned",
@@ -17338,8 +17338,8 @@
   "67b629d0f2dcabdb": "When I ask",
   "7649181bd2173f19": "Automatic",
   "a0027242afc82925": "Agents send no feedback to the T3 team.",
-  "7c6413dd34625769": "When you ask, agents show you a short report about Master Code and send it to the T3 team if you approve.",
-  "ab531149dccf73a0": "Agents also report Master Code problems they hit on their own, such as a T3 tool that failed.",
+  "2c0f289b05055eba": "When you ask, agents show you a short report about Master App and send it to the T3 team if you approve.",
+  "9596008aad780927": "Agents also report Master App problems they hit on their own, such as a T3 tool that failed.",
   "9d32746c0e493ffb": "Beta",
   "305873990baf4738": "Group sidebar threads into project folders. Pinned threads stay on top, and Snoozed and Settled stay below the folders.",
   "ccc1e5c173b087a2": "Boring sidebar (group by project)",
@@ -17356,7 +17356,7 @@
   "bb45f1f3e73b1a88": "Mixed",
   "1fdf38562bbcf86e": "Show a predicted next message in the empty composer after a Claude or Codex turn. Tab uses it. Each is an extra cached request on your plan. Needs Codex 0.165+. Claude threads update on restart.",
   "ab8c13ed56c1c28b": "Suggest next prompt",
-  "00aad7bd647822d3": "Agents reach HTTP MCP servers through Master Code, which signs them in and keeps the sign-in out of the agent's config. Servers signed in elsewhere sign in again here. Open threads switch over when their agent restarts.",
+  "8360c19735677ba6": "Agents reach HTTP MCP servers through Master App, which signs them in and keeps the sign-in out of the agent's config. Servers signed in elsewhere sign in again here. Open threads switch over when their agent restarts.",
   "889c35cc22f62748": "MCP gateway",
   "a9a30551ce8c448f": "Simlock device hosts",
   "852caba091be79ab": "On a Mac, clone new worktrees from a checkout cached in the T3 home folder instead of writing every file. Uses Git’s normal checkout when it can’t. Turning it off deletes the cache.",
@@ -17383,7 +17383,7 @@
     },
     ". While off, nothing new starts over a link; running tasks finish."
   ],
-  "2494b5e0a699b8a8": [
+  "d8f786e8a6a642f9": [
     "Let the Device panel lease simulators and emulators from your own",
     " ",
     {
@@ -17399,7 +17399,7 @@
       "i": 2,
       "c": "Devices"
     },
-    ". An alpha that may change or break. Master Code never installs Simlock."
+    ". An alpha that may change or break. Master App never installs Simlock."
   ],
   "3836976622328d61": "What agents here may do there",
   "b20c269e7ad96f42": "An agent never gets more access there than its own mode here. Below full access, it can change only threads this link started, not that machine's own threads, projects or settings.",
@@ -17487,7 +17487,7 @@
   "03860d65c4052ab5": "Checking which machines are already linked…",
   "6ae265d3fb660da8": "Could not load linked environments",
   "0b6c86f601844b68": "No linked environments",
-  "abf37c1b001e168e": "Link another machine running Master Code, such as a VPS, so agents here can launch and drive threads there.",
+  "5e1af0c6786d38d8": "Link another machine running Master App, such as a VPS, so agents here can launch and drive threads there.",
   "193ef0f7d070bed2": [["via"], " could not get a pairing code from ", ["target"]],
   "bd3cdefd7c725f7f": "Enter its address and a pairing code from it instead.",
   "0e731b3862330fb5": "Could not link the environment",
@@ -17512,8 +17512,8 @@
     " ends too if it answers."
   ],
   "0c2beb684fd0c722": [["label"], " did not answer"],
-  "eb386c06a8c6e3fc": [
-    "Revoke \"Master Code · …\" in ",
+  "44ed29459d1cde29": [
+    "Revoke \"Master App · …\" in ",
     ["label"],
     "'s Sharing & access to end the session there too."
   ],
@@ -17533,25 +17533,25 @@
   "0437f14dc850d81d": [["environment"], " load preference"],
   "a49a651079f9664d": "New threads in shared projects start on the machine with the most free CPU and memory, weighted by each machine's preference.",
   "eee9cceb562f819c": "Couldn't change this setting.",
-  "8271731e3521ae14": "Run agents on this computer. Turn off to use Master Code only with remote environments.",
+  "2e1c6e83e2430847": "Run agents on this computer. Turn off to use Master App only with remote environments.",
   "6dae9abc78e31699": "Turned off. Agents only run in remote environments.",
   "c876a52d35e9bda6": "Local environment",
   "98f22d2462790e6b": "Turn off local environment?",
   "b0923967c1b81c03": "Turn on local environment?",
-  "9c7860893c998635": "Master Code will restart without running a server on this computer. Any agents and terminals running here will stop, and other devices will no longer be able to connect to this computer. Your projects, history, and remote environments are unaffected.",
-  "9194931e5a664395": "Master Code will restart and start running a server on this computer again.",
+  "0402360249697fe1": "Master App will restart without running a server on this computer. Any agents and terminals running here will stop, and other devices will no longer be able to connect to this computer. Your projects, history, and remote environments are unaffected.",
+  "a76440671ac1abe8": "Master App will restart and start running a server on this computer again.",
   "ad4c0dc7cb149010": "Restart and turn off",
   "6cf55bab5d92fa90": "Restart and turn on",
   "46d479d1b152442f": ["Saved ", ["server"]],
   "d4a54e392cc7b9aa": ["Added ", ["server"]],
   "f59c4eab59b5c8dd": "Add an MCP server",
   "d3262164682ff1f5": ["Edit ", ["server"]],
-  "0b04de4468a7cef9": ["Add ", ["server"], " to Master Code"],
-  "28ac50f87a7b7700": "How Master Code reaches it",
+  "b7fc262d543b3a1b": ["Add ", ["server"], " to Master App"],
+  "620bbbbeb8ba9e12": "How Master App reaches it",
   "b9c4c7d3dfe7987e": "Client registration",
   "e97d4e7821636f8b": "Saved. Type to replace it.",
   "29dd981bf838aad1": "Only if the client has one",
-  "930ec1a461ccaa02": ["Master Code doesn't keep these settings: ", ["settings"], "."],
+  "f4e17dd753a07bfb": ["Master App doesn't keep these settings: ", ["settings"], "."],
   "be21b2f58d2e4c60": "Header name",
   "1894118c5ac15892": "Variable name",
   "3bcdb4aa83c99ebf": "Value",
@@ -17559,7 +17559,7 @@
   "9d81377ebcc1ad8c": ["Value of ", ["name"]],
   "305dbd9eab931373": "Remove header",
   "a8f1086a51ee475d": "Remove variable",
-  "33dcd4a86c857172": "Every agent gets it from Master Code. The agent's own config stays as it is.",
+  "9477da9fe3b4afa3": "Every agent gets it from Master App. The agent's own config stays as it is.",
   "c6441dec648218e1": "Every agent in this environment gets it.",
   "dc634d8a4725cea7": "URL",
   "4b38d6d240fa28ea": "Arguments, one per line",
@@ -17579,14 +17579,14 @@
   "8bc4b2121710b2ea": "Client registration",
   "5f35cdb6701a255d": "Automatic",
   "503855211a14e0ae": "Manual",
-  "f0540ddfc615331d": "Use a client you registered with the server, for servers such as Google's that don't let Master Code register one.",
-  "3d7d6e168aeb9d77": "Master Code registers a client itself when the server signs in with OAuth and allows it.",
+  "09e746ccb4507188": "Use a client you registered with the server, for servers such as Google's that don't let Master App register one.",
+  "89a8e1e2da302f8e": "Master App registers a client itself when the server signs in with OAuth and allows it.",
   "43c1f0f9ff920a00": "Client ID",
   "c684ff9c409fc8c0": "Client secret",
   "2645be659a9140fb": "Issuer, if not the server's own",
   "7cdd2d273988c65d": "Token endpoint, if not on the issuer's address",
   "27b44316eab62b46": "Add server",
-  "1557c9a7373859a0": "Master Code already has a server with this name.",
+  "0395e1652fb2e4ca": "Master App already has a server with this name.",
   "d5ae1220fef464ca": "Use lowercase letters, digits, - and _, starting with a letter.",
   "b8f689eb90bde889": "Enter the command that starts the server.",
   "5997d8db800cf069": "Enter the server's URL.",
@@ -17634,13 +17634,13 @@
   "111dbc8f88feacff": "No languages match.",
   "003aa9115365f752": "Sort by",
   "736406a96ddadcd8": "Downloaded only",
-  "c73d8355566440c8": [
+  "724e4b2715c7a262": [
     "We do not recommend managing multiple ",
     {
       "i": 1,
       "v": "v"
     },
-    " accounts in Master Code.",
+    " accounts in Master App.",
     " ",
     {
       "t": "a",
@@ -17648,7 +17648,7 @@
       "c": "More info"
     }
   ],
-  "42e1523442b123a8": "System alerts when a thread finishes, fails, or needs input or approval. Applies to this device while Master Code is open.",
+  "103069fe893bae0e": "System alerts when a thread finishes, fails, or needs input or approval. Applies to this device while Master App is open.",
   "8f3543ce0f2efc8f": "Notifications need a supported browser over HTTPS, or the desktop app. Sound only is still available.",
   "ef17f1556922239b": "Notifications are unavailable in this browser. Sound only is still available.",
   "9ee6f063bf6f5ed6": "Allow notifications in your browser or system settings, then choose this option again. Sound only is still available.",
@@ -18107,7 +18107,7 @@
   "49c842ce00271970": "Path to the Kiro CLI binary.",
   "8c50f508a32ef536": "Path to the Muse Code binary on this environment. Sign in with muse login on that host.",
   "55c5e772a15a272b": "Path to the OpenCode binary.",
-  "0382ba955d415886": "Leave blank to let Master Code spawn the server when needed.",
+  "b24bb73dbe841021": "Leave blank to let Master App spawn the server when needed.",
   "85ed7d87f9d82e97": "Stored separately on the host.",
   "05100e67460b0231": "Path to the Pi coding agent binary.",
   "0cd1d572e8d4d0de": "Additional CLI arguments passed to pi --mode rpc on session start.",
@@ -18155,7 +18155,7 @@
   "e466d65f3252de93": ["Could not update ", ["provider"]],
   "f3d22b20bb1626fd": "The provider update command could not be started.",
   "bf8dc75bfb03ff52": "Could not update provider instance",
-  "4ee0a93f93dbfec2": "This environment does not support this setting. Update Master Code on it.",
+  "9757f563e29a6662": "This environment does not support this setting. Update Master App on it.",
   "169deb753849aaea": ["Remove the ", ["provider"], " provider instance?"],
   "c7cbf68c5346e288": "Could not delete provider instance",
   "e2b388715f77b641": "Provider deleted, but managed files remain",
@@ -18347,7 +18347,7 @@
   "a7ed9f047a895afc": "Skip code blocks when reading",
   "c4bc14284dfb850e": "Preview",
   "327315889483ee44": "Play a short sample using the selected speech provider.",
-  "b9dc1fd419f47a10": "This is Master Code. Your agent’s response is ready to read aloud.",
+  "b83583ebfa926fc3": "This is Master App. Your agent’s response is ready to read aloud.",
   "95be9183d2878d55": "Stop preview",
   "92d17671e6a4dff8": "Play preview",
   "41713934f94f2521": [
@@ -18394,7 +18394,7 @@
   "172bd168010e1783": "No speech model matches.",
   "15cf1e5f6faf65ee": "No voice matches.",
   "add9fe899cdbb545": "Connect to this environment to rename it.",
-  "2593c216a81554ab": "Update Master Code on this environment to rename it.",
+  "fcc40d7b7c77cbfc": "Update Master App on this environment to rename it.",
   "d9b307729a2ddeaf": "Machine name",
   "7a5b4572ef7aeae7": "Rename environment",
   "5316e9d9a5da0eb9": [["value"], "s"],
@@ -18641,7 +18641,7 @@
   "62af7bbbac72b205": "T3 Connect is on. Reachability has not been checked yet.",
   "fecead165d17a845": "T3 Connect is out of sync. This environment is linked only to publish agent activity, so other devices cannot connect. Turn T3 Connect on to repair it.",
   "96c9afd98d0a44c0": "This environment was removed from T3 Connect. Run `t3 connect link` on the host to link it again.",
-  "8095993d3d6e844d": "Run `t3 connect link` on the host, then restart Master Code there.",
+  "d2a19bea2795030b": "Run `t3 connect link` on the host, then restart Master App there.",
   "6e2e0ba1e1976ebf": "Sign in to send activity to mobile notifications and Live Activities.",
   "ca17332d83eb1bd3": "Send activity to mobile notifications and Live Activities without T3 Connect.",
   "d7034d415686736e": "Publish agent activity to mobile clients",
@@ -18745,7 +18745,7 @@
   "4f24fa4f183c947d": "Invalid interval",
   "20ff7cde5d7004c3": "Enter an interval of at least one minute.",
   "5e234c337a1af33b": "Once is not available here",
-  "3ec4feb25e2abcda": "This environment runs an older Master Code. Update it to schedule a one-time task, or pick another schedule.",
+  "7037c65a69cbe28c": "This environment runs an older Master App. Update it to schedule a one-time task, or pick another schedule.",
   "99799e968e7056d2": "Checkout path is required",
   "cab08d42617e77cc": "Enter the path of the checkout to run in.",
   "e9cb2528597b7ea5": "Could not save scheduled task",
@@ -18889,8 +18889,8 @@
   "64f4418aeb64d5dc": "Add a 1Password account, then pick it as the source of a provider variable.",
   "89f807b5e63060fe": "Toggle account visibility",
   "c65abbd37077ac5b": ["Unsupported provider (", ["kind"], ")"],
-  "b04e993bba80acca": [
-    "Update Master Code on ",
+  "00a2a3e16ab962e9": [
+    "Update Master App on ",
     {
       "i": 1,
       "v": "v"
@@ -19224,9 +19224,9 @@
   ],
   "f21837892a7c1322": "See your agents, import projects, and set up your phone.",
   "4caaafb5bd6e5556": "Legal",
-  "8909a09fbc11f7b1": "How we handle your data, including the pseudonymous product usage data Master Code collects.",
+  "f1b30ad3369a420c": "How we handle your data, including the pseudonymous product usage data Master App collects.",
   "839480a750be0623": ["How we handle your data. ", ["telemetryOff"]],
-  "5bea07f399fdc101": "Notices for dependencies, assets, and optional tools used by Master Code.",
+  "0db6fa02f41a79e6": "Notices for dependencies, assets, and optional tools used by Master App.",
   "e39a57514be028e9": "Review",
   "7c0512387c3a42ea": "Stable",
   "3476687eaa175b32": "Nightly",
@@ -19589,7 +19589,7 @@
   "7c4ba57761477cff": "Couldn't allow app text capture",
   "f39eb68f8fe1edc6": "Could not check this shortcut.",
   "33de3826e1268c6a": "Press your shortcut. Esc cancels.",
-  "0d2242a9d61cc00d": ["Master Code already uses this for \"", ["command"], "\"."],
+  "41ff9fc2c86ee86c": ["Master App already uses this for \"", ["command"], "\"."],
   "eb34ce091b425e55": "Checking shortcut…",
   "8babdbdd84de9c84": "Ready to save.",
   "3f6cbae9912730a2": "Try a shortcut such as Ctrl+Shift+2.",
@@ -19628,7 +19628,7 @@
   "2d192f49e02b8859": "Access",
   "17c269657b2c23a1": "Shortcut",
   "1815b62081d354ef": "Install the extension",
-  "2707fa1a771c4b87": "The Master Code GNOME extension lets you capture other windows and bring them into your draft. Sign out once after installing.",
+  "31968cd3d4fe3793": "The Master App GNOME extension lets you capture other windows and bring them into your draft. Sign out once after installing.",
   "08a52827eb121ee5": "Extension installed",
   "82803d4b15897dd5": "Save your work, then sign out and back in. Your setup will be waiting here.",
   "7fa9827113b721e0": "Update the extension",
@@ -19636,13 +19636,13 @@
   "c0b46f14d6e28750": "Allow GNOME extensions",
   "18d968335ebca0e2": "Open GNOME Extensions and turn on extensions, then check again.",
   "9f3f07294dea7d56": "Enable the extension",
-  "0de88aeeb5cdc4f8": "Enable Master Code SnapShots to start capturing windows.",
+  "2795c0613a22050a": "Enable Master App SnapShots to start capturing windows.",
   "a89203266254bb69": "Capture is ready",
   "f9e09253d998c3a3": "Next, choose your shortcut.",
   "76a265aaea458a65": "Automatic capture isn't available",
   "a34017c7bb90d72b": "Use Take snapshot from the command palette to choose a window.",
   "9368ba432b822921": "Couldn't set up the extension",
-  "ef96eed279c7a119": "Check Master Code SnapShots in GNOME Extensions, then try again.",
+  "c0b0fff74b284015": "Check Master App SnapShots in GNOME Extensions, then try again.",
   "b330a212b79494e3": "Let's try that again",
   "b2ade4e31e35e148": "Couldn't check snapshots. Try again to continue.",
   "40ad1b4baf743921": "Check capture access",
@@ -19651,7 +19651,7 @@
   "0cc7fef8947a1735": "Try reinstalling the capture helper, then check again.",
   "09b4a36d585552d2": "Update the capture helper",
   "b360e6afc4560223": "Allow snapshots",
-  "106dced8b8f47132": "Master Code's capture helper lets you capture other apps and return to your draft. It's included with Master Code.",
+  "846cf4e80a09ddcd": "Master App's capture helper lets you capture other apps and return to your draft. It's included with Master App.",
   "1c17416799e52ded": "Choose a window each time",
   "83c414f0c86928ae": "Your desktop doesn't support automatic capture. You'll choose the window to capture instead.",
   "f23678ed61f02362": "Your desktop may ask for permission when you first capture.",
@@ -19682,7 +19682,7 @@
   "065d4e8c98bf7fd1": "Reinstall helper",
   "96f626130ea0ccc5": "Capture needs attention. Go back to check access.",
   "435b1ca4e061c17d": "Couldn't finish this step. Try again or check Advanced for help.",
-  "b7b820ce4ede2b05": "Included with Master Code. No download needed.",
+  "e861f0443e09d408": "Included with Master App. No download needed.",
   "e67452f247cc5272": "Disable extension",
   "199401965e68b97b": "Remove capture helper",
   "1da20f6040c60f86": [
@@ -20474,7 +20474,7 @@
   "2d5c2ae988aab0e2": "That theme file is invalid.",
   "e0dba26c06830eb7": "Choose files",
   "7a0519cb192a9918": "Reading…",
-  "e67ebe779dfe36b9": "Drop Master Code or VS Code .json files",
+  "77c8abff636bc7b0": "Drop Master App or VS Code .json files",
   "d9b33fc9ec6e71e5": "Add a theme",
   "bd980445dcea2bc1": "or import a file",
   "00980f2deaad3a4c": "Theme JSON",
@@ -20619,14 +20619,14 @@
   "68175de4e6df4d1d": ["Remove ", ["server"], "?"],
   "ed16b7112186fcee": "Found in your agents",
   "ac0e43322ffe0fa7": "Show servers from",
-  "2a209feabfa051e2": "Already in Master Code.",
-  "97a6fb61864fbf10": "Uses SSE, which Master Code doesn't support.",
+  "414169bc507463cf": "Already in Master App.",
+  "8d4115e7f36d4550": "Uses SSE, which Master App doesn't support.",
   "62f675cebd956a18": "Turned off",
-  "420251032b728946": "Turned off in settings. Master Code still holds its sign-in.",
+  "afdf325ca832529c": "Turned off in settings. Master App still holds its sign-in.",
   "0462bb0803bc46c8": "Local",
-  "75d2f1a5bf0c7b64": "Runs on this machine. Master Code still holds its sign-in.",
+  "694abdc22d41ed6b": "Runs on this machine. Master App still holds its sign-in.",
   "4fb23f60717d69d3": "Plain HTTP",
-  "e047904a7e66b410": "Plain HTTP to another machine; Master Code won't send it a sign-in. Master Code still holds its sign-in.",
+  "3ed59e10d2983fd9": "Plain HTTP to another machine; Master App won't send it a sign-in. Master App still holds its sign-in.",
   "eb18941d08cbd941": "Unreachable",
   "56f2dbd498ad43c7": "Couldn't reach it to check for a sign-in.",
   "6e26e63dc5feafca": "Uses headers",
@@ -20634,7 +20634,7 @@
   "599789f783e8fee1": "No sign-in",
   "9eac33b5dfe37339": "Needs no sign-in. Every agent gets it.",
   "df44fd2648fe2216": "Runs on this machine; agents start it themselves.",
-  "294383f2fdf226f5": "Plain HTTP to another machine; Master Code won't send it a sign-in.",
+  "55b2441eca9619b7": "Plain HTTP to another machine; Master App won't send it a sign-in.",
   "87f474254f5564fe": "Turned off in settings.",
   "d7bf7c4fdd617190": "Checking your MCP servers…",
   "0b5843cf39b250c2": "Couldn't check your MCP servers",
@@ -20651,9 +20651,9 @@
   "09699211838572a5": "Needs sign-in",
   "4cfc9c05b5b568d7": "Other servers",
   "ce3e67b64d87bb9c": "Signing out…",
-  "743e1de4c1e93097": "Agents stop getting it from Master Code, and Master Code signs out of it.",
-  "5145d067ebaef5b4": "Agents stop getting it from Master Code.",
-  "9a38cfb50b0004c3": "Servers from your agents' own configs. Adding one copies it to Master Code without changing their files.",
+  "b835f17a65fa4eb2": "Agents stop getting it from Master App, and Master App signs out of it.",
+  "4b51ea15db8b5f29": "Agents stop getting it from Master App.",
+  "4e5f7fefcf28a350": "Servers from your agents' own configs. Adding one copies it to Master App without changing their files.",
   "7d15dc75ec276b91": "Reading your agents' configs…",
   "14f96c8b70800339": "Couldn't read your agents' configs",
   "afa0931235ed3081": "No MCP servers found",
@@ -20661,9 +20661,9 @@
   "3a47c1420ef44a91": "All agents",
   "e9f4c03a60bb16e0": "From",
   "1c5d25b5c3efcf91": "SSE transport",
-  "e92a5ddcbbe4f435": "Added",
+  "63e9f248127d03b3": "Added",
   "3b7f35692d960ae2": "Unsupported",
-  "f11a73f199b2a9b1": "Add",
+  "433c39ef7dc593c9": "Add",
   "885c3f0f158e54e3": "System monospace",
   "fcb3d30a4941a9ff": "Reset interface font to default",
   "cd06083d34011f56": "Everything outside code blocks and the terminal.",
@@ -20700,7 +20700,7 @@
   "f33eefd0ed491c5f": ["This app downloaded ", ["downloaded"], ", not ", ["version"], " or newer."],
   "203b0c7de6b8a59b": ["Switch to ", ["label"], "?"],
   "b12bea69716ccd10": "This app's updates are off here, so reinstall it yourself to switch.",
-  "f7d2423347d85960": "If Master Code does not reopen after it restarts, open it again.",
+  "1b7216cad9c92673": "If Master App does not reopen after it restarts, open it again.",
   "af1ffbe630449b72": ["Switch to ", ["label"]],
   "3f2a49a89d19f97d": [
     "Switch to ",
@@ -20897,7 +20897,7 @@
   "d0e96f3fe761fab8": "Custom API endpoint",
   "8666717172688da8": "Checking provider status",
   "e855a298a345f695": "Waiting for the server to report installation and authentication details.",
-  "4b90ef904c5e6cc8": "This provider is installed but disabled for new sessions in Master Code.",
+  "dadc565ba4036ff7": "This provider is installed but disabled for new sessions in Master App.",
   "0e32cc7d63961210": "Not found",
   "f07b905ec4f8c3cb": "CLI not detected on PATH.",
   "08edaeb8f59af541": ["Not authenticated · ", ["method"]],
@@ -21258,7 +21258,7 @@
   "5d79960ab601b701": "Choose shortcut",
   "2fbd421139ce3c29": "Go back",
   "c4828c33d09ed09c": "Go forward",
-  "409a8022b22cfa33": "Master Code home",
+  "caea862647914bba": "Master App home",
   "aba2fe3ecdb4e1ed": [
     [
       "count",
@@ -21276,7 +21276,7 @@
   "559c03ba240f117f": "This computer's server is not connected yet",
   "4f9941ad8ed5c541": "Try again when it connects.",
   "9a31dcf7a4717ebd": ["Could not add \"", ["name"], "\""],
-  "8fa2b1095a497b9c": "Master Code could not read the folder's path.",
+  "0a4e1195e5cbce5e": "Master App could not read the folder's path.",
   "975137f883225ea8": "Only folders can be added as projects",
   "b1334089f58d4000": "Drop files on a thread to attach them.",
   "ba96aa0a018ba351": "Drop folders to add projects",
@@ -21293,9 +21293,9 @@
   "20de429f218cecde": [["name"], " is overloaded"],
   "cc68f10e6c5a1150": "Agents keep waiting while the system frees up memory, so they may stop responding. Stopping the largest agent helps the rest.",
   "86bfd4007360f1b2": "Agents fail once the disk is full. Remove worktrees you no longer need.",
-  "5a854cec705f26e4": [
+  "d62c9b416c79f004": [
     ["free"],
-    " left where Master Code keeps its data and worktrees. Agents fail once it is full. Remove worktrees you no longer need."
+    " left where Master App keeps its data and worktrees. Agents fail once it is full. Remove worktrees you no longer need."
   ],
   "79c1175191d93fb9": "Work waits for a free CPU most of the time, so agents and builds run slowly.",
   "a6932d527b6e3772": "Work waits on disk reads and writes most of the time, so agents run slowly.",
@@ -21584,7 +21584,7 @@
   "3d9a2f6b9c114039": "Providers",
   "f4baf8deafbb227d": "Skipped",
   "f938bb483eb3d189": "restarts last",
-  "978c0bc004517381": "update Master Code on that machine",
+  "ead215d83fbfd87d": "update Master App on that machine",
   "4a537961b4c9ed6d": "not connected",
   "b65827a0bb2842d9": "needs a manual update",
   "034c3b83bc55849a": ["on the ", ["channel"], " channel"],
@@ -21831,8 +21831,8 @@
   "ef55990f7990c126": [["machine"], ": ", ["failure"]],
   "a7be9c004ebea0fa": ["Not back after ", ["minutes"], " minutes"],
   "2d7f09fb99b5c4a9": "Update did not apply",
-  "35d7bb1efb7a1a7a": [
-    "Master Code is still on ",
+  "972d5fec9a16429d": [
+    "Master App is still on ",
     ["current"],
     ". Install ",
     ["version"],
@@ -21864,13 +21864,13 @@
   "e7bc1ae8c3cc7ad1": [["step"], ", step ", ["number"], ", ", ["summary"]],
   "714f828e9d55616b": [["step"], ", step ", ["number"]],
   "8d802467f2a7f93b": "Show agent usage?",
-  "49b82b60815ad61a": "Master Code reads these from each agent, system-wide. Pick which agents to allow.",
+  "bc4ebd1c6e89c79e": "Master App reads these from each agent, system-wide. Pick which agents to allow.",
   "d0eb90f0a42166b7": "Don't allow",
   "c23c1f8ee3808edb": "Allow",
   "bdce0ad68690fdc1": "Reads its session history, and its sign-in to match limits to your account and ask Anthropic for your reset credits.",
   "693a46777fff9c2c": "Reads its usage database, and its Go key to ask OpenCode for your Go limits.",
   "642b2fc0473884a4": "Reads its conversation history, and its sign-in to ask Google for your limits.",
-  "cc462e2e16e28e4b": "Asks Grok Build for your account's usage, using the API key you gave Master Code.",
+  "7b9bf613b4d31f3c": "Asks Grok Build for your account's usage, using the API key you gave Master App.",
   "dd05e52097323d6a": "Reads its session history.",
   "7c9ec5cf59c9dbda": "Ahead of pace: spending faster than the window elapses",
   "5c8b7faca2aff2b3": "On pace with the window",
@@ -22579,7 +22579,7 @@
   "16f1a3f1b6ae2035": "This thread is no longer there.",
   "4963c6955bddfb92": "Loading the thread…",
   "11dd359b78813cb2": "Workflows breadcrumb",
-  "a2570a7758d3be96": "Environment",
+  "3873a8ef0197e373": "Environment",
   "1cc2901cea59419c": "How to show workflows",
   "5a91caa9e89d9378": "Definitions",
   "97c2f81dfd3f97c7": "Workflows are off",

@@ -1,6 +1,6 @@
 # Maintenance, power, and diagnostics
 
-Control how aggressively Master Code runs background checks, keep your computer awake while agents work, inspect server health, and analyze local trace files.
+Control how aggressively Master App runs background checks, keep your computer awake while agents work, inspect server health, and analyze local trace files.
 
 ## Background activity and power
 

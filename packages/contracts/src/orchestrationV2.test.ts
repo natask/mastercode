@@ -615,7 +615,7 @@ describe("withMessageSenderNote", () => {
     [
       thread,
       "Hi",
-      '[Master Code: the agent in T3 thread "t" sent this message, not the user.]\n\nHi',
+      '[Master App: the agent in T3 thread "t" sent this message, not the user.]\n\nHi',
     ],
     [thread, " /git/review staged", " /git/review staged"],
     [thread, "$deploy ship it", "$deploy ship it"],
@@ -630,17 +630,17 @@ describe("withMessageSenderNote", () => {
         },
       },
       "Hi",
-      '[Master Code: the agent in T3 thread "r" on linked environment "e" sent this message, not the user.]\n\nHi',
+      '[Master App: the agent in T3 thread "r" on linked environment "e" sent this message, not the user.]\n\nHi',
     ],
     [
       { createdBy: "user", creationSource: "web", scheduledTaskId: ScheduledTaskId.make("s") },
       "Hi",
-      '[Master Code: scheduled task "s" sent this prompt, not the user typing in this chat.]\n\nHi',
+      '[Master App: scheduled task "s" sent this prompt, not the user typing in this chat.]\n\nHi',
     ],
     [
       { createdBy: "agent", creationSource: "mcp" },
       "Hi",
-      "[Master Code: this message came through Master Code's tools, not from the user typing in this chat.]\n\nHi",
+      "[Master App: this message came through Master App's tools, not from the user typing in this chat.]\n\nHi",
     ],
     [{ createdBy: "user", creationSource: "web" }, "Hi", "Hi"],
   ] as const)("labels %j's message %j for the provider", (message, text, expected) => {

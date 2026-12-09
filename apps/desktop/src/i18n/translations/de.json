@@ -1,5 +1,5 @@
 {
-  "95e5d4374ebc57e7": "Master Code konnte nicht gestartet werden",
+  "2f12aac186faed40": "Master App konnte nicht gestartet werden",
   "eb7a98801da6a8d7": "Dieses T3-Home ist nicht verfügbar",
   "0d4569fb5cff90e0": "Nach einer neueren Version wird gesucht…",
   "be924a534cb8ecc5": [
@@ -8,15 +8,15 @@
     " ist verfügbar. Sie enthält möglicherweise eine Korrektur."
   ],
   "72dea87608e4858d": ["Auf ", ["version"], " aktualisieren"],
-  "ba6a5f005d32503d": [
+  "f4668987cdf7a4ac": [
     ["version"],
-    " wird heruntergeladen. Master Code startet neu, wenn der Download fertig ist."
+    " wird heruntergeladen. Master App startet neu, wenn der Download fertig ist."
   ],
-  "450cc3818b18b413": [
+  "c754b0b6350efacd": [
     ["version"],
     " wird heruntergeladen (",
     ["percent"],
-    " %). Master Code startet neu, wenn der Download fertig ist."
+    " %). Master App startet neu, wenn der Download fertig ist."
   ],
   "bf2b26aeee1552f1": [
     "Version ",
@@ -26,69 +26,69 @@
   "518893f91e445430": [["version"], " herunterladen"],
   "60372d4553a730fd": "Hol dir eine andere Version von der Release-Seite.",
   "c53bda742e62e95f": "Releases öffnen",
-  "2862823a694b16dc": "Die verwaltete Richtlinie deiner Organisation hat den Start von Master Code verhindert. Sende die folgenden Details an deinen IT-Administrator.",
-  "26efbc3f0a260472": "Master Code konnte nicht starten",
+  "6d57b84d9b0092ff": "Die verwaltete Richtlinie deiner Organisation hat den Start von Master App verhindert. Sende die folgenden Details an deinen IT-Administrator.",
+  "e17a8f115d0e23cc": "Master App konnte nicht starten",
   "2a1bb6d6e945a5e9": "Details kopieren",
   "36376190a4b2e0fa": "Beenden",
   "8ac85f6f6b935f15": "Der Server hat keine Ausgabe geschrieben.",
-  "61c168849a3ee393": [
+  "cd894f9089bd2b9a": [
     "Version ",
     ["version"],
-    ". Master Code versucht es im Hintergrund erneut. Logs: ",
+    ". Master App versucht es im Hintergrund erneut. Logs: ",
     ["logDir"]
   ],
   "4f12f349194f1c68": "Das WSL-Backend ist weiterhin nicht verfügbar",
-  "cbc4f0a67c0e9067": "Master Code verwendet für diesen Start das Windows-Backend und versucht es beim nächsten App-Start erneut mit WSL.",
+  "fd20df8395ac3f8f": "Master App verwendet für diesen Start das Windows-Backend und versucht es beim nächsten App-Start erneut mit WSL.",
   "1d2cdba7f33a334f": "Das WSL-Backend konnte nicht starten",
-  "ffdb70145d64a128": "Es wird auf das Windows-Backend ausgewichen, damit Master Code sich öffnen kann. Aktiviere das WSL-Backend unter Einstellungen > Freigabe & Zugriff wieder, sobald die WSL-Distribution repariert ist.",
-  "da201a6c7eb350bb": "Ein anderer T3-Code-Server, etwa der Hintergrunddienst, verwendet dieses Datenverzeichnis, oder ein älterer Hintergrunddienst ist dafür eingerichtet. Stoppe diesen Server oder versuche `t3 update`. Wenn der ältere Launcher sich nicht aktualisieren kann, führe `t3 service uninstall` aus und installiere ihn optional mit `t3 service install` aus einer aktuellen CLI neu. Verwende `npx t3@latest`, wenn `t3` fehlt oder veraltet ist, und übergib jedem Befehl `--base-dir` mit dem T3-Home des Dienstes. Öffne Master Code dann erneut. Du kannst auch ein separates T3CODE_HOME setzen und mit dem laufenden Server koppeln.",
-  "3cf944d196b3ffc6": [
-    "Der T3-Code-Hintergrunddienst verwendet dieses T3-Home (PID ",
+  "5fda256b407f52cf": "Es wird auf das Windows-Backend ausgewichen, damit Master App sich öffnen kann. Aktiviere das WSL-Backend unter Einstellungen > Freigabe & Zugriff wieder, sobald die WSL-Distribution repariert ist.",
+  "89dfdf17923afd23": "Ein anderer Master-App-Server, etwa der Hintergrunddienst, verwendet dieses Datenverzeichnis, oder ein älterer Hintergrunddienst ist dafür eingerichtet. Stoppe diesen Server oder versuche `t3 update`. Wenn der ältere Launcher sich nicht aktualisieren kann, führe `t3 service uninstall` aus und installiere ihn optional mit `t3 service install` aus einer aktuellen CLI neu. Verwende `npx t3@latest`, wenn `t3` fehlt oder veraltet ist, und übergib jedem Befehl `--base-dir` mit dem T3-Home des Dienstes. Öffne Master App dann erneut. Du kannst auch ein separates T3CODE_HOME setzen und mit dem laufenden Server koppeln.",
+  "fbe55faba6242b25": [
+    "Der Master-App-Hintergrunddienst verwendet dieses T3-Home (PID ",
     ["pid"],
     ", Port ",
     ["port"],
     ", Version ",
     ["version"],
-    "). Stoppe ihn mit `t3 service uninstall` und übergib dabei `--base-dir` mit diesem T3-Home, und öffne Master Code dann erneut. Du kannst auch ein separates T3CODE_HOME setzen und mit dem laufenden Server koppeln."
+    "). Stoppe ihn mit `t3 service uninstall` und übergib dabei `--base-dir` mit diesem T3-Home, und öffne Master App dann erneut. Du kannst auch ein separates T3CODE_HOME setzen und mit dem laufenden Server koppeln."
   ],
-  "6e2944f124e54855": [
-    "Der T3-Code-Hintergrunddienst verwendet dieses T3-Home (PID ",
+  "5fc43482097eec5e": [
+    "Der Master-App-Hintergrunddienst verwendet dieses T3-Home (PID ",
     ["pid"],
     ", Port ",
     ["port"],
-    "). Stoppe ihn mit `t3 service uninstall` und übergib dabei `--base-dir` mit diesem T3-Home, und öffne Master Code dann erneut. Du kannst auch ein separates T3CODE_HOME setzen und mit dem laufenden Server koppeln."
+    "). Stoppe ihn mit `t3 service uninstall` und übergib dabei `--base-dir` mit diesem T3-Home, und öffne Master App dann erneut. Du kannst auch ein separates T3CODE_HOME setzen und mit dem laufenden Server koppeln."
   ],
-  "a66cc0037c08dfdc": [
-    "Ein anderer T3-Code-Server (zum Beispiel `t3 serve` oder einer, der über SSH gestartet wurde) verwendet dieses T3-Home (PID ",
+  "23c77583b4043c21": [
+    "Ein anderer Master-App-Server (zum Beispiel `t3 serve` oder einer, der über SSH gestartet wurde) verwendet dieses T3-Home (PID ",
     ["pid"],
     ", Port ",
     ["port"],
     ", Version ",
     ["version"],
-    "). Wenn eine T3-Code-App auf einem anderen Rechner ihn über SSH gestartet hat, startet diese App ihn neu: Entferne oder trenne dort diese SSH-Umgebung oder beende diese App. Stoppe dann den Server und öffne Master Code erneut. Du kannst auch ein separates T3CODE_HOME setzen und mit dem laufenden Server koppeln."
+    "). Wenn eine Master-App-App auf einem anderen Rechner ihn über SSH gestartet hat, startet diese App ihn neu: Entferne oder trenne dort diese SSH-Umgebung oder beende diese App. Stoppe dann den Server und öffne Master App erneut. Du kannst auch ein separates T3CODE_HOME setzen und mit dem laufenden Server koppeln."
   ],
-  "f0bccfb8ea5c93ed": [
-    "Ein anderer T3-Code-Server (zum Beispiel `t3 serve` oder einer, der über SSH gestartet wurde) verwendet dieses T3-Home (PID ",
+  "a9d77b651d58ddae": [
+    "Ein anderer Master-App-Server (zum Beispiel `t3 serve` oder einer, der über SSH gestartet wurde) verwendet dieses T3-Home (PID ",
     ["pid"],
     ", Port ",
     ["port"],
-    "). Wenn eine T3-Code-App auf einem anderen Rechner ihn über SSH gestartet hat, startet diese App ihn neu: Entferne oder trenne dort diese SSH-Umgebung oder beende diese App. Stoppe dann den Server und öffne Master Code erneut. Du kannst auch ein separates T3CODE_HOME setzen und mit dem laufenden Server koppeln."
+    "). Wenn eine Master-App-App auf einem anderen Rechner ihn über SSH gestartet hat, startet diese App ihn neu: Entferne oder trenne dort diese SSH-Umgebung oder beende diese App. Stoppe dann den Server und öffne Master App erneut. Du kannst auch ein separates T3CODE_HOME setzen und mit dem laufenden Server koppeln."
   ],
   "90ccaf218f2b1927": "Bildschirmaufnahme einrichten",
   "bec9cd92b8557fb9": "Bedienungshilfen einrichten",
   "b4083a48aa3b4572": "Festplattenvollzugriff einrichten",
   "399c67c8d01fcfa7": "Berechtigungshilfe schließen",
-  "44c82f983bbbb4ba": "↑ Ziehe Master Code in die Liste oben",
-  "c655c505005cb208": "Ziehe Master Code in die Systemeinstellungen oder klicke, um es im Finder anzuzeigen",
+  "9b9ab08ecb15f77c": "↑ Ziehe Master App in die Liste oben",
+  "b1e91852042ee75d": "Ziehe Master App in die Systemeinstellungen oder klicke, um es im Finder anzuzeigen",
   "8930286b4c6e67d8": "Keine vertrauenswürdige Stelle hat dieses Zertifikat ausgestellt.",
   "fafa28a9a0c86ad8": "Dieses Zertifikat gilt nicht für diese Adresse.",
   "534feb3050ddeb82": "Dieses Zertifikat ist abgelaufen oder noch nicht gültig.",
   "b5c3a0e2519a5be0": [["origin"], " möchte deine Kamera und dein Mikrofon verwenden"],
   "b1ae3d5ae4066f18": [["origin"], " möchte dein Mikrofon verwenden"],
   "fae6dfa023d0a4a4": [["origin"], " möchte deine Kamera verwenden"],
-  "26107febd1794beb": "macOS hat Master Code den Zugriff auf deine Kamera und dein Mikrofon verweigert",
-  "18366c711e64575f": "macOS hat Master Code den Zugriff auf dein Mikrofon verweigert",
-  "02dd83d4cbbeb2d0": "macOS hat Master Code den Zugriff auf deine Kamera verweigert",
+  "2f6acb5fbdd375e3": "macOS hat Master App den Zugriff auf deine Kamera und dein Mikrofon verweigert",
+  "b23c6716898edb1c": "macOS hat Master App den Zugriff auf dein Mikrofon verweigert",
+  "e0dd0e2813baf5e6": "macOS hat Master App den Zugriff auf deine Kamera verweigert",
   "c345d00924a92be1": "Öffnen",
   "744985ab3a0d1e4e": "Abbrechen",
   "7fbe6d61df6b59b8": ["Diesen ", ["protocol"], "-Link öffnen?"],
@@ -101,13 +101,13 @@
   "b6885e2f5a4dda1a": ["Fingerabdruck: ", ["fingerprint"]],
   "adb80c5e0028772a": "Vertraue ihm nur, wenn du weißt, dass dieses Zertifikat zur Website gehört. Beim Löschen der Cookies dieses Browserprofils wird es vergessen.",
   "08b5d738539b7463": ["Dem Zertifikat für ", ["host"], " konnte nicht vertraut werden"],
-  "c3853e844e69f571": "Master Code konnte diese Genehmigung nicht speichern, daher bleibt die Seite blockiert. Prüfe, ob die Festplatte voll ist und ob ihr Datenordner beschreibbar ist, und versuche es dann erneut.",
+  "a2cf681f798e49f4": "Master App konnte diese Genehmigung nicht speichern, daher bleibt die Seite blockiert. Prüfe, ob die Festplatte voll ist und ob ihr Datenordner beschreibbar ist, und versuche es dann erneut.",
   "68efd8afc5acda41": "Erlauben",
   "b99b41c2bbd45a69": "Blockieren",
   "50f30c68d9047924": [["origin"], " möchte deinen Standort erfahren"],
   "d2531b5fc19c58b3": [["origin"], " möchte in die Zwischenablage kopierte Texte und Bilder sehen"],
   "e65bbe9fcd576a10": "OK",
-  "d8a005e346444dd1": "Erlaube Master Code unter Systemeinstellungen › Datenschutz & Sicherheit und starte Master Code dann neu.",
+  "96f0bfd0c5aae6a3": "Erlaube Master App unter Systemeinstellungen › Datenschutz & Sicherheit und starte Master App dann neu.",
   "2605288cfd106cc8": ["Vorschau · ", ["title"]],
   "5fc83e63e028cfed": "Browservorschau",
   "9a977b37cce7d9ea": "Unbenannter Passkey",
@@ -115,20 +115,20 @@
   "936b24e87270b744": "Nightly",
   "e0b83984bb26f730": "Stable",
   "401d077e95c45668": "Du bist auf dem neuesten Stand!",
-  "05542f53c454b4ae": ["Master Code ", ["version"], " ist derzeit die neueste verfügbare Version."],
+  "ed883e0d25e434e5": ["Master App ", ["version"], " ist derzeit die neueste verfügbare Version."],
   "bc180ba81f137d59": "Update verfügbar",
-  "22249f8eba5e7f44": "Eine neue Version von Master Code ist verfügbar.",
-  "ad017330056430f4": ["Master Code ", ["version"], " ist verfügbar."],
-  "f50b6198679ca4ab": ["Du verwendest Master Code ", ["version"], "."],
+  "818e066116cc7e7a": "Eine neue Version von Master App ist verfügbar.",
+  "9e489baf8c50b933": ["Master App ", ["version"], " ist verfügbar."],
+  "9d542f1d9dd2ef63": ["Du verwendest Master App ", ["version"], "."],
   "716c7a6c7bba40ad": "Herunterladen",
   "e821adbeb7085e2f": "Später",
   "6b1b0f96f8c91702": "Update wird heruntergeladen",
-  "0915bbf63db551a7": "Eine neue Version von Master Code wird bereits heruntergeladen.",
-  "2a3c5f0df6c3bc5e": ["Master Code ", ["version"], " wird bereits heruntergeladen."],
+  "05ea8b3347a3ea85": "Eine neue Version von Master App wird bereits heruntergeladen.",
+  "60bec522859b8c50": ["Master App ", ["version"], " wird bereits heruntergeladen."],
   "e53efea34895f488": "Update bereit",
-  "9631f3cf8bbbc789": "Eine neue Version von Master Code ist bereit zur Installation.",
-  "e563b4eb174ebf7d": ["Master Code ", ["version"], " ist bereit zur Installation."],
-  "1a9659dc8308e4cd": "Master Code startet zur Installation neu. Laufende Aufgaben werden unterbrochen.",
+  "38291a734feef35d": "Eine neue Version von Master App ist bereit zur Installation.",
+  "960ca5d6bc7f718e": ["Master App ", ["version"], " ist bereit zur Installation."],
+  "ce50c787c86801f5": "Master App startet zur Installation neu. Laufende Aufgaben werden unterbrochen.",
   "2a756fa33474e953": "Neu starten",
   "ff98238d55935e08": "Suche nach Updates fehlgeschlagen",
   "fd5639b545281ae6": "Es konnte nicht nach Updates gesucht werden.",

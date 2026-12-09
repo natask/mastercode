@@ -192,7 +192,7 @@ export const make = Effect.fn("VendorCliInstallation.make")(function* (
       failure(
         driver,
         "verify",
-        `The ${name} installer finished, but Master Code cannot find the CLI.`,
+        `The ${name} installer finished, but Master App cannot find the CLI.`,
       );
     const executablePath = yield* resolveCommandPath(vendorCliBinary(driver), { env }).pipe(
       Effect.provideService(FileSystem.FileSystem, fileSystem),

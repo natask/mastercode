@@ -164,7 +164,7 @@ export async function startDesktopAppControlServer(input: {
         finish(
           invalidResponse(
             parsed.requestId,
-            "Master Code could not process the desktop app request.",
+            "Master App could not process the desktop app request.",
           ),
         );
       });

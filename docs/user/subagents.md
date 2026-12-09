@@ -1,6 +1,6 @@
 # Subagents and delegation
 
-Master Code supports running parallel agents—either spawned natively by a provider or delegated through Master Code's orchestration tools—so a parent thread can split up research, implementation, or reviews across models, worktrees, or machines.
+Master App supports running parallel agents—either spawned natively by a provider or delegated through Master App's orchestration tools—so a parent thread can split up research, implementation, or reviews across models, worktrees, or machines.
 
 ## Two kinds of subagents
 

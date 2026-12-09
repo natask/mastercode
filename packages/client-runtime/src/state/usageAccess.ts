@@ -72,7 +72,7 @@ export function unansweredUsageAccessRequests(input: {
   );
 }
 
-/** What usage access lets Master Code read for an agent, as the short note beside its switch. */
+/** What usage access lets Master App read for an agent, as the short note beside its switch. */
 export function usageAccessReadsLabel(driver: string, resolve: M = mFallback): string {
   switch (driver) {
     case "claudeAgent":

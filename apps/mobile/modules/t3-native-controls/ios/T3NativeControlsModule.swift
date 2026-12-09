@@ -361,7 +361,7 @@ public final class T3NativeControlsModule: Module {
         promise.reject(NSError(
           domain: "T3NativePhotos",
           code: 1,
-          userInfo: [NSLocalizedDescriptionKey: "Allow Master Code to add photos in Settings."]
+          userInfo: [NSLocalizedDescriptionKey: "Allow Master App to add photos in Settings."]
         ))
         return
       }

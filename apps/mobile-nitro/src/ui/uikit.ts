@@ -74,7 +74,7 @@ export function presentImageViewer(
       saved: m(msg("Saved to Photos")),
       saveFailed: m(msg("Could not save image")),
       saveFailedDetail: m(msg("Try again.")),
-      photosDenied: m(msg("Allow Master Code to add photos in Settings.")),
+      photosDenied: m(msg("Allow Master App to add photos in Settings.")),
       ok: m(msg("OK")),
       counter: m(msg`${{ position }} of ${{ total }}`),
     },
@@ -343,7 +343,7 @@ export function mediaLibraryKind(mimeType: string): "image" | "video" | null {
   return null;
 }
 
-/** Saves an image or video URL to Photos on iOS, or Pictures/Movies/Master Code on Android. */
+/** Saves an image or video URL to Photos on iOS, or Pictures/Movies/Master App on Android. */
 export function saveToMediaLibrary(
   url: string,
   mimeType: string,

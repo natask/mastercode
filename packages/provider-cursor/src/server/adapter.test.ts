@@ -1102,8 +1102,8 @@ describe("CursorAdapterV2", () => {
         ).length;
         const sent = sentMessages.at(-1)!;
         return {
-          orchestration: sent.includes("## Master Code orchestration"),
-          devices: sent.includes("## Master Code devices"),
+          orchestration: sent.includes("## Master App orchestration"),
+          devices: sent.includes("## Master App devices"),
           runtime: sent.includes("<runtime_info>"),
         };
       });

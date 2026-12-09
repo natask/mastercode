@@ -617,7 +617,7 @@ export const makeCloudflaredRelayClient = Effect.fn("cloudflared.make")(function
     if (!releaseAsset) {
       return yield* new RelayClientInstallError({
         reason: "unsupported_platform",
-        message: `Master Code does not provide a managed relay client binary for ${platform}-${arch}.`,
+        message: `Master App does not provide a managed relay client binary for ${platform}-${arch}.`,
       });
     }
 

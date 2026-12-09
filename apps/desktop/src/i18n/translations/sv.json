@@ -1,5 +1,5 @@
 {
-  "95e5d4374ebc57e7": "Master Code kunde inte starta",
+  "2f12aac186faed40": "Master App kunde inte starta",
   "eb7a98801da6a8d7": "Den här T3-hemkatalogen är inte tillgänglig",
   "0d4569fb5cff90e0": "Söker efter en nyare version…",
   "be924a534cb8ecc5": [
@@ -8,17 +8,17 @@
     " är tillgänglig. Den kan innehålla en korrigering."
   ],
   "72dea87608e4858d": ["Uppdatera till ", ["version"]],
-  "ba6a5f005d32503d": [
+  "f4668987cdf7a4ac": [
     "Laddar ner ",
     ["version"],
-    ". Master Code startar om när nedladdningen är klar."
+    ". Master App startar om när nedladdningen är klar."
   ],
-  "450cc3818b18b413": [
+  "c754b0b6350efacd": [
     "Laddar ner ",
     ["version"],
     " (",
     ["percent"],
-    " %). Master Code startar om när nedladdningen är klar."
+    " %). Master App startar om när nedladdningen är klar."
   ],
   "bf2b26aeee1552f1": [
     "Version ",
@@ -28,69 +28,69 @@
   "518893f91e445430": ["Ladda ner ", ["version"]],
   "60372d4553a730fd": "Hämta en annan version från versionssidan.",
   "c53bda742e62e95f": "Öppna versioner",
-  "2862823a694b16dc": "Din organisations hanterade policy hindrade Master Code från att starta. Skicka informationen nedan till din IT-administratör.",
-  "26efbc3f0a260472": "Master Code kunde inte starta",
+  "6d57b84d9b0092ff": "Din organisations hanterade policy hindrade Master App från att starta. Skicka informationen nedan till din IT-administratör.",
+  "e17a8f115d0e23cc": "Master App kunde inte starta",
   "2a1bb6d6e945a5e9": "Kopiera detaljer",
   "36376190a4b2e0fa": "Avsluta",
   "8ac85f6f6b935f15": "Servern skrev ingen utdata.",
-  "61c168849a3ee393": [
+  "cd894f9089bd2b9a": [
     "Version ",
     ["version"],
-    ". Master Code försöker igen i bakgrunden. Loggar: ",
+    ". Master App försöker igen i bakgrunden. Loggar: ",
     ["logDir"]
   ],
   "4f12f349194f1c68": "WSL-backend är fortfarande inte tillgänglig",
-  "cbc4f0a67c0e9067": "Master Code använder Windows-backend för den här starten och försöker med WSL igen nästa gång appen startar.",
+  "fd20df8395ac3f8f": "Master App använder Windows-backend för den här starten och försöker med WSL igen nästa gång appen startar.",
   "1d2cdba7f33a334f": "WSL-backend kunde inte starta",
-  "ffdb70145d64a128": "Faller tillbaka på Windows-backend så att Master Code kan öppnas. Aktivera WSL-backend igen i Inställningar > Delning och åtkomst när WSL-distributionen är åtgärdad.",
-  "da201a6c7eb350bb": "En annan Master Code-server, till exempel bakgrundstjänsten, använder den här datakatalogen, eller så är en äldre bakgrundstjänst konfigurerad för den. Stoppa den servern eller prova `t3 update`. Om den äldre startaren inte kan uppdatera kör du `t3 service uninstall` och installerar eventuellt om med `t3 service install` från ett aktuellt CLI. Använd `npx t3@latest` om `t3` saknas eller är inaktuellt, och skicka med `--base-dir` med tjänstens T3-hemkatalog till varje kommando. Öppna sedan Master Code igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs.",
-  "3cf944d196b3ffc6": [
-    "Master Codes bakgrundstjänst använder den här T3-hemkatalogen (PID ",
+  "5fda256b407f52cf": "Faller tillbaka på Windows-backend så att Master App kan öppnas. Aktivera WSL-backend igen i Inställningar > Delning och åtkomst när WSL-distributionen är åtgärdad.",
+  "89dfdf17923afd23": "En annan Master App-server, till exempel bakgrundstjänsten, använder den här datakatalogen, eller så är en äldre bakgrundstjänst konfigurerad för den. Stoppa den servern eller prova `t3 update`. Om den äldre startaren inte kan uppdatera kör du `t3 service uninstall` och installerar eventuellt om med `t3 service install` från ett aktuellt CLI. Använd `npx t3@latest` om `t3` saknas eller är inaktuellt, och skicka med `--base-dir` med tjänstens T3-hemkatalog till varje kommando. Öppna sedan Master App igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs.",
+  "fbe55faba6242b25": [
+    "Master Apps bakgrundstjänst använder den här T3-hemkatalogen (PID ",
     ["pid"],
     ", port ",
     ["port"],
     ", version ",
     ["version"],
-    "). Stoppa den med `t3 service uninstall`, med `--base-dir` satt till den här T3-hemkatalogen, och öppna Master Code igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs."
+    "). Stoppa den med `t3 service uninstall`, med `--base-dir` satt till den här T3-hemkatalogen, och öppna Master App igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs."
   ],
-  "6e2944f124e54855": [
-    "Master Codes bakgrundstjänst använder den här T3-hemkatalogen (PID ",
+  "5fc43482097eec5e": [
+    "Master Apps bakgrundstjänst använder den här T3-hemkatalogen (PID ",
     ["pid"],
     ", port ",
     ["port"],
-    "). Stoppa den med `t3 service uninstall`, med `--base-dir` satt till den här T3-hemkatalogen, och öppna Master Code igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs."
+    "). Stoppa den med `t3 service uninstall`, med `--base-dir` satt till den här T3-hemkatalogen, och öppna Master App igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs."
   ],
-  "a66cc0037c08dfdc": [
-    "En annan Master Code-server (till exempel `t3 serve` eller en som startats över SSH) använder den här T3-hemkatalogen (PID ",
+  "23c77583b4043c21": [
+    "En annan Master App-server (till exempel `t3 serve` eller en som startats över SSH) använder den här T3-hemkatalogen (PID ",
     ["pid"],
     ", port ",
     ["port"],
     ", version ",
     ["version"],
-    "). Om en Master Code-app på en annan dator startade den över SSH startar den appen om den: ta bort eller koppla från SSH-miljön där, eller avsluta appen. Stoppa sedan servern och öppna Master Code igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs."
+    "). Om en Master App-app på en annan dator startade den över SSH startar den appen om den: ta bort eller koppla från SSH-miljön där, eller avsluta appen. Stoppa sedan servern och öppna Master App igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs."
   ],
-  "f0bccfb8ea5c93ed": [
-    "En annan Master Code-server (till exempel `t3 serve` eller en som startats över SSH) använder den här T3-hemkatalogen (PID ",
+  "a9d77b651d58ddae": [
+    "En annan Master App-server (till exempel `t3 serve` eller en som startats över SSH) använder den här T3-hemkatalogen (PID ",
     ["pid"],
     ", port ",
     ["port"],
-    "). Om en Master Code-app på en annan dator startade den över SSH startar den appen om den: ta bort eller koppla från SSH-miljön där, eller avsluta appen. Stoppa sedan servern och öppna Master Code igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs."
+    "). Om en Master App-app på en annan dator startade den över SSH startar den appen om den: ta bort eller koppla från SSH-miljön där, eller avsluta appen. Stoppa sedan servern och öppna Master App igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs."
   ],
   "90ccaf218f2b1927": "Konfigurera skärminspelning",
   "bec9cd92b8557fb9": "Konfigurera hjälpmedel",
   "b4083a48aa3b4572": "Konfigurera Full skivåtkomst",
   "399c67c8d01fcfa7": "Stäng behörighetshjälpen",
-  "44c82f983bbbb4ba": "↑ Dra Master Code till listan ovan",
-  "c655c505005cb208": "Dra Master Code till Systeminställningar eller klicka för att visa i Finder",
+  "9b9ab08ecb15f77c": "↑ Dra Master App till listan ovan",
+  "b1e91852042ee75d": "Dra Master App till Systeminställningar eller klicka för att visa i Finder",
   "8930286b4c6e67d8": "Ingen betrodd utfärdare utfärdade det här certifikatet.",
   "fafa28a9a0c86ad8": "Det här certifikatet gäller inte den här adressen.",
   "534feb3050ddeb82": "Det här certifikatet har gått ut eller är inte giltigt än.",
   "b5c3a0e2519a5be0": [["origin"], " vill använda din kamera och mikrofon"],
   "b1ae3d5ae4066f18": [["origin"], " vill använda din mikrofon"],
   "fae6dfa023d0a4a4": [["origin"], " vill använda din kamera"],
-  "26107febd1794beb": "macOS har blockerat Master Code från att använda din kamera och mikrofon",
-  "18366c711e64575f": "macOS har blockerat Master Code från att använda din mikrofon",
-  "02dd83d4cbbeb2d0": "macOS har blockerat Master Code från att använda din kamera",
+  "2f6acb5fbdd375e3": "macOS har blockerat Master App från att använda din kamera och mikrofon",
+  "b23c6716898edb1c": "macOS har blockerat Master App från att använda din mikrofon",
+  "e0dd0e2813baf5e6": "macOS har blockerat Master App från att använda din kamera",
   "c345d00924a92be1": "Öppna",
   "744985ab3a0d1e4e": "Avbryt",
   "7fbe6d61df6b59b8": ["Öppna den här ", ["protocol"], "-länken?"],
@@ -103,13 +103,13 @@
   "b6885e2f5a4dda1a": ["Fingeravtryck: ", ["fingerprint"]],
   "adb80c5e0028772a": "Lita bara på det om du vet att certifikatet tillhör webbplatsen. Om du rensar cookies i den här webbläsarprofilen glöms det.",
   "08b5d738539b7463": ["Kunde inte lita på certifikatet för ", ["host"]],
-  "c3853e844e69f571": "Master Code kunde inte spara det här godkännandet, så sidan förblir blockerad. Kontrollera att disken inte är full och att datamappen är skrivbar och försök sedan igen.",
+  "a2cf681f798e49f4": "Master App kunde inte spara det här godkännandet, så sidan förblir blockerad. Kontrollera att disken inte är full och att datamappen är skrivbar och försök sedan igen.",
   "68efd8afc5acda41": "Tillåt",
   "b99b41c2bbd45a69": "Blockera",
   "50f30c68d9047924": [["origin"], " vill veta var du befinner dig"],
   "d2531b5fc19c58b3": [["origin"], " vill se text och bilder som kopierats till urklipp"],
   "e65bbe9fcd576a10": "OK",
-  "d8a005e346444dd1": "Tillåt Master Code i Systeminställningar › Integritet och säkerhet och starta sedan om Master Code.",
+  "96f0bfd0c5aae6a3": "Tillåt Master App i Systeminställningar › Integritet och säkerhet och starta sedan om Master App.",
   "2605288cfd106cc8": ["Förhandsvisning · ", ["title"]],
   "5fc83e63e028cfed": "Förhandsvisning i webbläsaren",
   "9a977b37cce7d9ea": "Namnlös lösenordsnyckel",
@@ -117,20 +117,20 @@
   "936b24e87270b744": "Nightly",
   "e0b83984bb26f730": "Stable",
   "401d077e95c45668": "Du har den senaste versionen!",
-  "05542f53c454b4ae": ["Master Code ", ["version"], " är den senaste tillgängliga versionen."],
+  "ed883e0d25e434e5": ["Master App ", ["version"], " är den senaste tillgängliga versionen."],
   "bc180ba81f137d59": "Uppdatering tillgänglig",
-  "22249f8eba5e7f44": "En ny version av Master Code är tillgänglig.",
-  "ad017330056430f4": ["Master Code ", ["version"], " är tillgänglig."],
-  "f50b6198679ca4ab": ["Du kör Master Code ", ["version"], "."],
+  "818e066116cc7e7a": "En ny version av Master App är tillgänglig.",
+  "9e489baf8c50b933": ["Master App ", ["version"], " är tillgänglig."],
+  "9d542f1d9dd2ef63": ["Du kör Master App ", ["version"], "."],
   "716c7a6c7bba40ad": "Ladda ned",
   "e821adbeb7085e2f": "Senare",
   "6b1b0f96f8c91702": "Uppdateringen laddas ner",
-  "0915bbf63db551a7": "En ny version av Master Code laddas redan ner.",
-  "2a3c5f0df6c3bc5e": ["Master Code ", ["version"], " laddas redan ner."],
+  "05ea8b3347a3ea85": "En ny version av Master App laddas redan ner.",
+  "60bec522859b8c50": ["Master App ", ["version"], " laddas redan ner."],
   "e53efea34895f488": "Uppdatering klar",
-  "9631f3cf8bbbc789": "En ny version av Master Code är redo att installeras.",
-  "e563b4eb174ebf7d": ["Master Code ", ["version"], " är redo att installeras."],
-  "1a9659dc8308e4cd": "Master Code startar om för att installera den. Uppgifter som körs avbryts.",
+  "38291a734feef35d": "En ny version av Master App är redo att installeras.",
+  "960ca5d6bc7f718e": ["Master App ", ["version"], " är redo att installeras."],
+  "ce50c787c86801f5": "Master App startar om för att installera den. Uppgifter som körs avbryts.",
   "2a756fa33474e953": "Starta om",
   "ff98238d55935e08": "Sökningen efter uppdateringar misslyckades",
   "fd5639b545281ae6": "Kunde inte söka efter uppdateringar.",

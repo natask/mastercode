@@ -150,7 +150,7 @@ async function generateMuseText(
       await host.connection.command("userInput/cancel", {
         sessionId,
         userInputId: request.userInputId,
-        reason: "Master Code text generation cannot request user input.",
+        reason: "Master App text generation cannot request user input.",
       });
     }
   };
@@ -199,7 +199,7 @@ async function generateMuseText(
   });
   host.connection.onProtocolError(rejectCompletion);
   host.connection.onServerRequest(async () => {
-    const error = new Error("Master Code text generation cannot approve interactive requests.");
+    const error = new Error("Master App text generation cannot approve interactive requests.");
     rejectCompletion(error);
     throw error;
   });

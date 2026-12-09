@@ -2,14 +2,14 @@
 // `{name}` placeholders are filled at render time and must survive translation.
 export const en = {
   layout: {
-    defaultTitle: "Master Code",
-    defaultDescription: "Master Code. The open-source control plane for coding agents.",
+    defaultTitle: "Master App",
+    defaultDescription: "Master App. The open-source control plane for coding agents.",
     socialImageAlt:
-      "Master Code: the open-source control plane for coding agents, with Claude Code, Codex, OpenCode, Grok Build, Muse Code and Antigravity.",
-    homeLabel: "Master Code home",
+      "Master App: the open-source control plane for coding agents, with Claude Code, Codex, OpenCode, Grok Build, Muse Code and Antigravity.",
+    homeLabel: "Master App home",
     docs: "Docs",
     download: "Download",
-    starsLabel: "Star Master Code on GitHub, {stars} stars",
+    starsLabel: "Star Master App on GitHub, {stars} stars",
     githubStars: "{stars} GitHub stars",
     language: "Language",
     mitLicensed: "MIT licensed",
@@ -20,8 +20,8 @@ export const en = {
     security: "Security",
   },
   home: {
-    title: "Master Code | The open-source control plane for coding agents",
-    description: "Master Code. The open-source control plane for coding agents.",
+    title: "Master App | The open-source control plane for coding agents",
+    description: "Master App. The open-source control plane for coding agents.",
     heroTitle: ["The open-source", "control plane", "for coding agents."],
     heroSub:
       "Orchestrate Claude Code, Codex, Antigravity, OpenCode, Grok Build, and Muse Code from one surface. Bring your own subscription. Fork the whole thing.",
@@ -32,14 +32,14 @@ export const en = {
     downloadForAndroid: "Download for Android",
     sourceLink: "Steal our code (legally)",
     alsoOnPhone: "Also on your phone:",
-    screenshotAlt: "Master Code running Claude, Codex, Muse, and Gemini subagents in one thread",
+    screenshotAlt: "Master App running Claude, Codex, Muse, and Gemini subagents in one thread",
     endorsementsTitle: "Tolerated by over {users} devs",
     endorsementsSub: "Some of them even tweeted about it.",
     endorsementsLabel: "Developer endorsements",
     readPost: "Read {handle}'s post on X",
     harnessTitle: "Bring your own sub",
     harnessBody:
-      "Master Code doesn't resell tokens. Plug in Claude Code, Codex, Antigravity, OpenCode, Grok Build, or Muse Code with the credentials you already have. We orchestrate them, you keep your plan.",
+      "Master App doesn't resell tokens. Plug in Claude Code, Codex, Antigravity, OpenCode, Grok Build, or Muse Code with the credentials you already have. We orchestrate them, you keep your plan.",
     googleSignIn: "Google sign-in",
     harnessPoints: [
       "No keys resold. No quota caps.",
@@ -47,7 +47,7 @@ export const en = {
       "More harnesses shipping weekly.",
     ],
     gitVisualLabel:
-      "Illustration of the Master Code Git workflow: review a diff, commit and push changes, and open a pull request.",
+      "Illustration of the Master App Git workflow: review a diff, commit and push changes, and open a pull request.",
     prReady: "Ready",
     prCommits: "3 commits",
     viewDiff: "View diff",
@@ -73,15 +73,15 @@ export const en = {
     browseSource: "Browse source",
     ctaTitle: "Your agents deserve better than a terminal.",
     ctaSub:
-      "Master Code is free, open source and fast. Install it, plug in the harness you already pay for, and let your agents get to work.",
+      "Master App is free, open source and fast. Install it, plug in the harness you already pay for, and let your agents get to work.",
     otherPlatforms: "Other platforms",
   },
   download: {
-    title: "Download Master Code for macOS, Windows, and Linux | Master Code",
+    title: "Download Master App for macOS, Windows, and Linux | Master App",
     description:
-      "Download the official Master Code desktop app for macOS, Windows, or Linux, or get the iOS and Android apps. t3.codes is the only official download site.",
+      "Download the official Master App desktop app for macOS, Windows, or Linux, or get the iOS and Android apps. t3.codes is the only official download site.",
     breadcrumb: "Download",
-    heading: "Download Master Code",
+    heading: "Download Master App",
     channelLabel: "Release channel",
     stable: "Stable",
     nightly: "Nightly",

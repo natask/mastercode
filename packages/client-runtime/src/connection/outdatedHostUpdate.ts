@@ -116,7 +116,7 @@ export const updateOutdatedHost = Effect.fn("clientRuntime.connection.updateOutd
       return yield* new OutdatedHostUpdateError({
         environmentId,
         ...translatableMessage(
-          msg`Update Master Code on ${{ host: descriptor.label }} manually; it cannot update itself.`,
+          msg`Update Master App on ${{ host: descriptor.label }} manually; it cannot update itself.`,
         ),
       });
     }
@@ -240,7 +240,7 @@ export const updateOutdatedHost = Effect.fn("clientRuntime.connection.updateOutd
       return yield* new OutdatedHostUpdateError({
         environmentId,
         ...translatableMessage(
-          msg`${{ host: descriptor.label }} did not come back on a compatible Master Code version.`,
+          msg`${{ host: descriptor.label }} did not come back on a compatible Master App version.`,
         ),
       });
     }

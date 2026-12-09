@@ -711,7 +711,7 @@ async function persistScopedSettingsPlan(
         {
           ...environment,
           message: m(
-            msg("This environment does not support this setting. Update Master Code on it."),
+            msg("This environment does not support this setting. Update Master App on it."),
           ),
         },
       ];

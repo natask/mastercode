@@ -1,20 +1,20 @@
 {
-  "95e5d4374ebc57e7": "Nie udało się uruchomić Master Code",
+  "2f12aac186faed40": "Nie udało się uruchomić Master App",
   "eb7a98801da6a8d7": "Ten katalog domowy T3 jest niedostępny",
   "0d4569fb5cff90e0": "Sprawdzanie, czy jest nowsza wersja…",
   "be924a534cb8ecc5": ["Wersja ", ["version"], " jest dostępna. Może zawierać poprawkę."],
   "72dea87608e4858d": ["Zaktualizuj do wersji ", ["version"]],
-  "ba6a5f005d32503d": [
+  "f4668987cdf7a4ac": [
     "Pobieranie wersji ",
     ["version"],
-    ". Master Code uruchomi się ponownie po zakończeniu pobierania."
+    ". Master App uruchomi się ponownie po zakończeniu pobierania."
   ],
-  "450cc3818b18b413": [
+  "c754b0b6350efacd": [
     "Pobieranie wersji ",
     ["version"],
     " (",
     ["percent"],
-    "%). Master Code uruchomi się ponownie po zakończeniu pobierania."
+    "%). Master App uruchomi się ponownie po zakończeniu pobierania."
   ],
   "bf2b26aeee1552f1": [
     "Wersja ",
@@ -24,69 +24,69 @@
   "518893f91e445430": ["Pobierz wersję ", ["version"]],
   "60372d4553a730fd": "Inną wersję znajdziesz na stronie wydań.",
   "c53bda742e62e95f": "Otwórz stronę wydań",
-  "2862823a694b16dc": "Zarządzana zasada Twojej organizacji zablokowała uruchomienie Master Code. Przekaż poniższe szczegóły administratorowi IT.",
-  "26efbc3f0a260472": "Nie udało się uruchomić Master Code",
+  "6d57b84d9b0092ff": "Zarządzana zasada Twojej organizacji zablokowała uruchomienie Master App. Przekaż poniższe szczegóły administratorowi IT.",
+  "e17a8f115d0e23cc": "Nie udało się uruchomić Master App",
   "2a1bb6d6e945a5e9": "Skopiuj szczegóły",
   "36376190a4b2e0fa": "Zakończ",
   "8ac85f6f6b935f15": "Serwer nie zwrócił żadnych komunikatów.",
-  "61c168849a3ee393": [
+  "cd894f9089bd2b9a": [
     "Wersja ",
     ["version"],
-    ". Master Code spróbuje ponownie w tle. Dzienniki: ",
+    ". Master App spróbuje ponownie w tle. Dzienniki: ",
     ["logDir"]
   ],
   "4f12f349194f1c68": "Backend WSL nadal jest niedostępny",
-  "cbc4f0a67c0e9067": "Przy tym uruchomieniu Master Code użyje backendu Windows i spróbuje ponownie z WSL przy następnym starcie aplikacji.",
+  "fd20df8395ac3f8f": "Przy tym uruchomieniu Master App użyje backendu Windows i spróbuje ponownie z WSL przy następnym starcie aplikacji.",
   "1d2cdba7f33a334f": "Nie udało się uruchomić backendu WSL",
-  "ffdb70145d64a128": "Przechodzimy na backend Windows, aby Master Code mógł się otworzyć. Po naprawieniu dystrybucji WSL włącz ponownie backend WSL w Ustawienia > Udostępnianie i dostęp.",
-  "da201a6c7eb350bb": "Inny serwer Master Code, na przykład usługa w tle, korzysta z tego katalogu danych albo jest dla niego skonfigurowana starsza usługa w tle. Zatrzymaj ten serwer lub wykonaj `t3 update`. Jeśli starszy program uruchamiający nie może się zaktualizować, wykonaj `t3 service uninstall`, a opcjonalnie zainstaluj ponownie poleceniem `t3 service install` z aktualnego interfejsu CLI. Użyj `npx t3@latest`, jeśli polecenie `t3` nie istnieje lub jest nieaktualne, i do każdego polecenia przekaż `--base-dir` z katalogiem domowym T3 usługi. Następnie otwórz Master Code ponownie. Możesz też ustawić oddzielne T3CODE_HOME i sparować się z uruchomionym serwerem.",
-  "3cf944d196b3ffc6": [
-    "Usługa w tle Master Code korzysta z tego katalogu domowego T3 (PID ",
+  "5fda256b407f52cf": "Przechodzimy na backend Windows, aby Master App mógł się otworzyć. Po naprawieniu dystrybucji WSL włącz ponownie backend WSL w Ustawienia > Udostępnianie i dostęp.",
+  "89dfdf17923afd23": "Inny serwer Master App, na przykład usługa w tle, korzysta z tego katalogu danych albo jest dla niego skonfigurowana starsza usługa w tle. Zatrzymaj ten serwer lub wykonaj `t3 update`. Jeśli starszy program uruchamiający nie może się zaktualizować, wykonaj `t3 service uninstall`, a opcjonalnie zainstaluj ponownie poleceniem `t3 service install` z aktualnego interfejsu CLI. Użyj `npx t3@latest`, jeśli polecenie `t3` nie istnieje lub jest nieaktualne, i do każdego polecenia przekaż `--base-dir` z katalogiem domowym T3 usługi. Następnie otwórz Master App ponownie. Możesz też ustawić oddzielne T3CODE_HOME i sparować się z uruchomionym serwerem.",
+  "fbe55faba6242b25": [
+    "Usługa w tle Master App korzysta z tego katalogu domowego T3 (PID ",
     ["pid"],
     ", port ",
     ["port"],
     ", wersja ",
     ["version"],
-    "). Zatrzymaj ją poleceniem `t3 service uninstall`, przekazując `--base-dir` z tym katalogiem domowym T3, a następnie otwórz Master Code ponownie. Możesz też ustawić oddzielne T3CODE_HOME i sparować się z uruchomionym serwerem."
+    "). Zatrzymaj ją poleceniem `t3 service uninstall`, przekazując `--base-dir` z tym katalogiem domowym T3, a następnie otwórz Master App ponownie. Możesz też ustawić oddzielne T3CODE_HOME i sparować się z uruchomionym serwerem."
   ],
-  "6e2944f124e54855": [
-    "Usługa w tle Master Code korzysta z tego katalogu domowego T3 (PID ",
+  "5fc43482097eec5e": [
+    "Usługa w tle Master App korzysta z tego katalogu domowego T3 (PID ",
     ["pid"],
     ", port ",
     ["port"],
-    "). Zatrzymaj ją poleceniem `t3 service uninstall`, przekazując `--base-dir` z tym katalogiem domowym T3, a następnie otwórz Master Code ponownie. Możesz też ustawić oddzielne T3CODE_HOME i sparować się z uruchomionym serwerem."
+    "). Zatrzymaj ją poleceniem `t3 service uninstall`, przekazując `--base-dir` z tym katalogiem domowym T3, a następnie otwórz Master App ponownie. Możesz też ustawić oddzielne T3CODE_HOME i sparować się z uruchomionym serwerem."
   ],
-  "a66cc0037c08dfdc": [
-    "Inny serwer Master Code (na przykład `t3 serve` albo serwer uruchomiony przez SSH) korzysta z tego katalogu domowego T3 (PID ",
+  "23c77583b4043c21": [
+    "Inny serwer Master App (na przykład `t3 serve` albo serwer uruchomiony przez SSH) korzysta z tego katalogu domowego T3 (PID ",
     ["pid"],
     ", port ",
     ["port"],
     ", wersja ",
     ["version"],
-    "). Jeśli aplikacja Master Code na innym komputerze uruchomiła go przez SSH, ta aplikacja zrestartuje go ponownie: usuń lub rozłącz tam to środowisko SSH albo zamknij tę aplikację. Następnie zatrzymaj serwer i otwórz Master Code ponownie. Możesz też ustawić oddzielne T3CODE_HOME i sparować się z uruchomionym serwerem."
+    "). Jeśli aplikacja Master App na innym komputerze uruchomiła go przez SSH, ta aplikacja zrestartuje go ponownie: usuń lub rozłącz tam to środowisko SSH albo zamknij tę aplikację. Następnie zatrzymaj serwer i otwórz Master App ponownie. Możesz też ustawić oddzielne T3CODE_HOME i sparować się z uruchomionym serwerem."
   ],
-  "f0bccfb8ea5c93ed": [
-    "Inny serwer Master Code (na przykład `t3 serve` albo serwer uruchomiony przez SSH) korzysta z tego katalogu domowego T3 (PID ",
+  "a9d77b651d58ddae": [
+    "Inny serwer Master App (na przykład `t3 serve` albo serwer uruchomiony przez SSH) korzysta z tego katalogu domowego T3 (PID ",
     ["pid"],
     ", port ",
     ["port"],
-    "). Jeśli aplikacja Master Code na innym komputerze uruchomiła go przez SSH, ta aplikacja zrestartuje go ponownie: usuń lub rozłącz tam to środowisko SSH albo zamknij tę aplikację. Następnie zatrzymaj serwer i otwórz Master Code ponownie. Możesz też ustawić oddzielne T3CODE_HOME i sparować się z uruchomionym serwerem."
+    "). Jeśli aplikacja Master App na innym komputerze uruchomiła go przez SSH, ta aplikacja zrestartuje go ponownie: usuń lub rozłącz tam to środowisko SSH albo zamknij tę aplikację. Następnie zatrzymaj serwer i otwórz Master App ponownie. Możesz też ustawić oddzielne T3CODE_HOME i sparować się z uruchomionym serwerem."
   ],
   "90ccaf218f2b1927": "Skonfiguruj nagrywanie ekranu",
   "bec9cd92b8557fb9": "Skonfiguruj dostępność",
   "b4083a48aa3b4572": "Skonfiguruj pełny dostęp do dysku",
   "399c67c8d01fcfa7": "Zamknij pomocnika uprawnień",
-  "44c82f983bbbb4ba": "↑ Przeciągnij Master Code na powyższą listę",
-  "c655c505005cb208": "Przeciągnij Master Code do Ustawień systemowych albo kliknij, aby pokazać go w Finderze",
+  "9b9ab08ecb15f77c": "↑ Przeciągnij Master App na powyższą listę",
+  "b1e91852042ee75d": "Przeciągnij Master App do Ustawień systemowych albo kliknij, aby pokazać go w Finderze",
   "8930286b4c6e67d8": "Tego certyfikatu nie wydał żaden zaufany urząd.",
   "fafa28a9a0c86ad8": "Ten certyfikat nie jest przeznaczony dla tego adresu.",
   "534feb3050ddeb82": "Ten certyfikat wygasł albo jeszcze nie obowiązuje.",
   "b5c3a0e2519a5be0": [["origin"], " chce korzystać z Twojej kamery i mikrofonu"],
   "b1ae3d5ae4066f18": [["origin"], " chce korzystać z Twojego mikrofonu"],
   "fae6dfa023d0a4a4": [["origin"], " chce korzystać z Twojej kamery"],
-  "26107febd1794beb": "macOS zablokował Master Code możliwość korzystania z kamery i mikrofonu",
-  "18366c711e64575f": "macOS zablokował Master Code możliwość korzystania z mikrofonu",
-  "02dd83d4cbbeb2d0": "macOS zablokował Master Code możliwość korzystania z kamery",
+  "2f6acb5fbdd375e3": "macOS zablokował Master App możliwość korzystania z kamery i mikrofonu",
+  "b23c6716898edb1c": "macOS zablokował Master App możliwość korzystania z mikrofonu",
+  "e0dd0e2813baf5e6": "macOS zablokował Master App możliwość korzystania z kamery",
   "c345d00924a92be1": "Otwórz",
   "744985ab3a0d1e4e": "Anuluj",
   "7fbe6d61df6b59b8": ["Otworzyć ten link ", ["protocol"], "?"],
@@ -99,13 +99,13 @@
   "b6885e2f5a4dda1a": ["Odcisk: ", ["fingerprint"]],
   "adb80c5e0028772a": "Zaufaj, tylko jeśli wiesz, że ten certyfikat należy do tej witryny. Wyczyszczenie plików cookie tego profilu przeglądarki spowoduje utratę zaufania.",
   "08b5d738539b7463": ["Nie udało się oznaczyć certyfikatu dla ", ["host"], " jako zaufanego"],
-  "c3853e844e69f571": "Master Code nie mógł zapisać tej zgody, więc strona pozostaje zablokowana. Sprawdź, czy dysk nie jest pełny i czy folder danych umożliwia zapis, a następnie spróbuj ponownie.",
+  "a2cf681f798e49f4": "Master App nie mógł zapisać tej zgody, więc strona pozostaje zablokowana. Sprawdź, czy dysk nie jest pełny i czy folder danych umożliwia zapis, a następnie spróbuj ponownie.",
   "68efd8afc5acda41": "Zezwól",
   "b99b41c2bbd45a69": "Zablokuj",
   "50f30c68d9047924": [["origin"], " chce poznać Twoją lokalizację"],
   "d2531b5fc19c58b3": [["origin"], " chce zobaczyć tekst i obrazy skopiowane do schowka"],
   "e65bbe9fcd576a10": "OK",
-  "d8a005e346444dd1": "Zezwól Master Code w Ustawieniach systemowych › Prywatność i ochrona, a następnie uruchom Master Code ponownie.",
+  "96f0bfd0c5aae6a3": "Zezwól Master App w Ustawieniach systemowych › Prywatność i ochrona, a następnie uruchom Master App ponownie.",
   "2605288cfd106cc8": ["Podgląd · ", ["title"]],
   "5fc83e63e028cfed": "Podgląd w przeglądarce",
   "9a977b37cce7d9ea": "Klucz dostępu bez nazwy",
@@ -113,20 +113,20 @@
   "936b24e87270b744": "Nightly",
   "e0b83984bb26f730": "Stabilna",
   "401d077e95c45668": "Masz najnowszą wersję!",
-  "05542f53c454b4ae": ["Master Code ", ["version"], " to obecnie najnowsza dostępna wersja."],
+  "ed883e0d25e434e5": ["Master App ", ["version"], " to obecnie najnowsza dostępna wersja."],
   "bc180ba81f137d59": "Dostępna aktualizacja",
-  "22249f8eba5e7f44": "Dostępna jest nowa wersja Master Code.",
-  "ad017330056430f4": ["Dostępny jest Master Code ", ["version"], "."],
-  "f50b6198679ca4ab": ["Korzystasz z Master Code ", ["version"], "."],
+  "818e066116cc7e7a": "Dostępna jest nowa wersja Master App.",
+  "9e489baf8c50b933": ["Dostępny jest Master App ", ["version"], "."],
+  "9d542f1d9dd2ef63": ["Korzystasz z Master App ", ["version"], "."],
   "716c7a6c7bba40ad": "Pobierz",
   "e821adbeb7085e2f": "Później",
   "6b1b0f96f8c91702": "Pobieranie aktualizacji",
-  "0915bbf63db551a7": "Nowa wersja Master Code już się pobiera.",
-  "2a3c5f0df6c3bc5e": ["Master Code ", ["version"], " już się pobiera."],
+  "05ea8b3347a3ea85": "Nowa wersja Master App już się pobiera.",
+  "60bec522859b8c50": ["Master App ", ["version"], " już się pobiera."],
   "e53efea34895f488": "Aktualizacja gotowa",
-  "9631f3cf8bbbc789": "Nowa wersja Master Code jest gotowa do instalacji.",
-  "e563b4eb174ebf7d": ["Master Code ", ["version"], " jest gotowy do instalacji."],
-  "1a9659dc8308e4cd": "Master Code uruchomi się ponownie, aby ją zainstalować. Wszystkie uruchomione zadania zostaną przerwane.",
+  "38291a734feef35d": "Nowa wersja Master App jest gotowa do instalacji.",
+  "960ca5d6bc7f718e": ["Master App ", ["version"], " jest gotowy do instalacji."],
+  "ce50c787c86801f5": "Master App uruchomi się ponownie, aby ją zainstalować. Wszystkie uruchomione zadania zostaną przerwane.",
   "2a756fa33474e953": "Uruchom ponownie",
   "ff98238d55935e08": "Nie udało się sprawdzić aktualizacji",
   "fd5639b545281ae6": "Nie można sprawdzić aktualizacji.",

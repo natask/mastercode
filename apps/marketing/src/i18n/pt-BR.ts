@@ -2,15 +2,14 @@ import type { Messages } from "./en";
 
 export const ptBR: Messages = {
   layout: {
-    defaultTitle: "Master Code",
-    defaultDescription:
-      "Master Code. O painel de controle open source para agentes de programação.",
+    defaultTitle: "Master App",
+    defaultDescription: "Master App. O painel de controle open source para agentes de programação.",
     socialImageAlt:
-      "Master Code: o painel de controle open source para agentes de programação, com Claude Code, Codex, OpenCode, Grok Build, Muse Code e Antigravity.",
-    homeLabel: "Página inicial do Master Code",
+      "Master App: o painel de controle open source para agentes de programação, com Claude Code, Codex, OpenCode, Grok Build, Muse Code e Antigravity.",
+    homeLabel: "Página inicial do Master App",
     docs: "Docs",
     download: "Baixar",
-    starsLabel: "Dê uma estrela ao Master Code no GitHub, {stars} estrelas",
+    starsLabel: "Dê uma estrela ao Master App no GitHub, {stars} estrelas",
     githubStars: "{stars} estrelas no GitHub",
     language: "Idioma",
     mitLicensed: "Licença MIT",
@@ -21,8 +20,8 @@ export const ptBR: Messages = {
     security: "Segurança",
   },
   home: {
-    title: "Master Code | O painel de controle open source para agentes de programação",
-    description: "Master Code. O painel de controle open source para agentes de programação.",
+    title: "Master App | O painel de controle open source para agentes de programação",
+    description: "Master App. O painel de controle open source para agentes de programação.",
     heroTitle: ["O painel de controle", "open source para", "agentes de código."],
     heroSub:
       "Orquestre Claude Code, Codex, Antigravity, OpenCode, Grok Build e Muse Code em um só lugar. Use a sua própria assinatura. Faça um fork do projeto inteiro.",
@@ -34,14 +33,14 @@ export const ptBR: Messages = {
     sourceLink: "Roube nosso código (legalmente)",
     alsoOnPhone: "Também no seu celular:",
     screenshotAlt:
-      "Master Code executando subagentes do Claude, Codex, Muse e Gemini em uma mesma thread",
+      "Master App executando subagentes do Claude, Codex, Muse e Gemini em uma mesma thread",
     endorsementsTitle: "Tolerado por mais de {users} devs",
     endorsementsSub: "Alguns até tuitaram sobre isso.",
     endorsementsLabel: "Depoimentos de desenvolvedores",
     readPost: "Ler o post de {handle} no X",
     harnessTitle: "Traga sua própria assinatura",
     harnessBody:
-      "O Master Code não revende tokens. Conecte Claude Code, Codex, Antigravity, OpenCode, Grok Build ou Muse Code com as credenciais que você já tem. Nós orquestramos, você mantém seu plano.",
+      "O Master App não revende tokens. Conecte Claude Code, Codex, Antigravity, OpenCode, Grok Build ou Muse Code com as credenciais que você já tem. Nós orquestramos, você mantém seu plano.",
     googleSignIn: "Login com Google",
     harnessPoints: [
       "Sem revenda de chaves. Sem limite de cota.",
@@ -49,7 +48,7 @@ export const ptBR: Messages = {
       "Novos agentes toda semana.",
     ],
     gitVisualLabel:
-      "Ilustração do fluxo de Git no Master Code: revisar um diff, fazer commit e push das alterações e abrir um pull request.",
+      "Ilustração do fluxo de Git no Master App: revisar um diff, fazer commit e push das alterações e abrir um pull request.",
     prReady: "Pronto",
     prCommits: "3 commits",
     viewDiff: "Ver diff",
@@ -78,15 +77,15 @@ export const ptBR: Messages = {
     browseSource: "Ver o código",
     ctaTitle: "Seus agentes merecem mais do que um terminal.",
     ctaSub:
-      "O Master Code é gratuito, open source e rápido. Instale, conecte o provedor que você já paga para usar e coloque seus agentes para trabalhar.",
+      "O Master App é gratuito, open source e rápido. Instale, conecte o provedor que você já paga para usar e coloque seus agentes para trabalhar.",
     otherPlatforms: "Outras plataformas",
   },
   download: {
-    title: "Baixe o Master Code para macOS, Windows e Linux | Master Code",
+    title: "Baixe o Master App para macOS, Windows e Linux | Master App",
     description:
-      "Baixe o app oficial de desktop do Master Code para macOS, Windows ou Linux, ou os apps para iOS e Android. t3.codes é o único site oficial de download.",
+      "Baixe o app oficial de desktop do Master App para macOS, Windows ou Linux, ou os apps para iOS e Android. t3.codes é o único site oficial de download.",
     breadcrumb: "Baixar",
-    heading: "Baixar o Master Code",
+    heading: "Baixar o Master App",
     channelLabel: "Canal de versões",
     stable: "Estável",
     nightly: "Nightly",

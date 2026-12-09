@@ -30,9 +30,9 @@ function sidebarFromReadme() {
 }
 
 export default defineConfig({
-  title: "Master Code Docs",
+  title: "Master App Docs",
   description:
-    "How to install, use, and run Master Code, the open-source control plane for coding agents.",
+    "How to install, use, and run Master App, the open-source control plane for coding agents.",
   logo: { image: "/logo.svg", text: "Code", href: "https://t3.codes" },
   github: { owner: "pingdotgg", repo: "t3code", dir: "apps/docs" },
   theme: { mode: "dark", toggle: false },

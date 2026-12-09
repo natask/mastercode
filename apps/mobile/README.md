@@ -1,4 +1,4 @@
-# Master Code Mobile
+# Master App Mobile
 
 > [!NOTE]
 > To install the released app from the App Store or Google Play, see [Mobile app](../../docs/user/install.md#mobile-app). This guide covers building it from source.
@@ -10,9 +10,9 @@
 
 This app has three variants:
 
-- `development`: Expo dev client, installable side-by-side as `Master Code Dev`
-- `preview`: persistent internal preview build, installable side-by-side as `Master Code Preview`
-- `production`: store/release build as `Master Code`
+- `development`: Expo dev client, installable side-by-side as `Master App Dev`
+- `preview`: persistent internal preview build, installable side-by-side as `Master App Preview`
+- `production`: store/release build as `Master App`
 
 Run commands from `apps/mobile`.
 

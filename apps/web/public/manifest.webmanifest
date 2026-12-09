@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "Master Code",
-  "short_name": "Master Code",
+  "name": "Master App",
+  "short_name": "Master App",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

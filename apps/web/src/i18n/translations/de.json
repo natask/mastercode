@@ -16,10 +16,10 @@
   "ece7c59acc26a52f": "Deltas werden aufgelöst",
   "72ff7998c0bc5796": "Dateien werden ausgecheckt",
   "f999afca00c8768e": "Stockt",
-  "868140cedce0ac2b": [["organization"], " verwaltet die Updates von Master Code."],
-  "5004ada28516326e": [
+  "4160ab9d8718c485": [["organization"], " verwaltet die Updates von Master App."],
+  "7d4325620ec764ed": [
     ["organization"],
-    " verwaltet die Updates von Master Code. Nur stabile Versionen können installiert werden."
+    " verwaltet die Updates von Master App. Nur stabile Versionen können installiert werden."
   ],
   "78f24f0bffc911e5": [["organization"], " beschränkt Threads auf „Beaufsichtigt“."],
   "3d01047596ba4f86": [
@@ -61,7 +61,7 @@
   "173fdc5b4643db9d": "Auf diesem Rechner nicht installiert.",
   "844111bf06abda7b": "Benötigt Zugriff auf den Schlüsselbund, um die Cookies zu lesen.",
   "5200d1e06ba2b6af": "Kein Verschlüsselungsschlüssel in deinem Schlüsselbund. Melde dich einmal in diesem Browser an und versuche es dann erneut.",
-  "c6a413035e068f85": "Gib Master Code in Systemeinstellungen → Datenschutz & Sicherheit den Festplattenvollzugriff und versuche es dann erneut.",
+  "8d5f8bfd9a557ecc": "Gib Master App in Systemeinstellungen → Datenschutz & Sicherheit den Festplattenvollzugriff und versuche es dann erneut.",
   "0014fd338f658c7e": "Beende zuerst den Browser, damit seine Cookie-Datenbank gelesen werden kann.",
   "a9c9b92f663fa340": "Der Import aus diesem Browser ist auf dieser Plattform nicht möglich.",
   "d8429a8868b599d8": "Auf den System-Schlüsselbund konnte nicht zugegriffen werden. Stelle sicher, dass der Schlüsselbund deines Desktops läuft und entsperrt ist, und versuche es dann erneut.",
@@ -2723,27 +2723,27 @@
     ["host"],
     " zu verbinden."
   ],
-  "74ecd319c292343b": [
-    "Dieser Client benötigt einen neueren Server. Aktualisiere Master Code auf ",
+  "de28253100c9c5ca": [
+    "Dieser Client benötigt einen neueren Server. Aktualisiere Master App auf ",
     ["host"],
     ", um dich zu verbinden."
   ],
   "061db4286660c980": "Dieses Gerät ist offline",
   "7ada273df5553bca": "Dieses Gerät lädt noch seine T3-Connect-Anmeldung",
   "bc1e9f13486ec3a5": [["host"], " wartet darauf, dass jemand dieses Gerät genehmigt"],
-  "3f485e238667bdf0": [["host"], " verwendet eine ältere T3-Code-Version"],
+  "ae9b48e53805dc8f": [["host"], " verwendet eine ältere Master-App-Version"],
   "1264a8595d7f54c0": "Die Uhr dieses Geräts geht falsch",
   "7f1fbbeca06af652": [["host"], " ist nicht mit deinem T3-Connect-Konto verknüpft"],
   "a74cb03733de05dd": "T3 Connect hat einen Fehler zurückgegeben",
   "9cb566bb725d2984": ["Der Tunnel von ", ["host"], " wird noch eingerichtet"],
   "57dea97fc7fb406f": ["T3 Connect ist für ", ["host"], " nicht aktiviert"],
   "ec84381209552a7a": ["Der Tunnel von ", ["host"], " ist offline"],
-  "a2655d9fec3de97e": [
-    "Der Tunnel funktioniert, aber Master Code auf ",
+  "d8f1db812633aad7": [
+    "Der Tunnel funktioniert, aber Master App auf ",
     ["host"],
     " hat nicht geantwortet"
   ],
-  "8efdb767391c4e04": ["Master Code auf ", ["host"], " hat eine unerwartete Antwort gesendet"],
+  "7fd67261930413c3": ["Master App auf ", ["host"], " hat eine unerwartete Antwort gesendet"],
   "1eaee247ae41504e": ["Die Tunneladresse von ", ["host"], " konnte nicht aufgelöst werden"],
   "e10f24b8aaffb6cc": ["Sichere Verbindung zum Tunnel von ", ["host"], " fehlgeschlagen"],
   "89afd6fd3f7e1da0": ["Der Tunnel von ", ["host"], " hat die Verbindung abgelehnt"],
@@ -2753,16 +2753,16 @@
   "c987a6d0235cc6c4": "Dieses Gerät kann T3 Connect nicht erreichen",
   "8f820ec6dbabefd2": ["Dieses Gerät kann den Tunnel von ", ["host"], " nicht erreichen"],
   "5ec39810fe974f5c": ["T3 Connect konnte den Tunnel von ", ["host"], " nicht erreichen"],
-  "8c42979c50301f8b": ["Master Code auf ", ["host"], " hat dieses Gerät nicht akzeptiert"],
-  "9c360ce13719f78b": ["Master Code auf ", ["host"], " hat nicht geantwortet"],
+  "5cff2351da0a924b": ["Master App auf ", ["host"], " hat dieses Gerät nicht akzeptiert"],
+  "081543848e1a5d32": ["Master App auf ", ["host"], " hat nicht geantwortet"],
   "bb54c41bcdcd711b": [
     "Prüfe auf ",
     ["host"],
     " Einstellungen > Freigabe & Zugriff oder führe `t3 connect status` aus."
   ],
-  "c23fdf0efd3d2015": "Verbinde dieses Gerät mit dem Internet. Master Code verbindet sich von selbst neu.",
-  "d6925a40d062fcf9": "Warte einen Moment. Master Code versucht es von selbst erneut.",
-  "c568710b48be886f": "Wenn es weiter wartet, lade Master Code auf diesem Gerät neu oder starte es neu.",
+  "40fe354ff377e65d": "Verbinde dieses Gerät mit dem Internet. Master App verbindet sich von selbst neu.",
+  "f4ddf6db010e3eca": "Warte einen Moment. Master App versucht es von selbst erneut.",
+  "b56a085c643b1db2": "Wenn es weiter wartet, lade Master App auf diesem Gerät neu oder starte es neu.",
   "d8acbd125d2486c5": [
     "Öffne auf einem Gerät, das bereits mit ",
     ["host"],
@@ -2782,7 +2782,7 @@
     ["host"],
     " aus."
   ],
-  "424726afaf5bc23f": ["Aktualisiere Master Code auf ", ["host"], "."],
+  "0c80d21f7c815960": ["Aktualisiere Master App auf ", ["host"], "."],
   "1bac9f2b328d0f1a": [
     "Aktiviere automatisches Datum und Uhrzeit auf diesem Gerät und auf ",
     ["host"],
@@ -2794,18 +2794,18 @@
     ["host"],
     " Einstellungen > Freigabe & Zugriff und aktiviere T3 Connect."
   ],
-  "6bfe82a273e6d6ac": "Warte eine Minute. Master Code versucht es von selbst erneut.",
-  "a8a6b7fc09f62fa5": "Warte ein paar Minuten. Master Code versucht es von selbst erneut.",
+  "ea271127e4706328": "Warte eine Minute. Master App versucht es von selbst erneut.",
+  "03362876d450f567": "Warte ein paar Minuten. Master App versucht es von selbst erneut.",
   "e3f82d69d5f4af68": "Wenn es weiter fehlschlägt, kopiere die Diagnosedaten und melde den Fehler.",
-  "8a2d7676ecd4e44b": ["Stelle sicher, dass ", ["host"], " wach ist und Master Code darauf läuft."],
+  "aca426f137190898": ["Stelle sicher, dass ", ["host"], " wach ist und Master App darauf läuft."],
   "39eb7a38b5f05efa": [
     "Ein VPN oder Tailscale-Exit-Node auf ",
     ["host"],
     " kann den Tunnel blockieren (Port 7844). Deaktiviere ihn oder lass den Tunnel zu."
   ],
-  "4bc2bed2248627df": ["Öffne Master Code auf ", ["host"], " oder starte es neu."],
+  "f6f3796e9dd0631d": ["Öffne Master App auf ", ["host"], " oder starte es neu."],
   "9bf7e48e6694d2cf": ["Stelle sicher, dass ", ["host"], " wach und online ist."],
-  "a5888151abd2c4c5": "Starte Master Code auf diesem Gerät neu.",
+  "e5575e85bd87868a": "Starte Master App auf diesem Gerät neu.",
   "a06bdd94d9a766d7": [
     "Wenn es weiter fehlschlägt, entferne ",
     ["host"],
@@ -2823,11 +2823,11 @@
     ["host"],
     "."
   ],
-  "44c4e0ec6b70d830": ["Stelle sicher, dass Master Code auf ", ["host"], " läuft."],
+  "410c41dd2937ea69": ["Stelle sicher, dass Master App auf ", ["host"], " läuft."],
   "908211dc25baaa25": "Versuche es erneut. Wenn es weiter fehlschlägt, kopiere die Diagnosedaten.",
   "d794ec1b0592d85a": "Dieses Gerät",
   "febd60fc49e52e52": ["Tunnel von ", ["host"]],
-  "dfd3379a145a5487": ["Master Code auf ", ["host"]],
+  "9de53e8b91487c39": ["Master App auf ", ["host"]],
   "19525502f7f9d83d": "Ursache",
   "142615b813f083e3": "HTTP-Status",
   "5097e97ca9105f0b": "Versuche",
@@ -2841,8 +2841,8 @@
   "1a0b465bc6ae14a6": [["host"], " hat auf keiner gespeicherten Route geantwortet."],
   "f5ab5f07f6647836": ["Verbindungsprofil ", ["connectionId"], " ist nicht verfügbar."],
   "1b71a62f4551088c": ["Zugangsdaten der Verbindung ", ["connectionId"], " sind nicht verfügbar."],
-  "b958d85e92a96858": [
-    "Unter dieser Adresse läuft jetzt eine andere Master Code-Installation (",
+  "8e6c131dde1f7973": [
+    "Unter dieser Adresse läuft jetzt eine andere Master App-Installation (",
     ["actual"],
     ", nicht ",
     ["expected"],
@@ -2869,7 +2869,7 @@
     ],
     ")."
   ],
-  "ed6362ff0a741bb6": ["Master Code auf ", ["host"], " war zu beschäftigt, um zu antworten."],
+  "e2dd365a43882f27": ["Master App auf ", ["host"], " war zu beschäftigt, um zu antworten."],
   "8abbb805af80b2a5": "Die Kopplungsdaten sind ungültig.",
   "f0d1a3ad1f6a872f": [
     "Diese Adresse führt zu ",
@@ -2879,14 +2879,14 @@
   "9e0bfb0117e752dd": "Die URL der Umgebung ist ungültig.",
   "78b74c9039fcde9a": "Nur gespeicherte Bearer-Umgebungen können bearbeitet werden.",
   "3aebd53b885b54da": "Die gespeicherten Bearer-Zugangsdaten sind nicht verfügbar.",
-  "04d5b44c367996e8": [
-    "Aktualisiere Master Code auf ",
+  "c6c58ba2d1750bf5": [
+    "Aktualisiere Master App auf ",
     ["host"],
     " manuell; es kann sich nicht selbst aktualisieren."
   ],
-  "54f27a86e7447456": [
+  "d34c21eb8a22e559": [
     ["host"],
-    " ist nicht mit einer kompatiblen T3-Code-Version zurückgekommen."
+    " ist nicht mit einer kompatiblen Master-App-Version zurückgekommen."
   ],
   "967e098b5f1cd486": "Verfügbar",
   "7ca97056e5a14fad": "Offline",
@@ -3050,7 +3050,7 @@
   "95690dfe04bff138": ["Im Relay ist ein interner Fehler aufgetreten (", ["reason"], ")."],
   "451052f59781a678": "Zeitüberschreitung des Relays vor Abschluss der Anfrage (HTTP 504). Versuche es in ein paar Minuten erneut. Wenn es weiter fehlschlägt, kopiere beim Melden die Trace-ID.",
   "cd1b7f7fe4209f60": ["Das Relay hat unerwartet HTTP ", ["status"], " zurückgegeben."],
-  "c7c997f6e54814ca": "Eine Weile offline, daher wurde der T3-Connect-Tunnel entfernt. Starte Master Code auf diesem Computer und aktualisiere es auf die neueste Version, um die Verbindung wiederherzustellen.",
+  "686f01d58c1afba1": "Eine Weile offline, daher wurde der T3-Connect-Tunnel entfernt. Starte Master App auf diesem Computer und aktualisiere es auf die neueste Version, um die Verbindung wiederherzustellen.",
   "2047a3b7ca77f365": "Der DPoP-Nachweisschlüssel des Relays konnte nicht geladen werden.",
   "9516251633488486": "Zeitüberschreitung beim Austausch des DPoP-Zugriffstokens des Relays.",
   "1860144bdea16f13": "Zeitüberschreitung beim Auflisten der Relay-Umgebungen.",
@@ -3455,12 +3455,12 @@
   "94e485621988ab44": ["Pfad: ", ["path"]],
   "ff56417bdb195448": ["Umgebung: ", ["environment"]],
   "d4c2ae84e841347e": ["Dadurch werden ", ["count"], " gruppierte Projekteinträge entfernt."],
-  "2f49d02cb0694b28": "Diese Threads und alle archivierten Threads werden aus Master Code gelöscht. Anbietersitzungen bleiben erhalten.",
-  "72a83649f66b2a42": "Alle archivierten Threads werden aus Master Code gelöscht. Anbietersitzungen bleiben erhalten.",
+  "8a32bc96b5654de0": "Diese Threads und alle archivierten Threads werden aus Master App gelöscht. Anbietersitzungen bleiben erhalten.",
+  "6abd97f408b95590": "Alle archivierten Threads werden aus Master App gelöscht. Anbietersitzungen bleiben erhalten.",
   "bebcd316dae945d9": "Dadurch werden nur die Projekteinträge entfernt, nicht die Dateien auf der Festplatte.",
   "35dbd4fa0d95b57e": "Andere Einträge in diesem gruppierten Projekt sind nicht betroffen.",
   "0e54bead1984a4c7": "Diese Aktion kann nicht rückgängig gemacht werden.",
-  "9a2ec3d1498a250e": "Diese Umgebungssitzung ist nicht mehr gültig (invalid_credential). Lade die Seite neu oder beende Master Code und öffne es erneut.",
+  "8e9906cdbac22084": "Diese Umgebungssitzung ist nicht mehr gültig (invalid_credential). Lade die Seite neu oder beende Master App und öffne es erneut.",
   "f35ed412353e4761": "Die Umgebung hat nicht auf die PR-Anfrage geantwortet.",
   "fbd8f6c6e68baa18": "Die Umgebung wurde entfernt.",
   "d08ccb18ce9f350f": "Die HTTP-Verbindung der Umgebung ist nicht bereit.",
@@ -3713,7 +3713,7 @@
   "86fd5e56fce46f08": "Konfigurierter Hook",
   "983f531acc51c3c2": "Warum werde ich das gefragt?",
   "2f74dfe54d8347e3": "Vollzugriff überspringt Genehmigungen, aber eine Nachfrageregel in den Einstellungen des Agenten trifft auf diese Aktion zu, daher fragt er trotzdem. Entferne diese Regel oder schränke sie ein, um diese Nachfragen zu beenden.",
-  "a5e3f608facebb4a": "Vollzugriff überspringt Genehmigungen, aber der Agent hält trotzdem für einige eigene Sicherheitsprüfungen an, die keine Einstellung überspringen kann, etwa beim Löschen eines Pfads, den er nicht prüfen kann. Master Code kann diese nicht abschalten. Prüfe also die Anfrage und genehmige sie, wenn sie deinen Erwartungen entspricht.",
+  "599c4e3d1bdc8894": "Vollzugriff überspringt Genehmigungen, aber der Agent hält trotzdem für einige eigene Sicherheitsprüfungen an, die keine Einstellung überspringen kann, etwa beim Löschen eines Pfads, den er nicht prüfen kann. Master App kann diese nicht abschalten. Prüfe also die Anfrage und genehmige sie, wenn sie deinen Erwartungen entspricht.",
   "1c7d050a23500052": [
     [
       "count",
@@ -5795,15 +5795,15 @@
   "b6696b946a92478c": [["name"], " (Setup, beim Erledigen)"],
   "28876a1af0f91aaf": [["name"], " (Setup)"],
   "88cabe9d3d76aa3c": [["name"], " (beim Erledigen)"],
-  "b6da7a6351fb3efb": [
+  "d00eda1328b4b0a3": [
     "Dieser Prompt ist länger als ",
     ["maxLength"],
-    " Zeichen, daher hat Master Code ihn nicht geöffnet."
+    " Zeichen, daher hat Master App ihn nicht geöffnet."
   ],
-  "b0056a581dadb3b0": "Dieser Prompt enthielt nur unsichtbare Zeichen und ist daher möglicherweise schädlich. Master Code hat ihn nicht geöffnet.",
-  "af0966b4cd927e11": "Dieser Link verweist auf einen Pull Request, den Master Code nicht lesen kann.",
+  "f69745d0a522b014": "Dieser Prompt enthielt nur unsichtbare Zeichen und ist daher möglicherweise schädlich. Master App hat ihn nicht geöffnet.",
+  "8d1fc83e061b120e": "Dieser Link verweist auf einen Pull Request, den Master App nicht lesen kann.",
   "7e2a2a42f64ae9aa": "Dieser Link enthält keinen Prompt.",
-  "49c97e8eef3d58a0": "Dieser Link verweist auf ein Repository, das Master Code nicht lesen kann.",
+  "270f2ad565077ce7": "Dieser Link verweist auf ein Repository, das Master App nicht lesen kann.",
   "f6dd82054d2c8b75": [
     "Wenn du stoppst, sendet ",
     ["environment"],
@@ -6286,7 +6286,7 @@
   "6d29eb163aa86dc7": ["Läuft in ", ["duration"], " ab"],
   "33097b99f6ffff3b": "Die Datei ist auf diesem Computer nicht verfügbar.",
   "5e082ee6394012c0": "Datei kann nicht gezogen werden",
-  "7182d1a2f02fc4b9": "Versionskonflikt. Bringe Client und Server auf dieselbe T3-Code-Version.",
+  "6fb894b3044cdf7f": "Versionskonflikt. Bringe Client und Server auf dieselbe Master-App-Version.",
   "5a9071da109c45cb": "Diese Design-Datei ist kein gültiges JSON.",
   "891e0ec4c7b45484": "VS-Code-Design",
   "a7bcc4ed3e4e3383": "Dieses VS-Code-Design hat keine Farbe „editor.background“, daher lässt sich keine Palette daraus erstellen.",
@@ -6361,8 +6361,8 @@
   "71ef516a6e88d519": "Der DPoP-Nachweisschlüssel konnte nicht geladen werden.",
   "3f9563182b529c14": "Der DPoP-Nachweis konnte nicht signiert werden.",
   "ff1dd4ea3170126c": "Die Verfügbarkeit des Relay-Clients konnte nicht geprüft werden.",
-  "dd55bdfaecabd926": [
-    "Master Code kann den Relay-Client unter ",
+  "eb68f22a70a3dc98": [
+    "Master App kann den Relay-Client unter ",
     ["platform"],
     "-",
     ["arch"],
@@ -6682,7 +6682,7 @@
   "a3bf0c85c10be78d": "Nebenchats können keine Nebenchats starten.",
   "809d0e3585ae77f9": "Subagenten-Threads können keine Nebenchats starten.",
   "2bf8fbd744403f7e": "Nebenchats sind noch nicht bereit. Versuche es gleich noch einmal.",
-  "5965e98583221ffc": "Aktualisiere den T3-Code-Server dieser Umgebung, um Nebenchats zu nutzen.",
+  "0664c10fa4f10fd7": "Aktualisiere den Master-App-Server dieser Umgebung, um Nebenchats zu nutzen.",
   "04c97ae61f290b83": "Nebenchats sind nach der ersten Nachricht verfügbar.",
   "48b6684ebd5e0190": "Verfügbar, sobald der Worktree des Threads eingerichtet ist.",
   "f8abce94738017ae": "Kontext konnte nicht komprimiert werden.",
@@ -6748,7 +6748,7 @@
   "7ad1ff3a368cfe88": "Neuer Thread in...",
   "571ffaa4bc0b1432": "Neuer Thread ohne Projekt",
   "9a9813c9ac981d18": "Ein Issue einordnen",
-  "e611e05bc50540a6": "Ein Agent untersucht ein Problem mit Master Code und hilft beim Erstellen eines Issues",
+  "5a9999b68e63e7d8": "Ein Agent untersucht ein Problem mit Master App und hilft beim Erstellen eines Issues",
   "f6386ab1adfc0f0a": "Im aktuellen Thread suchen",
   "0a11016604287688": "Auf der Seite im Browser suchen",
   "1e4799a24780496c": "Prompt-Link kopieren",
@@ -6766,7 +6766,7 @@
   "5e80a98bcdfca4b7": "WSL-Ordner öffnen",
   "62b66356b58cb841": "Pull Requests öffnen",
   "6e63446be265174c": "Issues öffnen",
-  "a6fc02b4ff62997d": "Master Code in einer anderen App verwenden (MCP)",
+  "ccece4c1794986a0": "Master App in einer anderen App verwenden (MCP)",
   "c4a57796810f295b": "Workflows öffnen",
   "cb786d50180baabf": "Nutzung öffnen",
   "43bf8f748f083289": "Nächsten Arbeitsbereich fokussieren",
@@ -7081,7 +7081,7 @@
   "2c7dd1701c1e4878": "Der Anbieter hat Dateiinhalt ohne Diff aufgezeichnet.",
   "7af7238975f15a8f": "Code wird geladen...",
   "0b9f7b7a24d4faf3": ["Rechner, ", ["label"]],
-  "ed1f5f734be31da8": "T3-Code-Umgebung",
+  "4b5f17cd55c6390d": "Master-App-Umgebung",
   "6f06b922ea9c03e7": "Rechner nicht in dieser App",
   "ad68fc61081a248e": "Cloud-VM",
   "4d1054ac404cc03d": "Linux/WSL",
@@ -7410,9 +7410,9 @@
   "809d74fd98dd8b0f": "Feature-Branch auschecken & fortfahren",
   "cfb1a85746fe42a4": "Stern wird vergeben…",
   "567b7f461cf778d0": "Danke für den Stern!",
-  "96be173c88c32b00": "Das hilft Master Code wirklich beim Wachsen.",
+  "b77319693d315e43": "Das hilft Master App wirklich beim Wachsen.",
   "3c5be802ccc64b05": "GitHub öffnen",
-  "db8301dbc14548f7": "Gefällt dir Master Code?",
+  "a684245aaca32383": "Gefällt dir Master App?",
   "99020a2649fd8ba8": "Gib uns einen Stern auf GitHub und lass es uns wissen!",
   "0bd1b8f50cb4b363": "Stern auf GitHub",
   "a9c009ddc444e832": "Verwerfen",
@@ -7420,7 +7420,7 @@
   "ae659281075cedc6": "Kein Computer verbunden",
   "3ad17519c118edf8": "Schalte ihn wieder ein oder verbinde einen anderen Computer.",
   "1fa714c0c7855545": "Deine Agenten laufen auf deinem Computer.",
-  "d9e287c719519569": "Deine Agenten laufen auf deinem Computer. Starte dort zuerst Master Code.",
+  "9eccc3a9dc67bf83": "Deine Agenten laufen auf deinem Computer. Starte dort zuerst Master App.",
   "0e2f68b7c6915c72": "Umgebungen öffnen",
   "6b4bbecf3df324fa": "Anmeldung wiederholen",
   "83be7aade7ff6360": "Angemeldet",
@@ -7761,7 +7761,7 @@
   "d71dae2d1974f886": ["Drücke ", ["shortcut"], " erneut zum Beenden"],
   "95edd468c7119d8f": "Ansicht konnte nicht wieder geöffnet werden",
   "158a785cabe10dda": "Arbeitsbereichspanel",
-  "96b58a5a6d80d7e4": "Browservorschauen sind nur in der T3-Code-Desktop-App verfügbar.",
+  "da4cfc417d5e44e2": "Browservorschauen sind nur in der Master-App-Desktop-App verfügbar.",
   "0391227db64b87f9": "Terminals sind nur aus einem Projekt-Thread verfügbar.",
   "102c7f0fb471514a": "Dateien sind nur verfügbar, wenn ein Projekt geöffnet ist.",
   "f50dec606ae09c8d": "Diffs sind nur für Server-Threads in Git-Repositorys verfügbar.",
@@ -7877,8 +7877,8 @@
   "a44c52a5872e5f6a": "Der Update-Befehl konnte nicht in die Zwischenablage kopiert werden.",
   "d301890d58e8e79d": "Die Zwischenablage-API ist beim Kopieren des Neustart-Befehls nicht verfügbar.",
   "2bf4d5fc40e2f0fa": "Der Neustart-Befehl konnte nicht in die Zwischenablage kopiert werden.",
-  "960d153050175e35": [
-    "Die T3-Code-Desktop-Apps auf ",
+  "f4d0c2fdc06ceb6c": [
+    "Die Master-App-Desktop-Apps auf ",
     ["servers"],
     " aktualisieren? Sie werden auf diesen Rechnern geschlossen und neu gestartet."
   ],
@@ -7900,8 +7900,8 @@
     "` und demselben Unterbefehl und denselben Optionen neu. Ein installierter t3-Befehl wird dadurch nicht aktualisiert."
   ],
   "bb3c0629dd10fa7b": "Update-Befehl konnte nicht kopiert werden",
-  "14a442bfe9d9a630": [
-    "Die T3-Code-Desktop-App aktualisieren, auf der ",
+  "9124bb656b202ea3": [
+    "Die Master-App-Desktop-App aktualisieren, auf der ",
     ["serverLabel"],
     " läuft? Sie wird auf diesem Rechner geschlossen und neu gestartet."
   ],
@@ -8550,9 +8550,9 @@
   "d8b012879dd4aea8": ["Bildanhang, ", ["name"], ", ", ["size"]],
   "c8cd74c7315ff2e9": ["Nicht verfügbarer Kontext, ", ["label"]],
   "37f1cbba3275d771": "Diese Installation verwendet die richtige Architektur.",
-  "08d97acf18aad508": "Dieser Mac hat Apple Silicon, aber Master Code läuft noch als Intel-Build unter Rosetta. Lade das verfügbare Update herunter, um zum nativen Apple-Silicon-Build zu wechseln.",
-  "f8ea6bd36af6f473": "Dieser Mac hat Apple Silicon, aber Master Code läuft noch als Intel-Build unter Rosetta. Starte neu, um den heruntergeladenen Apple-Silicon-Build zu installieren.",
-  "27853dcaea3b4dda": "Dieser Mac hat Apple Silicon, aber Master Code läuft noch als Intel-Build unter Rosetta. Das nächste App-Update ersetzt ihn durch den nativen Apple-Silicon-Build.",
+  "2af7d7e121d4deb9": "Dieser Mac hat Apple Silicon, aber Master App läuft noch als Intel-Build unter Rosetta. Lade das verfügbare Update herunter, um zum nativen Apple-Silicon-Build zu wechseln.",
+  "147f264b03473b3f": "Dieser Mac hat Apple Silicon, aber Master App läuft noch als Intel-Build unter Rosetta. Starte neu, um den heruntergeladenen Apple-Silicon-Build zu installieren.",
+  "b52e79962766c95c": "Dieser Mac hat Apple Silicon, aber Master App läuft noch als Intel-Build unter Rosetta. Das nächste App-Update ersetzt ihn durch den nativen Apple-Silicon-Build.",
   "58403ab5a809153d": [
     "Update ",
     ["version"],
@@ -8589,12 +8589,12 @@
   "da7dbb06eb0521bc": "Auf dem neuesten Stand",
   "1d45e88138b4a837": "Update bereit zum Herunterladen",
   "f44a122983fb1952": "Update bereit zum Installieren",
-  "dda481fbfac2cace": [
+  "a2ec8a638440a5fc": [
     "Update ",
     ["version"],
-    " installieren und Master Code neu starten?\n\nLaufende Aufgaben werden unterbrochen. Stelle sicher, dass du bereit bist, bevor du fortfährst."
+    " installieren und Master App neu starten?\n\nLaufende Aufgaben werden unterbrochen. Stelle sicher, dass du bereit bist, bevor du fortfährst."
   ],
-  "24a68520742765e3": "Update installieren und Master Code neu starten?\n\nLaufende Aufgaben werden unterbrochen. Stelle sicher, dass du bereit bist, bevor du fortfährst.",
+  "0f74a56c474c0de1": "Update installieren und Master App neu starten?\n\nLaufende Aufgaben werden unterbrochen. Stelle sicher, dass du bereit bist, bevor du fortfährst.",
   "592fa6b64e637926": "Automatische Updates sind in diesem Build nicht verfügbar.",
   "21f3082feec7a4a3": "Updates nicht verfügbar",
   "785d723afe13e35d": "Nach Updates suchen",
@@ -8726,9 +8726,9 @@
     ["label"],
     ", einen anderen Rechner. Füge ihn stattdessen als eigene Umgebung hinzu."
   ],
-  "dcde95edc0f67f41": [
+  "6d5b62b4e62e232d": [
     ["label"],
-    " verwendet Master Code ",
+    " verwendet Master App ",
     ["serverVersion"],
     ", dieser Desktop aber ",
     ["appVersion"],
@@ -8938,7 +8938,7 @@
     ["error"],
     " Es erscheint in der Seitenleiste, sobald dieser Client aufgeholt hat."
   ],
-  "fa166279a68a1aab": "Master Code konnte das Projekt nicht hinzufügen.",
+  "ac2ac672b0129585": "Master App konnte das Projekt nicht hinzufügen.",
   "fb68ae7ea4686b5e": "Verbinde die ausgewählte Umgebung und versuche es erneut.",
   "12c17fc60b42a941": ["Verbinde ", ["environment"], " und versuche es erneut."],
   "03a98c96b3759e56": [["title"], " in der aktuellen Umgebung"],
@@ -8977,7 +8977,7 @@
     ["command"],
     " in einem Terminal auf diesem Rechner aus."
   ],
-  "a13c15adfc9b0df4": "Master Code konnte keinen neuen Thread öffnen.",
+  "e15200458ff841e1": "Master App konnte keinen neuen Thread öffnen.",
   "6e01e12de3f3f856": "Dieser Rechner kann keine Threads ohne Projekt starten.",
   "2154e532c4f5d9e7": "Einordnung wird gestartet…",
   "73a5d7d37a9886ae": "Thread-Aktionen nicht verfügbar",
@@ -9204,7 +9204,7 @@
     " neu, um die Einstellungen zu ändern."
   ],
   "886648d451e3a22e": "Vorschau nur auf dem Desktop",
-  "b8b0d43db9e86498": "Öffne Master Code in der Desktop-App, um die App-Vorschau zu nutzen.",
+  "ab21ca26e304e857": "Öffne Master App in der Desktop-App, um die App-Vorschau zu nutzen.",
   "ea57f4b5a0a6b25f": [
     [
       "mode",
@@ -9375,8 +9375,8 @@
   ],
   "c54cc9c75db9dc58": "Genehmige nur eine Anmeldung, die du gerade selbst gestartet hast.",
   "e9f4b93c4ec30453": "Anmeldecode",
-  "e5b8044bc4c866ce": [
-    "Hol dir einen über „Master Code in einer anderen App verwenden (MCP)“, Einstellungen → Freigabe & Zugriff oder",
+  "503b1474757fc164": [
+    "Hol dir einen über „Master App in einer anderen App verwenden (MCP)“, Einstellungen → Freigabe & Zugriff oder",
     " ",
     {
       "t": "code",
@@ -10137,7 +10137,7 @@
   ],
   "247271111f0b1553": ["Bei ", ["server"], " anmelden"],
   "03266c0790a8be16": ["Bei ", ["server"], " angemeldet"],
-  "91a442168fed3b97": [["server"], " braucht eine Anmeldung in Master Code"],
+  "485a22b76765e8e7": [["server"], " braucht eine Anmeldung in Master App"],
   "40444c5493b45927": "Der Agent braucht diese Anmeldung, um den Server zu nutzen. Du schließt sie in deinem Browser ab.",
   "8aecbd38f1facf71": "Erlaube den Zugriff in deinem Browser. Danach öffnet er eine Seite, die vielleicht nicht lädt: Kopiere die Adresse dieser Seite und füge sie hier ein.",
   "2281dc87b05d4a4c": "Anmeldung wird gestartet…",
@@ -10445,7 +10445,7 @@
   "0a390286be34ef82": "Wird gespeichert",
   "aa48b4d278b7fae5": "Wird im Eingabefeld bearbeitet",
   "49414ffb9aed57ab": "Aus der Warteschlange entfernen",
-  "a5841d049117c500": "Von Master Code gesendet",
+  "9a9e25d11d0f5f7c": "Von Master App gesendet",
   "ded43a280aed9f20": "Thread öffnen",
   "7635dd64bbbe10ec": "Automatisierung öffnen",
   "a5f0bcfda41e0b8c": "Vorlesen fortsetzen",
@@ -10459,9 +10459,9 @@
   "88e63f144acff25e": "Vorlesen beenden",
   "912fdb97fe4427d7": "Sprachausgabe abbrechen",
   "6f0e108a57a89d78": "Pull Requests nicht verfügbar",
-  "54982d625c02226e": "Aktualisiere den T3-Code-Server dieser Umgebung, um Pull Requests zu durchsuchen.",
+  "248b30dafefa8e50": "Aktualisiere den Master-App-Server dieser Umgebung, um Pull Requests zu durchsuchen.",
   "9d4dd7d1d3c2c1bf": "Issues nicht verfügbar",
-  "1189e3b5e4c220b3": "Aktualisiere den T3-Code-Server dieser Umgebung, um Issues zu durchsuchen.",
+  "c84146d05bc4e6b6": "Aktualisiere den Master-App-Server dieser Umgebung, um Issues zu durchsuchen.",
   "d11234c744676a1e": [["label"], " anzeigen"],
   "993dcd04611f9571": "Sicher speichern",
   "c4e024a0269050de": ["Nebenchat „", ["title"], "“ löschen?"],
@@ -11232,7 +11232,7 @@
   "75cdbffdefbbae3a": "Ultrafast-Modus an",
   "79c3a186139f8c86": "Fast-Modus an",
   "a772b49a38a3db40": "Was ist schiefgelaufen?",
-  "2350b8507d9e37f2": "Der Agent liest hier die Logs und den Quellcode von Master Code und fragt nach, bevor er eine Korrektur anwendet oder etwas veröffentlicht.",
+  "db73f45dc4c46ca3": "Der Agent liest hier die Logs und den Quellcode von Master App und fragt nach, bevor er eine Korrektur anwendet oder etwas veröffentlicht.",
   "b29e1856c4aab31f": "Dieser Rechner",
   "275a97b4af3c6482": "Befehl für ein Terminal kopieren",
   "e7588632064e0364": "Kopiert",
@@ -11785,7 +11785,7 @@
   "491887c4084c9d9a": "Server konnte nicht getrennt werden",
   "edf6969e56e3b571": "Trennen fehlgeschlagen.",
   "bc57fdef2cf44507": ["Server ", ["environment"]],
-  "3a579bdfcfcc8cea": "Server",
+  "81f90a750a5019bf": "Server",
   "d64269d2c1506700": "Threads dieses Servers ausblenden. Schalte ihn unter Umgebungen wieder ein.",
   "b06850d51cab5711": [["environment"], " wartet darauf, dieses Gerät zu genehmigen"],
   "a6528cf818473317": [["environment"], " verbindet sich neu"],
@@ -11834,7 +11834,7 @@
   "5f22769ea6e0ca23": "Mobile Clients",
   "e3fdf96d0915cc82": "Mobilgeräte, die Benachrichtigungen von deinen Umgebungen erhalten.",
   "fe4e834cd36123fe": "Keine mobilen Clients",
-  "81cfc8df41fac2e4": "Installiere Master Code auf deinem Smartphone und melde dich bei T3 Connect an, um Push-Benachrichtigungen und Live-Aktivitäten zu erhalten.",
+  "b4d5c52118e8bd8b": "Installiere Master App auf deinem Smartphone und melde dich bei T3 Connect an, um Push-Benachrichtigungen und Live-Aktivitäten zu erhalten.",
   "de111af2fe5653a6": "Mobile Clients konnten nicht geladen werden",
   "789f6d23627d33da": "T3-Connect-Einstellungen",
   "095fd3460c161958": "Es ist nicht mehr in deinem T3-Connect-Konto.",
@@ -12012,7 +12012,7 @@
   "8b883c038d6b98a6": "Rechner konnte nicht abgelehnt werden",
   "d87189f4efe88d9a": "Versuche es gleich noch einmal.",
   "cd54512f1e4f9f95": "Rechner, die beitreten möchten",
-  "95173a85d88566f5": [
+  "5c7117b64c65453e": [
     "Gemeldet: ",
     {
       "i": 1,
@@ -12023,7 +12023,7 @@
       "i": 2,
       "v": "v"
     },
-    ", Master Code ",
+    ", Master App ",
     {
       "i": 3,
       "v": "v"
@@ -12056,14 +12056,14 @@
   "cc1b93a186ef9ecd": "Programmdatei wird geprüft",
   "3d8d39f959fa89d0": "Installation wird aktiviert",
   "3b60fb128c3c1e17": "Relay-Client installieren?",
-  "fe3eb5d9751ff8ab": "Master Code bereitet diese Umgebung für den sicheren Zugriff über T3 Connect vor.",
-  "3f0c2d1b84d12f82": "Master Code braucht den Relay-Client, um diese Umgebung über T3 Connect verfügbar zu machen.",
+  "ce72e3fb4f8c0a80": "Master App bereitet diese Umgebung für den sicheren Zugriff über T3 Connect vor.",
+  "f25ea6d257de3380": "Master App braucht den Relay-Client, um diese Umgebung über T3 Connect verfügbar zu machen.",
   "6ea64dac7a097177": [["step"], " von ", ["total"]],
   "8ad71d41ce8a808e": "Installationsfortschritt des Relay-Clients",
-  "14c3f536600fea07": "Lass Master Code geöffnet, während der Relay-Client installiert wird.",
+  "d15d9f6786a64318": "Lass Master App geöffnet, während der Relay-Client installiert wird.",
   "0932e0330e2f409d": "Verwalteter Relay-Client",
-  "89d6f5ffb60a9d00": [
-    "Master Code lädt Version",
+  "9b4fcdb9444e8600": [
+    "Master App lädt Version",
     " ",
     {
       "i": 1,
@@ -12115,7 +12115,7 @@
   "be40f211fbbc30c2": "SSH-Verifizierungsabfrage fehlgeschlagen.",
   "525b4957642458df": "Diese SSH-Verifizierungsabfrage ist abgelaufen. Versuche erneut, dich zu verbinden.",
   "f76ea65218a25f9f": "SSH-Verifizierung erforderlich",
-  "64da9e53a9035dc2": [
+  "43ffbbe932254c92": [
     "Gib das Passwort oder den Verifizierungscode ein, den",
     " ",
     {
@@ -12126,7 +12126,7 @@
         "v": "v"
       }
     },
-    " verlangt. Master Code gibt deine Antwort an den lokalen SSH-Prozess weiter und hält sie im Arbeitsspeicher, um sie für diesen Host wiederzuverwenden. Master Code schreibt sie nicht auf die Festplatte."
+    " verlangt. Master App gibt deine Antwort an den lokalen SSH-Prozess weiter und hält sie im Arbeitsspeicher, um sie für diesen Host wiederzuverwenden. Master App schreibt sie nicht auf die Festplatte."
   ],
   "1c26f62937f27d39": "SSH-Schlüssel können ein Passwort ersetzen, aber dein Server kann trotzdem einen Verifizierungscode verlangen.",
   "542ef10ed251b050": "Zeitüberschreitung beim Faltbefehl.",
@@ -13063,7 +13063,7 @@
     " diese Adresse. Jede App braucht trotzdem deine Genehmigung."
   ],
   "0433d09e488ada99": ["Verbinde dich zuerst mit ", ["environment"], "."],
-  "6267970ba4589478": ["Master Code auf ", ["environment"], " aktualisieren"],
+  "2b8794ebeb460842": ["Master App auf ", ["environment"], " aktualisieren"],
   "77270e69fabec88c": [
     "Dieses Gerät braucht die Berechtigung „Relay anzeigen“ auf ",
     ["environment"],
@@ -13109,8 +13109,8 @@
   "9ec433045537acfc": "Erneut prüfen",
   "88f60e3d23ebcdd8": "T3 Connect wird geprüft…",
   "5492129175e04f8d": "Dein T3-Connect-Konto hat keine Tunnel mehr.",
-  "e7628ccb40ec0da3": [
-    "Starte Master Code auf ",
+  "0acccba11610a8c9": [
+    "Starte Master App auf ",
     {
       "i": 1,
       "v": "v"
@@ -13204,7 +13204,7 @@
   "4c55f95d7bf70897": "Einstellungen konnten nicht gelesen werden",
   "a88b5d1676f9a308": "Verbindung wird noch hergestellt",
   "a57764994115b134": "Deine gespeicherten Einstellungen konnten nicht geladen werden.",
-  "6eba9665d30cc661": "Master Code konnte diesen Arbeitsbereich nicht bestätigen.",
+  "e7ae53fd897a83a4": "Master App konnte diesen Arbeitsbereich nicht bestätigen.",
   "cc423ba542c74378": "Neu laden",
   "148cf2b3cf1dc68a": "Die Zwischenablage-API ist beim Kopieren des Anmeldecodes nicht verfügbar.",
   "462408c0af7ee994": "Der Anmeldecode konnte nicht in die Zwischenablage kopiert werden.",
@@ -13362,7 +13362,7 @@
   ],
   "7f07dbeb56cf7789": ["Projekte konnten nicht erneut geprüft werden. ", ["error"]],
   "37594e7aadec2c39": "Smartphone",
-  "dc91036567ebe261": "T3-Code-App für iPhone und Android",
+  "305d933ff9067b13": "Master-App-App für iPhone und Android",
   "d555ef79e7e50037": "T3 Connect prüfen",
   "13cf23e550bff7c3": "T3 Connect ist aktiv, aber die App kann diesen Computer nicht erreichen.",
   "2a87380f9cfca8b4": "Angemeldet. Gib diesen Computer frei, damit die App ihn erreichen kann.",
@@ -13418,8 +13418,8 @@
   ],
   "e91952ce5869d80c": "jetzt",
   "216ab7514aea1d61": "Ohne Agenten starten",
-  "cd4432abe7f04e14": [
-    "Master Code erfasst pseudonyme Produktnutzungsdaten, um die App zu verbessern. Wie du widersprichst, steht in der",
+  "6c3309985f721aa2": [
+    "Master App erfasst pseudonyme Produktnutzungsdaten, um die App zu verbessern. Wie du widersprichst, steht in der",
     " ",
     {
       "t": "a",
@@ -13450,8 +13450,8 @@
   "41c978af6006ea19": "Weitere Agenten in der ACP Registry",
   "2e2db5059c528f47": "Durchsuchen",
   "53d6f3510e1d2505": "Bring deine Projekte mit",
-  "e87d589d3a08a2e2": [
-    "Master Code kann deinen ",
+  "4153aa7605a320d0": [
+    "Master App kann deinen ",
     {
       "i": 1,
       "v": "v"
@@ -13476,7 +13476,7 @@
     },
     "-Verlauf"
   ],
-  "f0638df69b93c076": "Master Code auf dem Smartphone nutzen",
+  "bbcae819f8bee637": "Master App auf dem Smartphone nutzen",
   "37c66042ce1906da": "Scanne mit deinem Smartphone, um die App zu holen.",
   "1b4364ef89b07f35": "T3 Connect konnte nicht geprüft werden.",
   "7b10d40dd15938e5": "Dein Smartphone kann diesen Computer erreichen. Melde dich in der App mit demselben Konto an.",
@@ -13580,7 +13580,7 @@
   ],
   "ea8745cfdf25286d": "Cookies löschen",
   "2f7b5572591cd41e": "Cache leeren",
-  "e279137f160636f2": "Die Vorschau ist nur in der T3-Code-Desktop-App verfügbar.",
+  "a2708843f511fc96": "Die Vorschau ist nur in der Master-App-Desktop-App verfügbar.",
   "4c3c081c81a78125": "Kopple diesen Client erneut mit Vorschauzugriff, um Browservorschauen zu steuern.",
   "62b5ae473fdf126c": [["url"], " aus dem Verlauf entfernen"],
   "88520f583bd9918c": "Details ausblenden",
@@ -13649,7 +13649,7 @@
   "b0a1af4e89b4e8f3": "Das ausgewählte Element konnte nicht erfasst werden",
   "41ac21fdaa637d6d": "Die Anmerkung wurde ohne Screenshot behalten.",
   "9549a160004549ab": "Die Seite wurde nicht geladen. Auswählen ist erst möglich, wenn die Seite gerendert ist",
-  "234ac3f2c380cb17": "Dieser Tab ist in der T3-Code-Desktop-App geöffnet.",
+  "03d6c87b0d547eb9": "Dieser Tab ist in der Master-App-Desktop-App geöffnet.",
   "f106196e1bc1a00a": "Vorschau kann nicht ausgelagert werden",
   "0e3e43dd1a4b9723": "Schwebende Browservorschau",
   "8e68e7854bab1b9f": "Ausgelagerte Vorschau schließen",
@@ -13680,23 +13680,23 @@
   "38227f5b6b4c543f": "Diesen Prompt öffnen",
   "167cf684e9d85641": "Er öffnet sich als Entwurf. Nichts läuft, bevor du auf Senden drückst.",
   "7c0f0bd5e505a698": "Diesen Thread öffnen",
-  "b8ca6d9b360e4ed6": "Er öffnet sich in Master Code, wenn du mit dem Rechner verbunden bist, auf dem er läuft.",
+  "6d1235e1cc9d630b": "Er öffnet sich in Master App, wenn du mit dem Rechner verbunden bist, auf dem er läuft.",
   "cbc73ea0c2e9b6cb": "Öffnet einen deiner Threads.",
   "368639f5fb5b6e49": ["Pull Request ", ["pullRequest"]],
   "b70691c3397cbb6f": ["Repository ", ["repository"]],
   "cd186c9e57ca07aa": ["Modell ", ["model"]],
-  "4acfb5e7fa9d2308": [
+  "9a9a1236ad6f7cd5": [
     [
       "count",
       "plural",
       {
         "one": [
-          "Master Code hat ",
+          "Master App hat ",
           ["count"],
           " verstecktes Zeichen entfernt. Lies den Prompt, bevor du ihn sendest."
         ],
         "other": [
-          "Master Code hat ",
+          "Master App hat ",
           ["count"],
           " versteckte Zeichen entfernt. Lies den Prompt, bevor du ihn sendest."
         ]
@@ -13707,7 +13707,7 @@
   "60abb7032bfcfda5": "In der Desktop-App öffnen",
   "74da45ffb53c3ab1": "Dieser Prompt enthielt versteckte Zeichen und ist möglicherweise bösartig",
   "2053d7c11214c657": "Hier fortfahren",
-  "78ae59a9dcee06ea": "Master Code holen",
+  "e5d9c370385a0205": "Master App holen",
   "d2e48075c05360e5": "Meine Auswahl merken",
   "f3498c9e655a4498": [
     "Der Link verlangte ",
@@ -13722,7 +13722,7 @@
     " hier nicht anbietet, daher wird dessen Standardmodell verwendet."
   ],
   "4b20f4873b1cf837": "Keiner deiner Rechner kann gerade einen Thread ohne Projekt starten.",
-  "4fe3a878d4e4c5e6": "Dieser Rechner kann nicht über einen Link klonen. Aktualisiere Master Code darauf oder klone das Repository über die Befehlspalette.",
+  "391d41851777467d": "Dieser Rechner kann nicht über einen Link klonen. Aktualisiere Master App darauf oder klone das Repository über die Befehlspalette.",
   "d15324f768b3e25e": "Das Klonen wurde gestartet, aber das Projekt ist nicht erschienen.",
   "59be9c259fa76f57": [["repository"], " wird geklont"],
   "1fe57bd1a1dcff23": "Öffne diesen Link erneut, wenn das Klonen abgeschlossen ist.",
@@ -15337,7 +15337,7 @@
   "a29603c0eaad2794": "Pull Requests durchsuchen oder label:bug",
   "15ee8bc75c1646fe": "Wähle zuerst einen Pull Request",
   "73b5306b70c02abc": "Pull Requests werden geladen…",
-  "531da191dbad5a3d": "Aktualisiere deine T3-Code-Server, um Pull Requests zu durchsuchen.",
+  "79bbfaa5942a9083": "Aktualisiere deine Master-App-Server, um Pull Requests zu durchsuchen.",
   "afacf4f25b6a2a2a": [["error"], " Die zuletzt geladenen Pull Requests werden angezeigt."],
   "0dbb6316a2cd3f42": "Pull Requests werden aktualisiert",
   "46980a32845968e2": "Weitere werden geladen",
@@ -16112,8 +16112,8 @@
   "cd5e05a529847cb4": "Systemeinstellungen konnten nicht geöffnet werden. Versuche „Erlauben“ erneut.",
   "47fc369e9a4a7dd4": "Festplattenvollzugriff",
   "a7d90441942c4c42": ["Cookies von ", ["browser"], " für diesen Import lesen."],
-  "e22c79e6a8c3fc41": "Der Zugriff ist weiterhin erforderlich. Beende Master Code und öffne es erneut, falls du ihn gerade erlaubt hast, und wiederhole dann den Import.",
-  "26ca5e08d095cd6f": "Falls der Zugriff nach dem Erlauben nicht übernommen wird, beende Master Code, öffne es erneut und wiederhole dann den Import.",
+  "5f42a6e52ea6fbcd": "Der Zugriff ist weiterhin erforderlich. Beende Master App und öffne es erneut, falls du ihn gerade erlaubt hast, und wiederhole dann den Import.",
+  "7942ea80ee9bb25d": "Falls der Zugriff nach dem Erlauben nicht übernommen wird, beende Master App, öffne es erneut und wiederhole dann den Import.",
   "e4955b221bd7c8ed": "Du hast das Profillimit erreicht. Wähle ein vorhandenes Profil für den Import.",
   "85ad4f28189b521f": "Von",
   "d61bde17529b8cf1": "Nach",
@@ -16189,21 +16189,21 @@
     " ist geöffnet, daher können seine Cookies noch nicht gelesen werden. Beende es und fahre dann fort."
   ],
   "33e46d95a6e43975": "Ich habe es beendet",
-  "f9b65fc430c4feff": [
-    "Master Code die Cookies von ",
+  "494b03bdd0e76466": [
+    "Master App die Cookies von ",
     {
       "i": 1,
       "v": "v"
     },
     " lesen lassen"
   ],
-  "5b68bd3120f8640b": [
+  "f11adaa39102413a": [
     "Um Cookies aus ",
     {
       "i": 1,
       "v": "v"
     },
-    " zu importieren, braucht Master Code Festplattenvollzugriff. Aktiviere ihn in den Systemeinstellungen und kehre dann zurück, um den Import abzuschließen. Nach dem Import kannst du ihn wieder entziehen."
+    " zu importieren, braucht Master App Festplattenvollzugriff. Aktiviere ihn in den Systemeinstellungen und kehre dann zurück, um den Import abzuschließen. Nach dem Import kannst du ihn wieder entziehen."
   ],
   "defcbc970d66a405": [
     "Aus ",
@@ -16260,7 +16260,7 @@
   "23c1cb8450787fa4": "Änderungen werden vorbereitet…",
   "e5303c69b96c06dc": "Änderungen prüfen",
   "c2ab637b0bf64772": "Verbindung mit deinem Desktop…",
-  "72b12d84d2dff388": "Starte Master Code neu, um die Einrichtung des Tastenkürzels abzuschließen.",
+  "9d94e89177d4b9b6": "Starte Master App neu, um die Einrichtung des Tastenkürzels abzuschließen.",
   "85474a0da7454f91": "Verwende die Tastenkürzel-Einstellungsdatei deines Desktops. Ein eigenes --config oder NIRI_CONFIG kann ihren Ort ändern.",
   "b62fb1454a000d47": "Verwende die Tastenkürzel-Einstellungsdatei deines Desktops. Unter Omarchy verwende deine eigene Bindings-Datei, nicht die Standarddatei.",
   "1fea9b88e86bfcea": ["Sicherung: ", ["path"]],
@@ -16274,10 +16274,10 @@
   "256a718904049152": "Tastenkürzel",
   "8e69f303e7e62311": "Drücke dein Tastenkürzel. Esc bricht ab.",
   "8ab8ef3dc5c9ccbe": "Nur diese Änderungen werden gespeichert. Wir behalten eine Sicherung.",
-  "212486047922d1d3": "Erlaube Master Code, deine Desktop-Einstellungen zu lesen. Du prüfst alle Änderungen hier, bevor sie gespeichert werden.",
+  "d2dc7020962803ad": "Erlaube Master App, deine Desktop-Einstellungen zu lesen. Du prüfst alle Änderungen hier, bevor sie gespeichert werden.",
   "0f3ce8b38a3b806f": "Fehlerbehebung",
   "b472a7b2482b54bf": "Einstellungsdatei",
-  "10e9c64f7697ca08": "Master Code liest auch alle Dateien, die diese Datei einbindet.",
+  "ca46cc7f81a136bb": "Master App liest auch alle Dateien, die diese Datei einbindet.",
   "527020f2ae8b43af": [
     "Verknüpft mit ",
     {
@@ -16290,8 +16290,8 @@
   "e1fcc4b74faaae02": "Tastenkürzel entfernen…",
   "efa55bbb1d3aa45e": "Änderungen prüfen",
   "3e02b74615e20d82": "Manuelle Einrichtung",
-  "eb8126b1403410d5": [
-    "Deaktiviere die Aufnahme in Master Code, um sie zu beenden. Entferne das Tastenkürzel aus ",
+  "9db3fb4e3ed1b9ac": [
+    "Deaktiviere die Aufnahme in Master App, um sie zu beenden. Entferne das Tastenkürzel aus ",
     {
       "i": 1,
       "v": "v"
@@ -16307,7 +16307,7 @@
   "647aa17e2ff223b1": "Verbindung entfernen",
   "182883a609f139c2": "Mit ChatGPT fortfahren",
   "6b9b6ebc5d641bc1": "Dein ChatGPT-Abo ist verbunden",
-  "a59c8002fae93c8c": "Berechtigte Nutzung in Master Code läuft über dein ChatGPT-Abo. Verwalte deine geteilte Nutzung und Guthabeneinstellungen in ChatGPT.",
+  "d1763edca91253ef": "Berechtigte Nutzung in Master App läuft über dein ChatGPT-Abo. Verwalte deine geteilte Nutzung und Guthabeneinstellungen in ChatGPT.",
   "9fab133b45263f32": [
     {
       "i": 1,
@@ -16321,10 +16321,10 @@
   ],
   "4766b49435f3928a": "Sign in to another Claude account. Claude (auto) runs every thread on one account and moves them all to the next account when it hits a usage limit.",
   "564c1e888336c98c": "Add Claude account",
-  "bf74f9f9c278de10": [
+  "b03dd59697464109": [
     "Each account gets its own folder (",
     ["home"],
-    ") and sign-in. Chat history, settings, skills and plugins are shared with ~/.claude. Master Code reads its usage to skip accounts at their limit."
+    ") and sign-in. Chat history, settings, skills and plugins are shared with ~/.claude. Master App reads its usage to skip accounts at their limit."
   ],
   "518173459abbb666": "Claude account",
   "96e0b0d8c9ffbc58": "Anmeldung wird vorbereitet.",
@@ -16336,12 +16336,12 @@
   "e2965944edd98775": "t3 konnte nicht installiert werden",
   "53d25c6a8148e181": "t3 konnte nicht entfernt werden",
   "c5e4d388ae5d901d": "t3 konnte nicht zu PATH hinzugefügt werden",
-  "1bd19f51d81a0fcb": [
+  "05ef6eabd7a442ea": [
     "Ein anderes t3 unter ",
     ["path"],
-    " wird in einem neuen Terminal zuerst ausgeführt. Entferne es, um das von Master Code zu verwenden."
+    " wird in einem neuen Terminal zuerst ausgeführt. Entferne es, um das von Master App zu verwenden."
   ],
-  "4b2037ec91b8780e": "Die CLI von Master Code als `t3` in jedem Terminal ausführen.",
+  "4246ad31341dea91": "Die CLI von Master App als `t3` in jedem Terminal ausführen.",
   "497204e7b2dfae2d": [
     "Installiert unter ",
     ["path"],
@@ -16452,10 +16452,10 @@
   "73e395d4cb08ad28": "Codex wird installiert.",
   "2d911c334e9f2a0d": "Codex wird geprüft.",
   "cbbe7293960a5d6f": ["Verwendet dein installiertes Codex · v", ["version"], "."],
-  "733b9359b570b92d": ["Verwaltet von Master Code · v", ["version"], "."],
+  "0c6a79ea72cf2a43": ["Verwaltet von Master App · v", ["version"], "."],
   "ce84e0c74d921247": "Verwendet dein installiertes Codex.",
-  "d065d13459eb23db": "Verwaltet von Master Code.",
-  "f36b7102cbaa91f1": "Master Code lädt Codex für dich herunter und verwaltet es.",
+  "490b76068ac6f2ff": "Verwaltet von Master App.",
+  "881e2e3ab5f82ed4": "Master App lädt Codex für dich herunter und verwaltet es.",
   "66f98835467ce801": "Anmeldung wird abgeschlossen...",
   "222f13f4adfb81ed": ["Fahre bei OpenAI als ", ["email"], " fort."],
   "ba40572040ee5f0f": "Schließe die Anmeldung in deinem Browser ab.",
@@ -16476,7 +16476,7 @@
   "06356117a40f80ea": "Konto neu verbinden",
   "564d9e9e3de4ea8d": "Der Einrichtungsstatus von Codex konnte nicht gelesen werden. Verbinde dich neu und versuche es erneut.",
   "9a12ec418f919ea5": "Programmpfad",
-  "eab69c7d6bc46bb9": "Von Master Code ausgewählt.",
+  "4c8ef0019f6424bf": "Von Master App ausgewählt.",
   "5154ad8f04662671": "Codex-Programmpfad",
   "3dade534f028d632": "Laufzeitpfad konnte nicht gelesen werden",
   "9fe8ab688d5a67b8": "CODEX_HOME-Pfad",
@@ -16498,7 +16498,7 @@
     },
     "."
   ],
-  "998465ac31e736ae": "Wenn die Anmeldung nicht zu Master Code zurückkehrt, füge die URL der letzten localhost-Seite ein.",
+  "7719c35f73e5e111": "Wenn die Anmeldung nicht zu Master App zurückkehrt, füge die URL der letzten localhost-Seite ein.",
   "90f46dbf8782cfde": "Verbinden",
   "2c2103f711ffceb5": "Anmeldung im Browser versuchen",
   "f2400365e53495c3": "Andere Verbindungswege",
@@ -16642,7 +16642,7 @@
   "4b3ae2362abf9fda": "WSL-Backend",
   "40054beb65cb31c5": "(Standard)",
   "d239ed7c6e542da6": "Nur WSL",
-  "6c2e62eb7ae4bd64": "Nur das WSL-Backend ausführen. Master Code startet neu, wenn sich dies ändert.",
+  "c273ff7603567cfc": "Nur das WSL-Backend ausführen. Master App startet neu, wenn sich dies ändert.",
   "ba3bf51fa2a6ae22": "Nur WSL ausführen",
   "6a8d63ab52d247dd": "Tailscale Serve verwenden, um dieses Backend über eine MagicDNS-HTTPS-URL freizugeben.",
   "98d6a6eacdf5ff2b": "Tailscale HTTPS aktivieren",
@@ -16671,8 +16671,8 @@
   "a353886ba6693ab7": "Autorisierte Clients",
   "320abbac2c297ca3": "Netzwerkzugriff aktivieren?",
   "e3f8e8aa11137a18": "Netzwerkzugriff deaktivieren?",
-  "b60ec8193c546c44": "Lass deine anderen Geräte sich über das Netzwerk mit Master Code verbinden. Kopple Geräte, um ihnen Zugriff zu geben. Master Code wird neu gestartet.",
-  "1d32623eab3a5e7c": "Über dein lokales Netzwerk verbundene Geräte werden getrennt. Bestehende Tunnel wie T3 Connect oder Tailscale HTTPS funktionieren weiter. Master Code wird neu gestartet.",
+  "b74e411699d7d444": "Lass deine anderen Geräte sich über das Netzwerk mit Master App verbinden. Kopple Geräte, um ihnen Zugriff zu geben. Master App wird neu gestartet.",
+  "0dcc4be7d66bf9f6": "Über dein lokales Netzwerk verbundene Geräte werden getrennt. Bestehende Tunnel wie T3 Connect oder Tailscale HTTPS funktionieren weiter. Master App wird neu gestartet.",
   "cbe80eca0e698d0a": "Neu starten und aktivieren",
   "2628614d596fcd69": "Neu starten und deaktivieren",
   "a2d5eb6f5a1d67ea": "WSL deaktivieren und zu Windows zurückwechseln?",
@@ -16681,12 +16681,12 @@
   "25514bc3306419ab": "WSL-Backend starten",
   "05274816cd0b8669": "Nur das WSL-Backend ausführen?",
   "c3e67c8230a47a12": "Windows-Backend wieder aktivieren?",
-  "b77059f72a358597": "Master Code startet mit dem Windows-Backend neu. Threads und Projekte, die in WSL geöffnet wurden, bleiben sicher in der Distribution und sind wieder verfügbar, wenn du WSL erneut aktivierst.",
-  "9abc7695fd213dc8": "Das WSL-Backend wird gestoppt. Threads und Projekte, die in WSL geöffnet wurden, bleiben sicher in der Distribution, sind in Master Code aber nicht verfügbar, bis du WSL erneut aktivierst.",
-  "09ffffb0f2a3f68f": "Master Code startet das WSL-Backend mit der neuen Distribution neu. Sitzungen, die noch in der aktuellen Distribution laufen, werden unterbrochen.",
+  "771aff08a529392b": "Master App startet mit dem Windows-Backend neu. Threads und Projekte, die in WSL geöffnet wurden, bleiben sicher in der Distribution und sind wieder verfügbar, wenn du WSL erneut aktivierst.",
+  "c43414e6c76ee772": "Das WSL-Backend wird gestoppt. Threads und Projekte, die in WSL geöffnet wurden, bleiben sicher in der Distribution, sind in Master App aber nicht verfügbar, bis du WSL erneut aktivierst.",
+  "40d152ad89519e4f": "Master App startet das WSL-Backend mit der neuen Distribution neu. Sitzungen, die noch in der aktuellen Distribution laufen, werden unterbrochen.",
   "bf5ef5a44a36a059": "Das WSL-Backend neben dem Windows-Backend ausführen oder das Windows-Backend stoppen und nur WSL verwenden? Du kannst das später in den Einstellungen ändern.",
-  "2a4288d26e5385fa": "Master Code startet neu und startet nur das WSL-Backend. Deine Projekte auf der Windows-Seite sind nicht zugänglich, bis du dies wieder ausschaltest.",
-  "cdea00100c75fb33": "Master Code startet neu und bringt das Windows-Backend neben WSL wieder hoch.",
+  "7fb8311400e1c10e": "Master App startet neu und startet nur das WSL-Backend. Deine Projekte auf der Windows-Seite sind nicht zugänglich, bis du dies wieder ausschaltest.",
+  "8763516a74a9091d": "Master App startet neu und bringt das Windows-Backend neben WSL wieder hoch.",
   "033c5775e5fb5b00": "Nur WSL verwenden",
   "c920939b5c6dd8af": "Beide Backends ausführen",
   "81c78109f4ae0e38": "Zu Windows wechseln",
@@ -16716,10 +16716,10 @@
   "5efa21c55ba2ac54": "Diese Verbindung kann Zugriffslinks erstellen, aber keine autorisierten Clients anzeigen.",
   "40335d08877bc746": "Wird angewendet…",
   "84fc63fcbcce915e": "Tailscale HTTPS deaktivieren?",
-  "dd4c0c9eefd41301": "Master Code startet das lokale Backend ohne Tailscale Serve neu.",
+  "535a1263a94c8aa2": "Master App startet das lokale Backend ohne Tailscale Serve neu.",
   "336b538d6e55ed78": "Wird neu gestartet…",
   "cd7ad8d91a063d09": "Tailscale HTTPS einrichten?",
-  "4ae58e4fc857e9df": "Master Code startet das lokale Backend mit aktiviertem Tailscale Serve neu und bittet Tailscale, HTTPS-Verkehr an dieses Backend weiterzuleiten.",
+  "a184ea9db9aec4d1": "Master App startet das lokale Backend mit aktiviertem Tailscale Serve neu und bittet Tailscale, HTTPS-Verkehr an dieses Backend weiterzuleiten.",
   "2a0148ea9068a814": "HTTPS-Port",
   "7f4f2ba57d3d1c76": "Gib einen Port von 1 bis 65535 ein.",
   "82af9c66caf2f40c": "HTTPS-Endpunkt",
@@ -16753,13 +16753,13 @@
   "60edca873aeab5aa": "Diese Datenbanken belegen noch Speicher, der durch die Verlaufsbereinigung frei wurde. Führe den Befehl auf jedem Rechner aus, um ihn zurückzugewinnen. Dabei wird der Hintergrunddienst neu gestartet. Beende zuerst die Desktop-App, falls sie die Umgebung hostet.",
   "63e94f9165c2d8be": [["amount"], " auf ", ["environment"]],
   "5e566004b35a229c": [["amount"], " auf ", ["environment"], " wird zurückgewonnen"],
-  "3eae0056eeb3fc68": [
-    "Master Code wird dort neu gestartet und ist in etwa ",
+  "8a8d4e7d369eacf8": [
+    "Master App wird dort neu gestartet und ist in etwa ",
     ["minutes"],
     " Min. wieder da."
   ],
   "891e6a0042a5823d": ["Speicher auf ", ["environment"], " konnte nicht zurückgewonnen werden"],
-  "be48c9d8f96e942b": ["Startet Master Code dort neu. Es ist etwa ", ["minutes"], " Min. offline."],
+  "29a731f006300815": ["Startet Master App dort neu. Es ist etwa ", ["minutes"], " Min. offline."],
   "127d03b4d22e1c7e": ["Der letzte Versuch ist fehlgeschlagen: ", ["reason"]],
   "2b083cdcf213ce2f": "Zurückgewinnen",
   "32441d85d8403ba4": "Befehl kopieren",
@@ -16775,8 +16775,8 @@
     },
     " zurückgewinnen?"
   ],
-  "3c73b0c02f49144d": [
-    "Master Code auf ",
+  "fd93995620745502": [
+    "Master App auf ",
     {
       "i": 1,
       "v": "v"
@@ -17388,9 +17388,9 @@
   "82af8a0e0d14fc69": "Benutzerdefinierte Such-URL",
   "31d7676b713825e4": "Setze %s an die Stelle der Suchbegriffe.",
   "a34a786b38317a5a": "Gib eine http- oder https-URL mit %s ein. Bis dahin wird DuckDuckGo verwendet.",
-  "ae0ca1058efaa35c": "Ein Klick auf einen Pull-Request-Link öffnet ihn in Master Code. Schalte das aus, um Pull-Request-Links wie andere Links bei deinem Git-Host zu öffnen.",
-  "fdad86b52f193917": "Pull Requests in Master Code öffnen auf Standard zurücksetzen",
-  "17b50574c965ab04": "Pull Requests in Master Code öffnen",
+  "8125110ea9bfa353": "Ein Klick auf einen Pull-Request-Link öffnet ihn in Master App. Schalte das aus, um Pull-Request-Links wie andere Links bei deinem Git-Host zu öffnen.",
+  "7b64c6b0a74e9e7d": "Pull Requests in Master App öffnen auf Standard zurücksetzen",
+  "15ee3ad894d6e8ed": "Pull Requests in Master App öffnen",
   "62017ef7b25bf4cd": "Geräteeinstellungen nicht in allen Umgebungen gespeichert",
   "1fa14cc049b3d8bc": [["environments"], " konnte nicht aktualisiert werden."],
   "b54d5742ca89d371": "Aktualisieren",
@@ -17612,7 +17612,7 @@
   "0d1271defa812dae": "keybindings.json öffnen",
   "ba861fd9cbf4595e": "Verbinde eine Umgebung, um Tastenkürzel zu ändern.",
   "d2579ef5c9a5da83": "Diese Verbindung kann Tastenkürzel anzeigen, aber nicht ändern.",
-  "445cfb82d1e028c4": "Master Code erkennt diese Bedingung noch nicht. Sie kann trotzdem gespeichert werden, greift aber möglicherweise nicht, sofern die Laufzeit sie nicht bereitstellt.",
+  "2e53b2e893939af5": "Master App erkennt diese Bedingung noch nicht. Sie kann trotzdem gespeichert werden, greift aber möglicherweise nicht, sofern die Laufzeit sie nicht bereitstellt.",
   "be1f3ea0fa490562": "Wenn beide Bedingungen zutreffen können, gewinnt die zuletzt passende Zuweisung.",
   "bc73d7a0c9ccc021": "Korrigiere den Ausdruck oben, um visuell weiterzubearbeiten.",
   "7189314b73d9fe61": "Nicht zugewiesen",
@@ -17624,8 +17624,8 @@
   "67b629d0f2dcabdb": "Wenn ich darum bitte",
   "7649181bd2173f19": "Automatisch",
   "a0027242afc82925": "Agenten senden kein Feedback an das T3-Team.",
-  "7c6413dd34625769": "Wenn du darum bittest, zeigen Agenten dir einen kurzen Bericht über Master Code und senden ihn mit deiner Zustimmung an das T3-Team.",
-  "ab531149dccf73a0": "Agenten melden auch selbstständig Probleme mit Master Code, auf die sie stoßen, etwa ein fehlgeschlagenes T3-Tool.",
+  "2c0f289b05055eba": "Wenn du darum bittest, zeigen Agenten dir einen kurzen Bericht über Master App und senden ihn mit deiner Zustimmung an das T3-Team.",
+  "9596008aad780927": "Agenten melden auch selbstständig Probleme mit Master App, auf die sie stoßen, etwa ein fehlgeschlagenes T3-Tool.",
   "9d32746c0e493ffb": "Beta",
   "305873990baf4738": "Threads in der Seitenleiste in Projektordnern gruppieren. Angeheftete Threads bleiben oben, Zurückgestellte und Erledigte bleiben unter den Ordnern.",
   "ccc1e5c173b087a2": "Schlichte Seitenleiste (nach Projekt gruppieren)",
@@ -17642,7 +17642,7 @@
   "bb45f1f3e73b1a88": "Gemischt",
   "1fdf38562bbcf86e": "Nach einer Claude- oder Codex-Runde eine vorhergesagte nächste Nachricht im leeren Eingabefeld anzeigen. Tab übernimmt sie. Jede ist eine zusätzliche gecachte Anfrage in deinem Tarif. Erfordert Codex 0.165+. Claude-Threads werden nach einem Neustart aktualisiert.",
   "ab8c13ed56c1c28b": "Nächsten Prompt vorschlagen",
-  "00aad7bd647822d3": "Agenten erreichen HTTP-MCP-Server über Master Code, das sie anmeldet und die Anmeldung aus der Konfiguration des Agenten heraushält. Anderswo angemeldete Server werden hier neu angemeldet. Offene Threads wechseln, sobald ihr Agent neu startet.",
+  "8360c19735677ba6": "Agenten erreichen HTTP-MCP-Server über Master App, das sie anmeldet und die Anmeldung aus der Konfiguration des Agenten heraushält. Anderswo angemeldete Server werden hier neu angemeldet. Offene Threads wechseln, sobald ihr Agent neu startet.",
   "889c35cc22f62748": "MCP-Gateway",
   "a9a30551ce8c448f": "Simlock-Geräte-Hosts",
   "852caba091be79ab": "Auf einem Mac neue Worktrees aus einem im T3-Home-Ordner zwischengespeicherten Checkout klonen, statt jede Datei zu schreiben. Verwendet den normalen Git-Checkout, wenn das nicht geht. Beim Ausschalten wird der Cache gelöscht.",
@@ -17669,7 +17669,7 @@
     },
     ". Solange es aus ist, startet nichts Neues über eine Verknüpfung; laufende Aufgaben werden beendet."
   ],
-  "2494b5e0a699b8a8": [
+  "d8f786e8a6a642f9": [
     "Lass den Gerätebereich Simulatoren und Emulatoren aus deinem eigenen",
     " ",
     {
@@ -17685,7 +17685,7 @@
       "i": 2,
       "c": "Geräte"
     },
-    ". Eine Alpha-Version, die sich ändern oder kaputtgehen kann. Master Code installiert Simlock nie."
+    ". Eine Alpha-Version, die sich ändern oder kaputtgehen kann. Master App installiert Simlock nie."
   ],
   "3836976622328d61": "Was Agenten von hier dort tun dürfen",
   "b20c269e7ad96f42": "Ein Agent bekommt dort nie mehr Zugriff als sein eigener Modus hier. Unterhalb von Vollzugriff kann er nur Threads ändern, die diese Verknüpfung gestartet hat, nicht die eigenen Threads, Projekte oder Einstellungen dieses Rechners.",
@@ -17772,7 +17772,7 @@
   "03860d65c4052ab5": "Es wird geprüft, welche Rechner bereits verknüpft sind…",
   "6ae265d3fb660da8": "Verknüpfte Umgebungen konnten nicht geladen werden",
   "0b6c86f601844b68": "Keine verknüpften Umgebungen",
-  "abf37c1b001e168e": "Verknüpfe einen anderen Rechner mit Master Code, etwa einen VPS, damit Agenten hier dort Threads starten und steuern können.",
+  "5e1af0c6786d38d8": "Verknüpfe einen anderen Rechner mit Master App, etwa einen VPS, damit Agenten hier dort Threads starten und steuern können.",
   "193ef0f7d070bed2": [["via"], " konnte keinen Kopplungscode von ", ["target"], " abrufen"],
   "bd3cdefd7c725f7f": "Gib stattdessen die Adresse und einen Kopplungscode von dort ein.",
   "0e731b3862330fb5": "Umgebung konnte nicht verknüpft werden",
@@ -17802,8 +17802,8 @@
     " endet ebenfalls, wenn es antwortet."
   ],
   "0c2beb684fd0c722": [["label"], " hat nicht geantwortet"],
-  "eb386c06a8c6e3fc": [
-    "Widerrufe „Master Code · …“ unter „Freigabe & Zugriff“ auf ",
+  "44ed29459d1cde29": [
+    "Widerrufe „Master App · …“ unter „Freigabe & Zugriff“ auf ",
     ["label"],
     ", um die Sitzung auch dort zu beenden."
   ],
@@ -17823,25 +17823,25 @@
   "0437f14dc850d81d": ["Lastpräferenz für ", ["environment"]],
   "a49a651079f9664d": "Neue Threads in gemeinsamen Projekten starten auf dem Rechner mit der meisten freien CPU und dem meisten freien Speicher, gewichtet nach der Präferenz jedes Rechners.",
   "eee9cceb562f819c": "Diese Einstellung konnte nicht geändert werden.",
-  "8271731e3521ae14": "Agenten auf diesem Computer ausführen. Ausschalten, um Master Code nur mit Remote-Umgebungen zu nutzen.",
+  "2e1c6e83e2430847": "Agenten auf diesem Computer ausführen. Ausschalten, um Master App nur mit Remote-Umgebungen zu nutzen.",
   "6dae9abc78e31699": "Ausgeschaltet. Agenten laufen nur in Remote-Umgebungen.",
   "c876a52d35e9bda6": "Lokale Umgebung",
   "98f22d2462790e6b": "Lokale Umgebung ausschalten?",
   "b0923967c1b81c03": "Lokale Umgebung einschalten?",
-  "9c7860893c998635": "Master Code startet neu, ohne einen Server auf diesem Computer auszuführen. Hier laufende Agenten und Terminals werden beendet, und andere Geräte können sich nicht mehr mit diesem Computer verbinden. Deine Projekte, dein Verlauf und deine Remote-Umgebungen sind nicht betroffen.",
-  "9194931e5a664395": "Master Code startet neu und führt wieder einen Server auf diesem Computer aus.",
+  "0402360249697fe1": "Master App startet neu, ohne einen Server auf diesem Computer auszuführen. Hier laufende Agenten und Terminals werden beendet, und andere Geräte können sich nicht mehr mit diesem Computer verbinden. Deine Projekte, dein Verlauf und deine Remote-Umgebungen sind nicht betroffen.",
+  "a76440671ac1abe8": "Master App startet neu und führt wieder einen Server auf diesem Computer aus.",
   "ad4c0dc7cb149010": "Neu starten und ausschalten",
   "6cf55bab5d92fa90": "Neu starten und einschalten",
   "46d479d1b152442f": [["server"], " gespeichert"],
   "d4a54e392cc7b9aa": [["server"], " hinzugefügt"],
   "f59c4eab59b5c8dd": "MCP-Server hinzufügen",
   "d3262164682ff1f5": [["server"], " bearbeiten"],
-  "0b04de4468a7cef9": [["server"], " zu Master Code hinzufügen"],
-  "28ac50f87a7b7700": "Wie Master Code ihn erreicht",
+  "b7fc262d543b3a1b": [["server"], " zu Master App hinzufügen"],
+  "620bbbbeb8ba9e12": "Wie Master App ihn erreicht",
   "b9c4c7d3dfe7987e": "Client-Registrierung",
   "e97d4e7821636f8b": "Gespeichert. Tippe, um ihn zu ersetzen.",
   "29dd981bf838aad1": "Nur falls der Client eines hat",
-  "930ec1a461ccaa02": ["Diese Einstellungen übernimmt Master Code nicht: ", ["settings"], "."],
+  "f4e17dd753a07bfb": ["Diese Einstellungen übernimmt Master App nicht: ", ["settings"], "."],
   "be21b2f58d2e4c60": "Header-Name",
   "1894118c5ac15892": "Variablenname",
   "3bcdb4aa83c99ebf": "Wert",
@@ -17849,7 +17849,7 @@
   "9d81377ebcc1ad8c": ["Wert von ", ["name"]],
   "305dbd9eab931373": "Header entfernen",
   "a8f1086a51ee475d": "Variable entfernen",
-  "33dcd4a86c857172": "Jeder Agent erhält ihn über Master Code. Die eigene Konfiguration des Agenten bleibt unverändert.",
+  "9477da9fe3b4afa3": "Jeder Agent erhält ihn über Master App. Die eigene Konfiguration des Agenten bleibt unverändert.",
   "c6441dec648218e1": "Jeder Agent in dieser Umgebung erhält ihn.",
   "dc634d8a4725cea7": "URL",
   "4b38d6d240fa28ea": "Argumente, eines pro Zeile",
@@ -17869,14 +17869,14 @@
   "8bc4b2121710b2ea": "Client-Registrierung",
   "5f35cdb6701a255d": "Automatisch",
   "503855211a14e0ae": "Manuell",
-  "f0540ddfc615331d": "Nutze einen Client, den du beim Server registriert hast, für Server wie die von Google, bei denen Master Code keinen registrieren kann.",
-  "3d7d6e168aeb9d77": "Master Code registriert selbst einen Client, wenn sich der Server per OAuth anmeldet und das erlaubt.",
+  "09e746ccb4507188": "Nutze einen Client, den du beim Server registriert hast, für Server wie die von Google, bei denen Master App keinen registrieren kann.",
+  "89a8e1e2da302f8e": "Master App registriert selbst einen Client, wenn sich der Server per OAuth anmeldet und das erlaubt.",
   "43c1f0f9ff920a00": "Client-ID",
   "c684ff9c409fc8c0": "Client-Secret",
   "2645be659a9140fb": "Aussteller, falls nicht der des Servers",
   "7cdd2d273988c65d": "Token-Endpunkt, falls nicht unter der Adresse des Ausstellers",
   "27b44316eab62b46": "Server hinzufügen",
-  "1557c9a7373859a0": "Master Code hat bereits einen Server mit diesem Namen.",
+  "0395e1652fb2e4ca": "Master App hat bereits einen Server mit diesem Namen.",
   "d5ae1220fef464ca": "Verwende Kleinbuchstaben, Ziffern, - und _, beginnend mit einem Buchstaben.",
   "b8f689eb90bde889": "Gib den Befehl ein, der den Server startet.",
   "5997d8db800cf069": "Gib die URL des Servers ein.",
@@ -17924,13 +17924,13 @@
   "111dbc8f88feacff": "Keine passenden Sprachen.",
   "003aa9115365f752": "Sortieren nach",
   "736406a96ddadcd8": "Nur heruntergeladene",
-  "c73d8355566440c8": [
+  "724e4b2715c7a262": [
     "Wir raten davon ab, mehrere ",
     {
       "i": 1,
       "v": "v"
     },
-    "-Konten in Master Code zu verwalten.",
+    "-Konten in Master App zu verwalten.",
     " ",
     {
       "t": "a",
@@ -17938,7 +17938,7 @@
       "c": "Mehr Infos"
     }
   ],
-  "42e1523442b123a8": "Systembenachrichtigungen, wenn ein Thread fertig ist, fehlschlägt oder auf Eingabe oder Genehmigung wartet. Gilt für dieses Gerät, solange Master Code geöffnet ist.",
+  "103069fe893bae0e": "Systembenachrichtigungen, wenn ein Thread fertig ist, fehlschlägt oder auf Eingabe oder Genehmigung wartet. Gilt für dieses Gerät, solange Master App geöffnet ist.",
   "8f3543ce0f2efc8f": "Benachrichtigungen erfordern einen unterstützten Browser über HTTPS oder die Desktop-App. Nur Ton ist weiterhin verfügbar.",
   "ef17f1556922239b": "Benachrichtigungen sind in diesem Browser nicht verfügbar. Nur Ton ist weiterhin verfügbar.",
   "9ee6f063bf6f5ed6": "Erlaube Benachrichtigungen in deinen Browser- oder Systemeinstellungen und wähle diese Option dann erneut. Nur Ton ist weiterhin verfügbar.",
@@ -18407,7 +18407,7 @@
   "49c842ce00271970": "Pfad zur Kiro-CLI-Binärdatei.",
   "8c50f508a32ef536": "Pfad zur Muse-Code-Binärdatei in dieser Umgebung. Melde dich auf diesem Host mit muse login an.",
   "55c5e772a15a272b": "Pfad zur OpenCode-Binärdatei.",
-  "0382ba955d415886": "Leer lassen, damit Master Code den Server bei Bedarf startet.",
+  "b24bb73dbe841021": "Leer lassen, damit Master App den Server bei Bedarf startet.",
   "85ed7d87f9d82e97": "Wird separat auf dem Host gespeichert.",
   "05100e67460b0231": "Pfad zur Binärdatei des Pi-Coding-Agenten.",
   "0cd1d572e8d4d0de": "Zusätzliche CLI-Argumente, die beim Sitzungsstart an pi --mode rpc übergeben werden.",
@@ -18455,7 +18455,7 @@
   "e466d65f3252de93": [["provider"], " konnte nicht aktualisiert werden"],
   "f3d22b20bb1626fd": "Der Update-Befehl des Anbieters konnte nicht gestartet werden.",
   "bf8dc75bfb03ff52": "Anbieterinstanz konnte nicht aktualisiert werden",
-  "4ee0a93f93dbfec2": "Diese Umgebung unterstützt diese Einstellung nicht. Aktualisiere Master Code dort.",
+  "9757f563e29a6662": "Diese Umgebung unterstützt diese Einstellung nicht. Aktualisiere Master App dort.",
   "169deb753849aaea": ["Die Anbieterinstanz ", ["provider"], " entfernen?"],
   "c7cbf68c5346e288": "Anbieterinstanz konnte nicht gelöscht werden",
   "e2b388715f77b641": "Anbieter gelöscht, aber verwaltete Dateien sind noch vorhanden",
@@ -18648,7 +18648,7 @@
   "a7ed9f047a895afc": "Codeblöcke beim Vorlesen überspringen",
   "c4bc14284dfb850e": "Vorschau",
   "327315889483ee44": "Spielt ein kurzes Beispiel mit dem ausgewählten Sprachanbieter ab.",
-  "b9dc1fd419f47a10": "Das ist Master Code. Die Antwort Ihres Agenten kann jetzt vorgelesen werden.",
+  "b83583ebfa926fc3": "Das ist Master App. Die Antwort Ihres Agenten kann jetzt vorgelesen werden.",
   "95be9183d2878d55": "Vorschau beenden",
   "92d17671e6a4dff8": "Vorschau abspielen",
   "41713934f94f2521": [
@@ -18695,7 +18695,7 @@
   "172bd168010e1783": "Kein Sprachmodell passt.",
   "15cf1e5f6faf65ee": "Keine Stimme passt.",
   "add9fe899cdbb545": "Verbinde dich mit dieser Umgebung, um sie umzubenennen.",
-  "2593c216a81554ab": "Aktualisiere Master Code in dieser Umgebung, um sie umzubenennen.",
+  "fcc40d7b7c77cbfc": "Aktualisiere Master App in dieser Umgebung, um sie umzubenennen.",
   "d9b307729a2ddeaf": "Rechnername",
   "7a5b4572ef7aeae7": "Umgebung umbenennen",
   "5316e9d9a5da0eb9": [["value"], " s"],
@@ -18927,7 +18927,7 @@
   "62af7bbbac72b205": "T3 Connect ist aktiv. Die Erreichbarkeit wurde noch nicht geprüft.",
   "fecead165d17a845": "T3 Connect ist nicht synchron. Diese Umgebung ist nur zum Veröffentlichen der Agentenaktivität verknüpft, daher können sich andere Geräte nicht verbinden. Schalte T3 Connect ein, um das zu reparieren.",
   "96c9afd98d0a44c0": "Diese Umgebung wurde aus T3 Connect entfernt. Führe `t3 connect link` auf dem Host aus, um sie erneut zu verknüpfen.",
-  "8095993d3d6e844d": "Führe `t3 connect link` auf dem Host aus und starte Master Code dort neu.",
+  "d2a19bea2795030b": "Führe `t3 connect link` auf dem Host aus und starte Master App dort neu.",
   "6e2e0ba1e1976ebf": "Melde dich an, um Aktivität an mobile Benachrichtigungen und Live-Aktivitäten zu senden.",
   "ca17332d83eb1bd3": "Aktivität ohne T3 Connect an mobile Benachrichtigungen und Live-Aktivitäten senden.",
   "d7034d415686736e": "Agentenaktivität an mobile Clients veröffentlichen",
@@ -19031,7 +19031,7 @@
   "4f24fa4f183c947d": "Ungültiges Intervall",
   "20ff7cde5d7004c3": "Gib ein Intervall von mindestens einer Minute ein.",
   "5e234c337a1af33b": "„Einmal“ ist hier nicht verfügbar",
-  "3ec4feb25e2abcda": "Diese Umgebung verwendet eine ältere Version von Master Code. Aktualisiere sie, um eine einmalige Aufgabe zu planen, oder wähle einen anderen Zeitplan.",
+  "7037c65a69cbe28c": "Diese Umgebung verwendet eine ältere Version von Master App. Aktualisiere sie, um eine einmalige Aufgabe zu planen, oder wähle einen anderen Zeitplan.",
   "99799e968e7056d2": "Checkout-Pfad ist erforderlich",
   "cab08d42617e77cc": "Gib den Pfad des Checkouts ein, in dem die Aufgabe laufen soll.",
   "e9cb2528597b7ea5": "Geplante Aufgabe konnte nicht gespeichert werden",
@@ -19175,8 +19175,8 @@
   "64f4418aeb64d5dc": "Füge ein 1Password-Konto hinzu und wähle es dann als Quelle einer Anbietervariable.",
   "89f807b5e63060fe": "Kontosichtbarkeit umschalten",
   "c65abbd37077ac5b": ["Nicht unterstützter Anbieter (", ["kind"], ")"],
-  "b04e993bba80acca": [
-    "Aktualisiere Master Code auf ",
+  "00a2a3e16ab962e9": [
+    "Aktualisiere Master App auf ",
     {
       "i": 1,
       "v": "v"
@@ -19509,9 +19509,9 @@
   ],
   "f21837892a7c1322": "Sieh deine Agenten, importiere Projekte und richte dein Smartphone ein.",
   "4caaafb5bd6e5556": "Rechtliches",
-  "8909a09fbc11f7b1": "Wie wir mit deinen Daten umgehen, einschließlich der pseudonymen Produktnutzungsdaten, die Master Code erfasst.",
+  "f1b30ad3369a420c": "Wie wir mit deinen Daten umgehen, einschließlich der pseudonymen Produktnutzungsdaten, die Master App erfasst.",
   "839480a750be0623": ["Wie wir mit deinen Daten umgehen. ", ["telemetryOff"]],
-  "5bea07f399fdc101": "Hinweise zu Abhängigkeiten, Assets und optionalen Tools, die Master Code verwendet.",
+  "0db6fa02f41a79e6": "Hinweise zu Abhängigkeiten, Assets und optionalen Tools, die Master App verwendet.",
   "e39a57514be028e9": "Review",
   "7c0512387c3a42ea": "Stable",
   "3476687eaa175b32": "Nightly",
@@ -19878,7 +19878,7 @@
   "7c4ba57761477cff": "Textaufnahme aus Apps konnte nicht erlaubt werden",
   "f39eb68f8fe1edc6": "Dieses Tastenkürzel konnte nicht geprüft werden.",
   "33de3826e1268c6a": "Drücke dein Tastenkürzel. Esc bricht ab.",
-  "0d2242a9d61cc00d": ["Master Code verwendet das bereits für „", ["command"], "“."],
+  "41ff9fc2c86ee86c": ["Master App verwendet das bereits für „", ["command"], "“."],
   "eb34ce091b425e55": "Tastenkürzel wird geprüft…",
   "8babdbdd84de9c84": "Bereit zum Speichern.",
   "3f6cbae9912730a2": "Versuch ein Tastenkürzel wie Ctrl+Shift+2.",
@@ -19917,7 +19917,7 @@
   "2d192f49e02b8859": "Zugriff",
   "17c269657b2c23a1": "Tastenkürzel",
   "1815b62081d354ef": "Erweiterung installieren",
-  "2707fa1a771c4b87": "Mit der GNOME-Erweiterung von Master Code kannst du andere Fenster aufnehmen und in deinen Entwurf übernehmen. Melde dich nach der Installation einmal ab.",
+  "31968cd3d4fe3793": "Mit der GNOME-Erweiterung von Master App kannst du andere Fenster aufnehmen und in deinen Entwurf übernehmen. Melde dich nach der Installation einmal ab.",
   "08a52827eb121ee5": "Erweiterung installiert",
   "82803d4b15897dd5": "Speichere deine Arbeit und melde dich dann ab und wieder an. Deine Einrichtung wartet hier auf dich.",
   "7fa9827113b721e0": "Erweiterung aktualisieren",
@@ -19925,13 +19925,13 @@
   "c0b46f14d6e28750": "GNOME-Erweiterungen erlauben",
   "18d968335ebca0e2": "Öffne GNOME-Erweiterungen, schalte Erweiterungen ein und prüfe dann erneut.",
   "9f3f07294dea7d56": "Erweiterung aktivieren",
-  "0de88aeeb5cdc4f8": "Aktiviere Master Code SnapShots, um Fenster aufzunehmen.",
+  "2795c0613a22050a": "Aktiviere Master App SnapShots, um Fenster aufzunehmen.",
   "a89203266254bb69": "Aufnahme ist bereit",
   "f9e09253d998c3a3": "Wähle als Nächstes dein Tastenkürzel.",
   "76a265aaea458a65": "Automatische Aufnahme ist nicht verfügbar",
   "a34017c7bb90d72b": "Verwende „Snapshot aufnehmen“ in der Befehlspalette, um ein Fenster zu wählen.",
   "9368ba432b822921": "Erweiterung konnte nicht eingerichtet werden",
-  "ef96eed279c7a119": "Prüfe Master Code SnapShots in GNOME-Erweiterungen und versuch es dann erneut.",
+  "c0b0fff74b284015": "Prüfe Master App SnapShots in GNOME-Erweiterungen und versuch es dann erneut.",
   "b330a212b79494e3": "Versuchen wir es noch einmal",
   "b2ade4e31e35e148": "Snapshots konnten nicht geprüft werden. Versuch es erneut, um fortzufahren.",
   "40ad1b4baf743921": "Aufnahmezugriff prüfen",
@@ -19940,7 +19940,7 @@
   "0cc7fef8947a1735": "Installiere das Aufnahme-Hilfsprogramm neu und prüfe dann erneut.",
   "09b4a36d585552d2": "Aufnahme-Hilfsprogramm aktualisieren",
   "b360e6afc4560223": "Snapshots erlauben",
-  "106dced8b8f47132": "Mit dem Aufnahme-Hilfsprogramm von Master Code kannst du andere Apps aufnehmen und zu deinem Entwurf zurückkehren. Es ist in Master Code enthalten.",
+  "846cf4e80a09ddcd": "Mit dem Aufnahme-Hilfsprogramm von Master App kannst du andere Apps aufnehmen und zu deinem Entwurf zurückkehren. Es ist in Master App enthalten.",
   "1c17416799e52ded": "Jedes Mal ein Fenster wählen",
   "83c414f0c86928ae": "Dein Desktop unterstützt keine automatische Aufnahme. Du wählst stattdessen das aufzunehmende Fenster.",
   "f23678ed61f02362": "Dein Desktop fragt bei der ersten Aufnahme möglicherweise nach einer Berechtigung.",
@@ -19971,7 +19971,7 @@
   "065d4e8c98bf7fd1": "Hilfsprogramm neu installieren",
   "96f626130ea0ccc5": "Aufnahme erfordert Aufmerksamkeit. Geh zurück, um den Zugriff zu prüfen.",
   "435b1ca4e061c17d": "Dieser Schritt konnte nicht abgeschlossen werden. Versuch es erneut oder sieh unter „Erweitert“ nach Hilfe.",
-  "b7b820ce4ede2b05": "In Master Code enthalten. Kein Download nötig.",
+  "e861f0443e09d408": "In Master App enthalten. Kein Download nötig.",
   "e67452f247cc5272": "Erweiterung deaktivieren",
   "199401965e68b97b": "Aufnahme-Hilfsprogramm entfernen",
   "1da20f6040c60f86": [
@@ -20787,7 +20787,7 @@
   "2d5c2ae988aab0e2": "Diese Design-Datei ist ungültig.",
   "e0dba26c06830eb7": "Dateien auswählen",
   "7a0519cb192a9918": "Wird gelesen…",
-  "e67ebe779dfe36b9": "T3-Code- oder VS-Code-.json-Dateien hier ablegen",
+  "77c8abff636bc7b0": "Master-App- oder VS-Code-.json-Dateien hier ablegen",
   "d9b33fc9ec6e71e5": "Design hinzufügen",
   "bd980445dcea2bc1": "oder eine Datei importieren",
   "00980f2deaad3a4c": "Design-JSON",
@@ -20932,14 +20932,14 @@
   "68175de4e6df4d1d": [["server"], " entfernen?"],
   "ed16b7112186fcee": "In deinen Agenten gefunden",
   "ac0e43322ffe0fa7": "Server anzeigen von",
-  "2a209feabfa051e2": "Bereits in Master Code.",
-  "97a6fb61864fbf10": "Verwendet SSE, das Master Code nicht unterstützt.",
+  "414169bc507463cf": "Bereits in Master App.",
+  "8d4115e7f36d4550": "Verwendet SSE, das Master App nicht unterstützt.",
   "62f675cebd956a18": "Deaktiviert",
-  "420251032b728946": "In den Einstellungen deaktiviert. Master Code ist weiterhin angemeldet.",
+  "afdf325ca832529c": "In den Einstellungen deaktiviert. Master App ist weiterhin angemeldet.",
   "0462bb0803bc46c8": "Lokal",
-  "75d2f1a5bf0c7b64": "Läuft auf diesem Rechner. Master Code ist weiterhin angemeldet.",
+  "694abdc22d41ed6b": "Läuft auf diesem Rechner. Master App ist weiterhin angemeldet.",
   "4fb23f60717d69d3": "Nur HTTP",
-  "e047904a7e66b410": "Unverschlüsseltes HTTP zu einem anderen Rechner; Master Code sendet keine Anmeldung dorthin. Master Code ist weiterhin angemeldet.",
+  "3ed59e10d2983fd9": "Unverschlüsseltes HTTP zu einem anderen Rechner; Master App sendet keine Anmeldung dorthin. Master App ist weiterhin angemeldet.",
   "eb18941d08cbd941": "Nicht erreichbar",
   "56f2dbd498ad43c7": "Konnte ihn nicht erreichen, um eine Anmeldung zu prüfen.",
   "6e26e63dc5feafca": "Nutzt Header",
@@ -20947,7 +20947,7 @@
   "599789f783e8fee1": "Keine Anmeldung",
   "9eac33b5dfe37339": "Braucht keine Anmeldung. Jeder Agent erhält ihn.",
   "df44fd2648fe2216": "Läuft auf diesem Rechner; Agenten starten ihn selbst.",
-  "294383f2fdf226f5": "Unverschlüsseltes HTTP zu einem anderen Rechner; Master Code sendet keine Anmeldung dorthin.",
+  "55b2441eca9619b7": "Unverschlüsseltes HTTP zu einem anderen Rechner; Master App sendet keine Anmeldung dorthin.",
   "87f474254f5564fe": "In den Einstellungen deaktiviert.",
   "d7bf7c4fdd617190": "MCP-Server werden geprüft …",
   "0b5843cf39b250c2": "MCP-Server konnten nicht geprüft werden",
@@ -20964,9 +20964,9 @@
   "09699211838572a5": "Anmeldung erforderlich",
   "4cfc9c05b5b568d7": "Weitere Server",
   "ce3e67b64d87bb9c": "Wird abgemeldet …",
-  "743e1de4c1e93097": "Agenten erhalten ihn nicht mehr über Master Code, und Master Code meldet sich von ihm ab.",
-  "5145d067ebaef5b4": "Agenten erhalten ihn nicht mehr über Master Code.",
-  "9a38cfb50b0004c3": "Server aus den eigenen Konfigurationen deiner Agenten. Beim Hinzufügen wird ein Eintrag nach Master Code kopiert, ohne ihre Dateien zu ändern.",
+  "b835f17a65fa4eb2": "Agenten erhalten ihn nicht mehr über Master App, und Master App meldet sich von ihm ab.",
+  "4b51ea15db8b5f29": "Agenten erhalten ihn nicht mehr über Master App.",
+  "4e5f7fefcf28a350": "Server aus den eigenen Konfigurationen deiner Agenten. Beim Hinzufügen wird ein Eintrag nach Master App kopiert, ohne ihre Dateien zu ändern.",
   "7d15dc75ec276b91": "Konfigurationen deiner Agenten werden gelesen …",
   "14f96c8b70800339": "Konfigurationen deiner Agenten konnten nicht gelesen werden",
   "afa0931235ed3081": "Keine MCP-Server gefunden",
@@ -20974,9 +20974,9 @@
   "3a47c1420ef44a91": "Alle Agenten",
   "e9f4c03a60bb16e0": "Von",
   "1c5d25b5c3efcf91": "SSE-Transport",
-  "e92a5ddcbbe4f435": "Hinzugefügt",
+  "63e9f248127d03b3": "Hinzugefügt",
   "3b7f35692d960ae2": "Nicht unterstützt",
-  "f11a73f199b2a9b1": "Hinzufügen",
+  "433c39ef7dc593c9": "Hinzufügen",
   "885c3f0f158e54e3": "System-Monospace",
   "fcb3d30a4941a9ff": "Schrift der Oberfläche auf Standard zurücksetzen",
   "cd06083d34011f56": "Alles außerhalb von Codeblöcken und dem Terminal.",
@@ -21019,7 +21019,7 @@
   ],
   "203b0c7de6b8a59b": ["Zu ", ["label"], " wechseln?"],
   "b12bea69716ccd10": "Updates dieser App sind hier deaktiviert, daher musst du sie selbst neu installieren, um zu wechseln.",
-  "f7d2423347d85960": "Falls sich Master Code nach dem Neustart nicht wieder öffnet, öffne es erneut.",
+  "1b7216cad9c92673": "Falls sich Master App nach dem Neustart nicht wieder öffnet, öffne es erneut.",
   "af1ffbe630449b72": ["Zu ", ["label"], " wechseln"],
   "3f2a49a89d19f97d": [
     "Zu ",
@@ -21226,7 +21226,7 @@
   "d0e96f3fe761fab8": "Eigener API-Endpunkt",
   "8666717172688da8": "Anbieterstatus wird geprüft",
   "e855a298a345f695": "Warte darauf, dass der Server Installations- und Authentifizierungsdetails meldet.",
-  "4b90ef904c5e6cc8": "Dieser Anbieter ist installiert, aber in Master Code für neue Sitzungen deaktiviert.",
+  "dadc565ba4036ff7": "Dieser Anbieter ist installiert, aber in Master App für neue Sitzungen deaktiviert.",
   "0e32cc7d63961210": "Nicht gefunden",
   "f07b905ec4f8c3cb": "CLI nicht im PATH gefunden.",
   "08edaeb8f59af541": ["Nicht authentifiziert · ", ["method"]],
@@ -21601,7 +21601,7 @@
   "5d79960ab601b701": "Tastenkürzel wählen",
   "2fbd421139ce3c29": "Zurück",
   "c4828c33d09ed09c": "Vorwärts",
-  "409a8022b22cfa33": "T3-Code-Startseite",
+  "caea862647914bba": "Master-App-Startseite",
   "aba2fe3ecdb4e1ed": [
     [
       "count",
@@ -21619,7 +21619,7 @@
   "559c03ba240f117f": "Der Server dieses Computers ist noch nicht verbunden",
   "4f9941ad8ed5c541": "Versuch es erneut, wenn er verbunden ist.",
   "9a31dcf7a4717ebd": ["„", ["name"], "“ konnte nicht hinzugefügt werden"],
-  "8fa2b1095a497b9c": "Master Code konnte den Pfad des Ordners nicht lesen.",
+  "0a4e1195e5cbce5e": "Master App konnte den Pfad des Ordners nicht lesen.",
   "975137f883225ea8": "Nur Ordner können als Projekte hinzugefügt werden",
   "b1334089f58d4000": "Lege Dateien auf einem Thread ab, um sie anzuhängen.",
   "ba96aa0a018ba351": "Ordner ablegen, um Projekte hinzuzufügen",
@@ -21636,10 +21636,10 @@
   "20de429f218cecde": [["name"], " ist überlastet"],
   "cc68f10e6c5a1150": "Agents warten immer wieder, während das System Arbeitsspeicher freigibt, und reagieren eventuell nicht mehr. Den größten Agent zu stoppen hilft den übrigen.",
   "86bfd4007360f1b2": "Agents schlagen fehl, sobald die Festplatte voll ist. Entferne Worktrees, die du nicht mehr brauchst.",
-  "5a854cec705f26e4": [
+  "d62c9b416c79f004": [
     "Noch ",
     ["free"],
-    " frei, wo Master Code seine Daten und Worktrees speichert. Agents schlagen fehl, sobald der Speicher voll ist. Entferne Worktrees, die du nicht mehr brauchst."
+    " frei, wo Master App seine Daten und Worktrees speichert. Agents schlagen fehl, sobald der Speicher voll ist. Entferne Worktrees, die du nicht mehr brauchst."
   ],
   "79c1175191d93fb9": "Die Arbeit wartet die meiste Zeit auf eine freie CPU, daher laufen Agents und Builds langsam.",
   "a6932d527b6e3772": "Die Arbeit wartet die meiste Zeit auf Lese- und Schreibzugriffe der Festplatte, daher laufen Agents langsam.",
@@ -21931,7 +21931,7 @@
   "3d9a2f6b9c114039": "Anbieter",
   "f4baf8deafbb227d": "Übersprungen",
   "f938bb483eb3d189": "startet zuletzt neu",
-  "978c0bc004517381": "Master Code auf diesem Rechner aktualisieren",
+  "ead215d83fbfd87d": "Master App auf diesem Rechner aktualisieren",
   "4a537961b4c9ed6d": "nicht verbunden",
   "b65827a0bb2842d9": "erfordert manuelles Update",
   "034c3b83bc55849a": ["im Kanal ", ["channel"]],
@@ -22187,8 +22187,8 @@
   "ef55990f7990c126": [["machine"], ": ", ["failure"]],
   "a7be9c004ebea0fa": ["Nach ", ["minutes"], " Minuten nicht zurück"],
   "2d7f09fb99b5c4a9": "Update wurde nicht angewendet",
-  "35d7bb1efb7a1a7a": [
-    "Master Code ist noch auf ",
+  "972d5fec9a16429d": [
+    "Master App ist noch auf ",
     ["current"],
     ". Installiere ",
     ["version"],
@@ -22220,13 +22220,13 @@
   "e7bc1ae8c3cc7ad1": [["step"], ", Schritt ", ["number"], ", ", ["summary"]],
   "714f828e9d55616b": [["step"], ", Schritt ", ["number"]],
   "8d802467f2a7f93b": "Agenten-Nutzung anzeigen?",
-  "49b82b60815ad61a": "Master Code liest das systemweit von jedem Agenten. Wähle, welche Agenten du erlaubst.",
+  "bc4ebd1c6e89c79e": "Master App liest das systemweit von jedem Agenten. Wähle, welche Agenten du erlaubst.",
   "d0eb90f0a42166b7": "Nicht erlauben",
   "c23c1f8ee3808edb": "Erlauben",
   "bdce0ad68690fdc1": "Liest den Sitzungsverlauf und die Anmeldung, um Limits deinem Konto zuzuordnen und bei Anthropic deine Reset-Guthaben abzufragen.",
   "693a46777fff9c2c": "Liest die Nutzungsdatenbank und den Go-Schlüssel, um bei OpenCode deine Go-Limits abzufragen.",
   "642b2fc0473884a4": "Liest den Gesprächsverlauf und die Anmeldung, um bei Google deine Limits abzufragen.",
-  "cc462e2e16e28e4b": "Fragt bei Grok Build die Nutzung deines Kontos ab, mit dem API-Schlüssel, den du Master Code gegeben hast.",
+  "7b9bf613b4d31f3c": "Fragt bei Grok Build die Nutzung deines Kontos ab, mit dem API-Schlüssel, den du Master App gegeben hast.",
   "dd05e52097323d6a": "Liest den Sitzungsverlauf.",
   "7c9ec5cf59c9dbda": "Über dem Tempo: Verbrauch schneller als das Zeitfenster vergeht",
   "5c8b7faca2aff2b3": "Im Tempo des Zeitfensters",
@@ -22941,7 +22941,7 @@
   "16f1a3f1b6ae2035": "Diesen Thread gibt es nicht mehr.",
   "4963c6955bddfb92": "Thread wird geladen…",
   "11dd359b78813cb2": "Workflows-Breadcrumb",
-  "a2570a7758d3be96": "Umgebung",
+  "3873a8ef0197e373": "Umgebung",
   "1cc2901cea59419c": "Anzeige der Workflows",
   "5a91caa9e89d9378": "Definitionen",
   "97c2f81dfd3f97c7": "Workflows sind aus",

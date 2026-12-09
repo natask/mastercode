@@ -1,7 +1,7 @@
 Pod::Spec.new do |s|
   s.name           = 'T3NativeControls'
   s.version        = '1.0.0'
-  s.summary        = 'Native UIKit controls for Master Code mobile.'
+  s.summary        = 'Native UIKit controls for Master App mobile.'
   s.description    = 'UIKit-backed controls that match native iOS navigation chrome.'
   s.author         = 'T3 Tools'
   s.homepage       = 'https://t3tools.com'

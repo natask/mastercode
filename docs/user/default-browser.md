@@ -1,13 +1,13 @@
-# Use Master Code as your default browser
+# Use Master App as your default browser
 
-On macOS, you can set the Master Code desktop app as your default web browser so links from other apps and local HTML files open directly in Master Code.
+On macOS, you can set the Master App desktop app as your default web browser so links from other apps and local HTML files open directly in Master App.
 
 ## Enable
 
-Choose **Master Code** in **System Settings → Desktop & Dock → Default web browser** (switch back there anytime).
+Choose **Master App** in **System Settings → Desktop & Dock → Default web browser** (switch back there anytime).
 
 ## How links open
 
-- If the active thread has its browser panel open, the link opens as a new tab there; otherwise Master Code opens a new no-project thread with the browser panel maximized so you can ask an agent about the page right away.
-- Pull request links for connected projects open in the PR view (when **Open pull requests in Master Code** is enabled).
+- If the active thread has its browser panel open, the link opens as a new tab there; otherwise Master App opens a new no-project thread with the browser panel maximized so you can ask an agent about the page right away.
+- Pull request links for connected projects open in the PR view (when **Open pull requests in Master App** is enabled).
 - [Prompt links](./prompt-links.md) to `app.t3.codes` open as a draft.

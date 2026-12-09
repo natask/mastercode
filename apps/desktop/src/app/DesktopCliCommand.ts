@@ -112,7 +112,7 @@ export const make = Effect.gen(function* () {
       const info = yield* fs.stat(link);
       if (info.type !== "File" || Number(info.size) > 16_384) return false;
       const content = yield* fs.readFileString(link);
-      return content.includes(DesktopCliShim.MARKER);
+      return content.includes(DesktopCliShim.MARKER_TAIL);
     },
     Effect.orElseSucceed(() => false),
   );
@@ -125,7 +125,7 @@ export const make = Effect.gen(function* () {
       if (resolved !== ours) return false;
       const info = yield* fs.stat(candidate);
       if (info.type !== "File" || Number(info.size) > 16_384) return false;
-      return (yield* fs.readFileString(candidate)).includes(DesktopCliShim.MARKER);
+      return (yield* fs.readFileString(candidate)).includes(DesktopCliShim.MARKER_TAIL);
     },
     Effect.orElseSucceed(() => false),
   );
@@ -301,7 +301,7 @@ export const make = Effect.gen(function* () {
       // PATH would split the folder at the `;`, leaving two wrong entries behind.
       if (binDirectory.includes(";")) {
         return yield* fail(
-          `Master Code cannot put ${binDirectory} on PATH because it has a ";". Run ${launcher} directly.`,
+          `Master App cannot put ${binDirectory} on PATH because it has a ";". Run ${launcher} directly.`,
         );
       }
       const entries = pathEntries(yield* readUserPath, ";");
@@ -427,17 +427,17 @@ export const make = Effect.gen(function* () {
       return yield* fail("Install the t3 command first.");
     }
     const setup = startupLine(installed.value);
-    if (setup === undefined) return yield* fail("Master Code cannot add t3 to this shell's PATH.");
+    if (setup === undefined) return yield* fail("Master App cannot add t3 to this shell's PATH.");
     const shadowedBy = yield* foreignFirstOnPath;
     if (Option.isSome(shadowedBy)) {
       return yield* fail(
-        `Another t3 at ${shadowedBy.value} runs first; Master Code leaves it in place.`,
+        `Another t3 at ${shadowedBy.value} runs first; Master App leaves it in place.`,
       );
     }
     if (!(yield* folderOnPath(installed.value)) && !(yield* hasLine(setup))) {
       yield* fs.makeDirectory(path.dirname(setup.path), { recursive: true }).pipe(
         Effect.andThen(
-          fs.writeFileString(setup.path, `\n# Added by Master Code\n${setup.line}\n`, {
+          fs.writeFileString(setup.path, `\n# Added by Master App\n${setup.line}\n`, {
             flag: "a",
           }),
         ),
@@ -460,7 +460,7 @@ export const make = Effect.gen(function* () {
       if (existing !== undefined) {
         const target = yield* fs.readLink(existing).pipe(Effect.option);
         if (Option.getOrUndefined(target) !== launcher) {
-          return yield* logInfo("left another Master Code app's t3 command in place", {
+          return yield* logInfo("left another Master App app's t3 command in place", {
             existing,
           });
         }

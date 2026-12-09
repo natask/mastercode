@@ -59,7 +59,7 @@ export function ListSearchToolbar(props: {
   }, [searching, closeSearch, navigation, isTabActive, section]);
   return (
     <AppBar
-      title="Master Code"
+      title="Master App"
       titleContent={
         <WorkspaceConnectionTitle
           grow

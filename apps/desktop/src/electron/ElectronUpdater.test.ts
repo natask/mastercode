@@ -26,7 +26,7 @@ vi.hoisted(() => {
   electronModule.exports = {
     app: {
       getVersion: () => "1.0.0",
-      getName: () => "Master Code",
+      getName: () => "Master App",
       isPackaged: true,
       quit: () => undefined,
       once: () => undefined,

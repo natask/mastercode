@@ -1,6 +1,6 @@
 # Local signing
 
-Master Code builds are unsigned. The build signs them ad hoc, and an ad hoc
+Master App builds are unsigned. The build signs them ad hoc, and an ad hoc
 signature identifies the app by the hash of that exact build. macOS Keychain
 ties "Always Allow" to that identity, so each rebuild looks like a new app and
 asks for the password again.

@@ -451,7 +451,7 @@ export const make = Effect.gen(function* () {
           command: "gt",
           cwd: input.cwd,
           detail:
-            "`gt auth status` failed. Run it on the Master Code server to see what gt reports.",
+            "`gt auth status` failed. Run it on the Master App server to see what gt reports.",
         });
       // Only a rejected command says so; a gt that could not be asked fails as it did.
       if (!isVcsProcessExitError(version.failure.cause)) return yield* version.failure;

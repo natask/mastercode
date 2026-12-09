@@ -142,7 +142,7 @@
   "e5d6452f7cc33d19": "Bild speichern",
   "206e7ded56e57bd0": "In Fotos gesichert",
   "5d9ec13a4496fad2": "Bild konnte nicht gespeichert werden",
-  "696d7bdd3c1383ae": "Erlaube Master Code in den Einstellungen, Fotos hinzuzufügen.",
+  "5c94e5993f5d9911": "Erlaube Master App in den Einstellungen, Fotos hinzuzufügen.",
   "2d73953823ca7484": [["position"], " von ", ["total"]],
   "222febaf80bd2401": "Veraltet",
   "8f29268b15b0a3c9": "Fehlgeschlagen",
@@ -284,13 +284,13 @@
     ["reason"],
     " Für diesen Tab kannst du weiterhin den gestreamten Browser verwenden."
   ],
-  "6267970ba4589478": ["Master Code auf ", ["environment"], " aktualisieren"],
+  "2b8794ebeb460842": ["Master App auf ", ["environment"], " aktualisieren"],
   "75468727bc97f171": ["Keine Verbindung zu ", ["environment"]],
   "ef0966762e0bc8a2": [["host"], " nicht erreichbar"],
-  "b42920077327108c": [
+  "f37d45c8158e5513": [
     "Auf ",
     ["environment"],
-    " läuft eine T3-Code-Version, die ihre localhost-Seiten nicht auf diesem Gerät öffnen kann. Aktualisiere sie dort und versuche es dann erneut."
+    " läuft eine Master-App-Version, die ihre localhost-Seiten nicht auf diesem Gerät öffnen kann. Aktualisiere sie dort und versuche es dann erneut."
   ],
   "e0024a2eaf9b5531": [
     "Seiten auf dem localhost von ",
@@ -348,13 +348,13 @@
     ],
     " angemeldet"
   ],
-  "a8315b01b9f1715f": [
+  "7166736260e05037": [
     ["device"],
     " hat sich über ",
     ["product"],
-    " verbunden. Warst du das nicht, entferne es in Master Code auf diesem Computer unter Einstellungen → Zugriff."
+    " verbunden. Warst du das nicht, entferne es in Master App auf diesem Computer unter Einstellungen → Zugriff."
   ],
-  "8e409fd44a70cbfb": [
+  "7de909878591d74f": [
     [
       "count",
       "plural",
@@ -365,15 +365,15 @@
     ],
     " sich über ",
     ["product"],
-    " verbunden. Warst du das nicht, entferne sie in Master Code auf diesem Computer unter Einstellungen → Zugriff."
+    " verbunden. Warst du das nicht, entferne sie in Master App auf diesem Computer unter Einstellungen → Zugriff."
   ],
-  "c9aeefa55b43c9f2": [
+  "0c4f058fabb59734": [
     ["device"],
     " hat sich über ",
     ["product"],
-    " verbunden. Warst du das nicht, entferne es in Master Code auf jedem Computer unter Einstellungen → Zugriff."
+    " verbunden. Warst du das nicht, entferne es in Master App auf jedem Computer unter Einstellungen → Zugriff."
   ],
-  "e3771841e5a2853b": [
+  "9699b3d6907f5f0c": [
     [
       "count",
       "plural",
@@ -384,7 +384,7 @@
     ],
     " sich über ",
     ["product"],
-    " verbunden. Warst du das nicht, entferne sie in Master Code auf jedem Computer unter Einstellungen → Zugriff."
+    " verbunden. Warst du das nicht, entferne sie in Master App auf jedem Computer unter Einstellungen → Zugriff."
   ],
   "1b724aa461039271": "Ablehnen",
   "24cb27df6ff1c9fc": "Genehmigen",
@@ -643,10 +643,10 @@
   "20de429f218cecde": [["name"], " ist überlastet"],
   "cc68f10e6c5a1150": "Agents warten immer wieder, während das System Arbeitsspeicher freigibt, und reagieren eventuell nicht mehr. Den größten Agent zu stoppen hilft den übrigen.",
   "86bfd4007360f1b2": "Agents schlagen fehl, sobald die Festplatte voll ist. Entferne Worktrees, die du nicht mehr brauchst.",
-  "5a854cec705f26e4": [
+  "d62c9b416c79f004": [
     "Noch ",
     ["free"],
-    " frei, wo Master Code seine Daten und Worktrees speichert. Agents schlagen fehl, sobald der Speicher voll ist. Entferne Worktrees, die du nicht mehr brauchst."
+    " frei, wo Master App seine Daten und Worktrees speichert. Agents schlagen fehl, sobald der Speicher voll ist. Entferne Worktrees, die du nicht mehr brauchst."
   ],
   "79c1175191d93fb9": "Die Arbeit wartet die meiste Zeit auf eine freie CPU, daher laufen Agents und Builds langsam.",
   "a6932d527b6e3772": "Die Arbeit wartet die meiste Zeit auf Lese- und Schreibzugriffe der Festplatte, daher laufen Agents langsam.",
@@ -1090,7 +1090,7 @@
   "06f372b474ad4cc7": "Umgebung offline",
   "d499607681259951": "Verbinde dich erneut, um Issues zu laden.",
   "9d4dd7d1d3c2c1bf": "Issues nicht verfügbar",
-  "adb9c00ace25f10e": "Aktualisiere den T3-Code-Server der Umgebung, um Issues zu durchsuchen.",
+  "d67723bc2b966efd": "Aktualisiere den Master-App-Server der Umgebung, um Issues zu durchsuchen.",
   "a20baba0c6f9c47f": "Umgebung verbinden",
   "6302509a41c43566": "Füge in den Einstellungen eine Umgebung hinzu, um ihre Issues zu durchsuchen.",
   "ee07a37a7d4fa36f": "Die nächste Seite konnte nicht geladen werden.",
@@ -2578,7 +2578,7 @@
   "67b629d0f2dcabdb": "Wenn ich darum bitte",
   "0c642bfe7530bfda": "Wenn du darum bittest, siehst du einen kurzen Bericht und sendest ihn, wenn du zustimmst.",
   "7649181bd2173f19": "Automatisch",
-  "444926beaab2c139": "Agenten melden auch selbstständig Probleme mit Master Code, auf die sie stoßen.",
+  "bb00bbe621e12522": "Agenten melden auch selbstständig Probleme mit Master App, auf die sie stoßen.",
   "6274c9c302ffafc6": "Seitenleiste",
   "305873990baf4738": "Threads in der Seitenleiste in Projektordnern gruppieren. Angeheftete Threads bleiben oben, Zurückgestellte und Erledigte bleiben unter den Ordnern.",
   "ccc1e5c173b087a2": "Schlichte Seitenleiste (nach Projekt gruppieren)",
@@ -3837,7 +3837,7 @@
   "6d49600afc9dede2": "Keine wartenden Nachrichten in dieser Warteschlange.",
   "509a461bc24d0107": "Anhänge",
   "7ac271fd763812bc": "Eingereihte Nachricht",
-  "2163a2e95de85e02": "Von Master Code gesendet",
+  "6bed1d9e617996aa": "Von Master App gesendet",
   "79dc8f0e03d92a29": "Wird bearbeitet",
   "a4a5a4c55a65e00d": ["Aktionen für eingereihte Nachricht ", ["number"]],
   "30acc752519ca54c": "Jetzt senden",
@@ -4664,10 +4664,10 @@
   "ece7c59acc26a52f": "Deltas werden aufgelöst",
   "72ff7998c0bc5796": "Dateien werden ausgecheckt",
   "f999afca00c8768e": "Stockt",
-  "868140cedce0ac2b": [["organization"], " verwaltet die Updates von Master Code."],
-  "5004ada28516326e": [
+  "4160ab9d8718c485": [["organization"], " verwaltet die Updates von Master App."],
+  "7d4325620ec764ed": [
     ["organization"],
-    " verwaltet die Updates von Master Code. Nur stabile Versionen können installiert werden."
+    " verwaltet die Updates von Master App. Nur stabile Versionen können installiert werden."
   ],
   "78f24f0bffc911e5": [["organization"], " beschränkt Threads auf „Beaufsichtigt“."],
   "3d01047596ba4f86": [
@@ -4709,7 +4709,7 @@
   "173fdc5b4643db9d": "Auf diesem Rechner nicht installiert.",
   "844111bf06abda7b": "Benötigt Zugriff auf den Schlüsselbund, um die Cookies zu lesen.",
   "5200d1e06ba2b6af": "Kein Verschlüsselungsschlüssel in deinem Schlüsselbund. Melde dich einmal in diesem Browser an und versuche es dann erneut.",
-  "c6a413035e068f85": "Gib Master Code in Systemeinstellungen → Datenschutz & Sicherheit den Festplattenvollzugriff und versuche es dann erneut.",
+  "8d5f8bfd9a557ecc": "Gib Master App in Systemeinstellungen → Datenschutz & Sicherheit den Festplattenvollzugriff und versuche es dann erneut.",
   "0014fd338f658c7e": "Beende zuerst den Browser, damit seine Cookie-Datenbank gelesen werden kann.",
   "a9c9b92f663fa340": "Der Import aus diesem Browser ist auf dieser Plattform nicht möglich.",
   "d8429a8868b599d8": "Auf den System-Schlüsselbund konnte nicht zugegriffen werden. Stelle sicher, dass der Schlüsselbund deines Desktops läuft und entsperrt ist, und versuche es dann erneut.",
@@ -7353,27 +7353,27 @@
     ["host"],
     " zu verbinden."
   ],
-  "74ecd319c292343b": [
-    "Dieser Client benötigt einen neueren Server. Aktualisiere Master Code auf ",
+  "de28253100c9c5ca": [
+    "Dieser Client benötigt einen neueren Server. Aktualisiere Master App auf ",
     ["host"],
     ", um dich zu verbinden."
   ],
   "061db4286660c980": "Dieses Gerät ist offline",
   "7ada273df5553bca": "Dieses Gerät lädt noch seine T3-Connect-Anmeldung",
   "bc1e9f13486ec3a5": [["host"], " wartet darauf, dass jemand dieses Gerät genehmigt"],
-  "3f485e238667bdf0": [["host"], " verwendet eine ältere T3-Code-Version"],
+  "ae9b48e53805dc8f": [["host"], " verwendet eine ältere Master-App-Version"],
   "1264a8595d7f54c0": "Die Uhr dieses Geräts geht falsch",
   "7f1fbbeca06af652": [["host"], " ist nicht mit deinem T3-Connect-Konto verknüpft"],
   "a74cb03733de05dd": "T3 Connect hat einen Fehler zurückgegeben",
   "9cb566bb725d2984": ["Der Tunnel von ", ["host"], " wird noch eingerichtet"],
   "57dea97fc7fb406f": ["T3 Connect ist für ", ["host"], " nicht aktiviert"],
   "ec84381209552a7a": ["Der Tunnel von ", ["host"], " ist offline"],
-  "a2655d9fec3de97e": [
-    "Der Tunnel funktioniert, aber Master Code auf ",
+  "d8f1db812633aad7": [
+    "Der Tunnel funktioniert, aber Master App auf ",
     ["host"],
     " hat nicht geantwortet"
   ],
-  "8efdb767391c4e04": ["Master Code auf ", ["host"], " hat eine unerwartete Antwort gesendet"],
+  "7fd67261930413c3": ["Master App auf ", ["host"], " hat eine unerwartete Antwort gesendet"],
   "1eaee247ae41504e": ["Die Tunneladresse von ", ["host"], " konnte nicht aufgelöst werden"],
   "e10f24b8aaffb6cc": ["Sichere Verbindung zum Tunnel von ", ["host"], " fehlgeschlagen"],
   "89afd6fd3f7e1da0": ["Der Tunnel von ", ["host"], " hat die Verbindung abgelehnt"],
@@ -7383,16 +7383,16 @@
   "c987a6d0235cc6c4": "Dieses Gerät kann T3 Connect nicht erreichen",
   "8f820ec6dbabefd2": ["Dieses Gerät kann den Tunnel von ", ["host"], " nicht erreichen"],
   "5ec39810fe974f5c": ["T3 Connect konnte den Tunnel von ", ["host"], " nicht erreichen"],
-  "8c42979c50301f8b": ["Master Code auf ", ["host"], " hat dieses Gerät nicht akzeptiert"],
-  "9c360ce13719f78b": ["Master Code auf ", ["host"], " hat nicht geantwortet"],
+  "5cff2351da0a924b": ["Master App auf ", ["host"], " hat dieses Gerät nicht akzeptiert"],
+  "081543848e1a5d32": ["Master App auf ", ["host"], " hat nicht geantwortet"],
   "bb54c41bcdcd711b": [
     "Prüfe auf ",
     ["host"],
     " Einstellungen > Freigabe & Zugriff oder führe `t3 connect status` aus."
   ],
-  "c23fdf0efd3d2015": "Verbinde dieses Gerät mit dem Internet. Master Code verbindet sich von selbst neu.",
-  "d6925a40d062fcf9": "Warte einen Moment. Master Code versucht es von selbst erneut.",
-  "c568710b48be886f": "Wenn es weiter wartet, lade Master Code auf diesem Gerät neu oder starte es neu.",
+  "40fe354ff377e65d": "Verbinde dieses Gerät mit dem Internet. Master App verbindet sich von selbst neu.",
+  "f4ddf6db010e3eca": "Warte einen Moment. Master App versucht es von selbst erneut.",
+  "b56a085c643b1db2": "Wenn es weiter wartet, lade Master App auf diesem Gerät neu oder starte es neu.",
   "d8acbd125d2486c5": [
     "Öffne auf einem Gerät, das bereits mit ",
     ["host"],
@@ -7412,7 +7412,7 @@
     ["host"],
     " aus."
   ],
-  "424726afaf5bc23f": ["Aktualisiere Master Code auf ", ["host"], "."],
+  "0c80d21f7c815960": ["Aktualisiere Master App auf ", ["host"], "."],
   "1bac9f2b328d0f1a": [
     "Aktiviere automatisches Datum und Uhrzeit auf diesem Gerät und auf ",
     ["host"],
@@ -7424,18 +7424,18 @@
     ["host"],
     " Einstellungen > Freigabe & Zugriff und aktiviere T3 Connect."
   ],
-  "6bfe82a273e6d6ac": "Warte eine Minute. Master Code versucht es von selbst erneut.",
-  "a8a6b7fc09f62fa5": "Warte ein paar Minuten. Master Code versucht es von selbst erneut.",
+  "ea271127e4706328": "Warte eine Minute. Master App versucht es von selbst erneut.",
+  "03362876d450f567": "Warte ein paar Minuten. Master App versucht es von selbst erneut.",
   "e3f82d69d5f4af68": "Wenn es weiter fehlschlägt, kopiere die Diagnosedaten und melde den Fehler.",
-  "8a2d7676ecd4e44b": ["Stelle sicher, dass ", ["host"], " wach ist und Master Code darauf läuft."],
+  "aca426f137190898": ["Stelle sicher, dass ", ["host"], " wach ist und Master App darauf läuft."],
   "39eb7a38b5f05efa": [
     "Ein VPN oder Tailscale-Exit-Node auf ",
     ["host"],
     " kann den Tunnel blockieren (Port 7844). Deaktiviere ihn oder lass den Tunnel zu."
   ],
-  "4bc2bed2248627df": ["Öffne Master Code auf ", ["host"], " oder starte es neu."],
+  "f6f3796e9dd0631d": ["Öffne Master App auf ", ["host"], " oder starte es neu."],
   "9bf7e48e6694d2cf": ["Stelle sicher, dass ", ["host"], " wach und online ist."],
-  "a5888151abd2c4c5": "Starte Master Code auf diesem Gerät neu.",
+  "e5575e85bd87868a": "Starte Master App auf diesem Gerät neu.",
   "a06bdd94d9a766d7": [
     "Wenn es weiter fehlschlägt, entferne ",
     ["host"],
@@ -7453,10 +7453,10 @@
     ["host"],
     "."
   ],
-  "44c4e0ec6b70d830": ["Stelle sicher, dass Master Code auf ", ["host"], " läuft."],
+  "410c41dd2937ea69": ["Stelle sicher, dass Master App auf ", ["host"], " läuft."],
   "908211dc25baaa25": "Versuche es erneut. Wenn es weiter fehlschlägt, kopiere die Diagnosedaten.",
   "febd60fc49e52e52": ["Tunnel von ", ["host"]],
-  "dfd3379a145a5487": ["Master Code auf ", ["host"]],
+  "9de53e8b91487c39": ["Master App auf ", ["host"]],
   "19525502f7f9d83d": "Ursache",
   "142615b813f083e3": "HTTP-Status",
   "5097e97ca9105f0b": "Versuche",
@@ -7470,8 +7470,8 @@
   "1a0b465bc6ae14a6": [["host"], " hat auf keiner gespeicherten Route geantwortet."],
   "f5ab5f07f6647836": ["Verbindungsprofil ", ["connectionId"], " ist nicht verfügbar."],
   "1b71a62f4551088c": ["Zugangsdaten der Verbindung ", ["connectionId"], " sind nicht verfügbar."],
-  "b958d85e92a96858": [
-    "Unter dieser Adresse läuft jetzt eine andere Master Code-Installation (",
+  "8e6c131dde1f7973": [
+    "Unter dieser Adresse läuft jetzt eine andere Master App-Installation (",
     ["actual"],
     ", nicht ",
     ["expected"],
@@ -7498,7 +7498,7 @@
     ],
     ")."
   ],
-  "ed6362ff0a741bb6": ["Master Code auf ", ["host"], " war zu beschäftigt, um zu antworten."],
+  "e2dd365a43882f27": ["Master App auf ", ["host"], " war zu beschäftigt, um zu antworten."],
   "8abbb805af80b2a5": "Die Kopplungsdaten sind ungültig.",
   "f0d1a3ad1f6a872f": [
     "Diese Adresse führt zu ",
@@ -7508,14 +7508,14 @@
   "9e0bfb0117e752dd": "Die URL der Umgebung ist ungültig.",
   "78b74c9039fcde9a": "Nur gespeicherte Bearer-Umgebungen können bearbeitet werden.",
   "3aebd53b885b54da": "Die gespeicherten Bearer-Zugangsdaten sind nicht verfügbar.",
-  "04d5b44c367996e8": [
-    "Aktualisiere Master Code auf ",
+  "c6c58ba2d1750bf5": [
+    "Aktualisiere Master App auf ",
     ["host"],
     " manuell; es kann sich nicht selbst aktualisieren."
   ],
-  "54f27a86e7447456": [
+  "d34c21eb8a22e559": [
     ["host"],
-    " ist nicht mit einer kompatiblen T3-Code-Version zurückgekommen."
+    " ist nicht mit einer kompatiblen Master-App-Version zurückgekommen."
   ],
   "967e098b5f1cd486": "Verfügbar",
   "e5178e2feb17b236": "Verbinde...",
@@ -7675,7 +7675,7 @@
   "95690dfe04bff138": ["Im Relay ist ein interner Fehler aufgetreten (", ["reason"], ")."],
   "451052f59781a678": "Zeitüberschreitung des Relays vor Abschluss der Anfrage (HTTP 504). Versuche es in ein paar Minuten erneut. Wenn es weiter fehlschlägt, kopiere beim Melden die Trace-ID.",
   "cd1b7f7fe4209f60": ["Das Relay hat unerwartet HTTP ", ["status"], " zurückgegeben."],
-  "c7c997f6e54814ca": "Eine Weile offline, daher wurde der T3-Connect-Tunnel entfernt. Starte Master Code auf diesem Computer und aktualisiere es auf die neueste Version, um die Verbindung wiederherzustellen.",
+  "686f01d58c1afba1": "Eine Weile offline, daher wurde der T3-Connect-Tunnel entfernt. Starte Master App auf diesem Computer und aktualisiere es auf die neueste Version, um die Verbindung wiederherzustellen.",
   "2047a3b7ca77f365": "Der DPoP-Nachweisschlüssel des Relays konnte nicht geladen werden.",
   "9516251633488486": "Zeitüberschreitung beim Austausch des DPoP-Zugriffstokens des Relays.",
   "1860144bdea16f13": "Zeitüberschreitung beim Auflisten der Relay-Umgebungen.",
@@ -8078,12 +8078,12 @@
   "94e485621988ab44": ["Pfad: ", ["path"]],
   "ff56417bdb195448": ["Umgebung: ", ["environment"]],
   "d4c2ae84e841347e": ["Dadurch werden ", ["count"], " gruppierte Projekteinträge entfernt."],
-  "2f49d02cb0694b28": "Diese Threads und alle archivierten Threads werden aus Master Code gelöscht. Anbietersitzungen bleiben erhalten.",
-  "72a83649f66b2a42": "Alle archivierten Threads werden aus Master Code gelöscht. Anbietersitzungen bleiben erhalten.",
+  "8a32bc96b5654de0": "Diese Threads und alle archivierten Threads werden aus Master App gelöscht. Anbietersitzungen bleiben erhalten.",
+  "6abd97f408b95590": "Alle archivierten Threads werden aus Master App gelöscht. Anbietersitzungen bleiben erhalten.",
   "bebcd316dae945d9": "Dadurch werden nur die Projekteinträge entfernt, nicht die Dateien auf der Festplatte.",
   "35dbd4fa0d95b57e": "Andere Einträge in diesem gruppierten Projekt sind nicht betroffen.",
   "0e54bead1984a4c7": "Diese Aktion kann nicht rückgängig gemacht werden.",
-  "9a2ec3d1498a250e": "Diese Umgebungssitzung ist nicht mehr gültig (invalid_credential). Lade die Seite neu oder beende Master Code und öffne es erneut.",
+  "8e9906cdbac22084": "Diese Umgebungssitzung ist nicht mehr gültig (invalid_credential). Lade die Seite neu oder beende Master App und öffne es erneut.",
   "f35ed412353e4761": "Die Umgebung hat nicht auf die PR-Anfrage geantwortet.",
   "fbd8f6c6e68baa18": "Die Umgebung wurde entfernt.",
   "d08ccb18ce9f350f": "Die HTTP-Verbindung der Umgebung ist nicht bereit.",
@@ -8315,7 +8315,7 @@
   "86fd5e56fce46f08": "Konfigurierter Hook",
   "983f531acc51c3c2": "Warum werde ich das gefragt?",
   "2f74dfe54d8347e3": "Vollzugriff überspringt Genehmigungen, aber eine Nachfrageregel in den Einstellungen des Agenten trifft auf diese Aktion zu, daher fragt er trotzdem. Entferne diese Regel oder schränke sie ein, um diese Nachfragen zu beenden.",
-  "a5e3f608facebb4a": "Vollzugriff überspringt Genehmigungen, aber der Agent hält trotzdem für einige eigene Sicherheitsprüfungen an, die keine Einstellung überspringen kann, etwa beim Löschen eines Pfads, den er nicht prüfen kann. Master Code kann diese nicht abschalten. Prüfe also die Anfrage und genehmige sie, wenn sie deinen Erwartungen entspricht.",
+  "599c4e3d1bdc8894": "Vollzugriff überspringt Genehmigungen, aber der Agent hält trotzdem für einige eigene Sicherheitsprüfungen an, die keine Einstellung überspringen kann, etwa beim Löschen eines Pfads, den er nicht prüfen kann. Master App kann diese nicht abschalten. Prüfe also die Anfrage und genehmige sie, wenn sie deinen Erwartungen entspricht.",
   "1c7d050a23500052": [
     [
       "count",
@@ -10369,15 +10369,15 @@
   "b6696b946a92478c": [["name"], " (Setup, beim Erledigen)"],
   "28876a1af0f91aaf": [["name"], " (Setup)"],
   "88cabe9d3d76aa3c": [["name"], " (beim Erledigen)"],
-  "b6da7a6351fb3efb": [
+  "d00eda1328b4b0a3": [
     "Dieser Prompt ist länger als ",
     ["maxLength"],
-    " Zeichen, daher hat Master Code ihn nicht geöffnet."
+    " Zeichen, daher hat Master App ihn nicht geöffnet."
   ],
-  "b0056a581dadb3b0": "Dieser Prompt enthielt nur unsichtbare Zeichen und ist daher möglicherweise schädlich. Master Code hat ihn nicht geöffnet.",
-  "af0966b4cd927e11": "Dieser Link verweist auf einen Pull Request, den Master Code nicht lesen kann.",
+  "f69745d0a522b014": "Dieser Prompt enthielt nur unsichtbare Zeichen und ist daher möglicherweise schädlich. Master App hat ihn nicht geöffnet.",
+  "8d1fc83e061b120e": "Dieser Link verweist auf einen Pull Request, den Master App nicht lesen kann.",
   "7e2a2a42f64ae9aa": "Dieser Link enthält keinen Prompt.",
-  "49c97e8eef3d58a0": "Dieser Link verweist auf ein Repository, das Master Code nicht lesen kann.",
+  "270f2ad565077ce7": "Dieser Link verweist auf ein Repository, das Master App nicht lesen kann.",
   "f6dd82054d2c8b75": [
     "Wenn du stoppst, sendet ",
     ["environment"],
@@ -10632,7 +10632,7 @@
   "359a378d204fef31": "Dev",
   "5d4dcc8a1fbee6bf": "Vorschau",
   "72204cfcf2944f48": "Mobile Steuerung für deine laufenden Coding-Umgebungen",
-  "d4193771f91a3a94": "Master Code, Threads",
+  "352aca3304b39db0": "Master App, Threads",
   "fef8fba3d31d6e90": ["Hochladen von ", ["name"], " wiederholen"],
   "c487d01b5d9e8bf4": [["name"], " wird hochgeladen, ", ["percent"], " %"],
   "b7fc3c8b11777d62": [["name"], " öffnen"],
@@ -11316,7 +11316,7 @@
       "t": "s"
     }
   },
-  "0f39ac98b22dd412": "Hilft dem Master Code-Team, Verbindungsprobleme zu beheben. Traces enthalten Zeiten, Fehlertypen, eine ID für diese App-Sitzung und die App-Version, nie deine Threads, Prompts oder deinen Code. Du kannst das unter Einstellungen > Über Master Code > Diagnose ändern.",
+  "19f2d00e1e96a1b5": "Hilft dem Master App-Team, Verbindungsprobleme zu beheben. Traces enthalten Zeiten, Fehlertypen, eine ID für diese App-Sitzung und die App-Version, nie deine Threads, Prompts oder deinen Code. Du kannst das unter Einstellungen > Über Master App > Diagnose ändern.",
   "53d86c6c1d6bd54c": "Füge ihn nur hinzu, wenn der Rechner diesen Code anzeigt.",
   "ed5a32eddd489a9d": "Warten auf die Verbindung des Rechners",
   "60886391b6fa0380": "Der Schlüssel dieser Anfrage passt nicht. Lehne sie ab.",
@@ -11487,14 +11487,14 @@
   "7464b878a45eda77": "Aufzeichnungen über Abstürze beim Start werden nur in Store- und TestFlight-Builds gespeichert.",
   "b769ecfb64585798": "Absturzberichte",
   "dc7bb245682702c3": "Absturzberichte senden",
-  "c552f930d480fcd4": [
+  "6cbb1aa96d3b2680": [
     "Wenn die App über ",
     ["product"],
-    " eine Verbindung zu einem Computer herstellt, sendet sie dem Master Code-Team, wie lange jeder Schritt gedauert hat, den Fehlertyp, eine ID für diese App-Sitzung und die App-Version. Traces enthalten nie deine Threads, Prompts oder deinen Code."
+    " eine Verbindung zu einem Computer herstellt, sendet sie dem Master App-Team, wie lange jeder Schritt gedauert hat, den Fehlertyp, eine ID für diese App-Sitzung und die App-Version. Traces enthalten nie deine Threads, Prompts oder deinen Code."
   ],
   "93eb8ae0bf209025": "Absturzprotokoll wird gelesen…",
   "4429ccae147b2b2f": "Füge den Bericht in ein GitHub-Issue ein. Er enthält die App-Version, die JavaScript-Fehlermeldung und den Komponenten-Stack. Fehlermeldungen können Werte aus der App zitieren, also lies ihn vor dem Teilen durch.",
-  "5555ae97ad566f05": "Wenn die App abstürzt oder auf einen Fehler stößt, sendet sie die Fehlermeldung, den Stacktrace, die App-Version sowie Gerätemodell und Betriebssystemversion an das T3-Code-Team. Jeder Start sendet außerdem Startzeiten. Berichte tragen eine zufällige ID für diese Installation.",
+  "e959ef7e96126397": "Wenn die App abstürzt oder auf einen Fehler stößt, sendet sie die Fehlermeldung, den Stacktrace, die App-Version sowie Gerätemodell und Betriebssystemversion an das Master-App-Team. Jeder Start sendet außerdem Startzeiten. Berichte tragen eine zufällige ID für diese Installation.",
   "1dd993097b000338": "Diff konnte nicht angezeigt werden",
   "9f5803fbf9c4c9f2": "Versuch, die Diff-Ansicht erneut zu laden.",
   "6303d25312581389": "Diff erneut laden",
@@ -12256,7 +12256,7 @@
   "06159fe223ae0433": "Codeblöcke überspringen",
   "95be9183d2878d55": "Vorschau beenden",
   "92d17671e6a4dff8": "Vorschau abspielen",
-  "b9dc1fd419f47a10": "Das ist Master Code. Die Antwort Ihres Agenten kann jetzt vorgelesen werden.",
+  "b83583ebfa926fc3": "Das ist Master App. Die Antwort Ihres Agenten kann jetzt vorgelesen werden.",
   "8ed56457c94b3078": "Läuft in der ausgewählten Umgebung, sodass Antworten vorgelesen werden, ohne sie zu verlassen.",
   "635dac88b4f0e978": ["Download von ", ["name"], " abbrechen"],
   "f3df412f1662e110": [["percent"], " % heruntergeladen"],
@@ -13508,7 +13508,7 @@
   ],
   "1f8486f9b5a75976": "Nutzungszugriff konnte nicht gespeichert werden",
   "411d9136c9e0dae3": "Agenten-Nutzung anzeigen?",
-  "189dc9cbfcd51f12": "Master Code liest das systemweit von jedem Agenten. Wähle, welche Agenten du erlaubst.",
+  "909191b85b57333b": "Master App liest das systemweit von jedem Agenten. Wähle, welche Agenten du erlaubst.",
   "16d1331d666983ae": "Du kannst das für jeden Agenten in den Web- oder Desktop-Einstellungen unter Anbieter ändern.",
   "20b2af0ee024aed5": [["environment"], " · ", ["detail"]],
   "a4620bf76d66be52": "Erlauben",
@@ -13705,7 +13705,7 @@
   "c43ff42b3f7fabea": "Blendet die Diktiersteuerung aus",
   "6cd19936ba9f9f89": "Diktieren wiederholen",
   "136e886dfbe5951a": "Die Sprachaufnahme ist nicht bereit. Versuch es erneut.",
-  "446efeee037dc1c4": "Aktualisiere Master Code, um in einer Umgebung zu transkribieren.",
+  "e5cf4d0abd8673a1": "Aktualisiere Master App, um in einer Umgebung zu transkribieren.",
   "60fbd9ca94b40a70": ["Begründung für ", ["title"]],
   "5609160185fd6322": [
     "gefragt",

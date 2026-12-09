@@ -291,7 +291,7 @@ const AGENT_FEEDBACK_CHOICES: ReadonlyArray<{
   {
     mode: "auto",
     label: msg("Automatic"),
-    description: msg("Agents also report Master Code problems they hit on their own."),
+    description: msg("Agents also report Master App problems they hit on their own."),
   },
 ];
 

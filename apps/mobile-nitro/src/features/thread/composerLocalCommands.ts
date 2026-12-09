@@ -76,7 +76,7 @@ export function useComposerLocalCommands(threadRef: ScopedThreadRef, hasThread: 
           ? m(msg("Side chats are not ready yet. Try again in a moment."))
           : config.environment.capabilities.sideChats !== true
             ? m(
-                msg`Update this environment's ${{ product: "Master Code" }} server to use side chats.`,
+                msg`Update this environment's ${{ product: "Master App" }} server to use side chats.`,
               )
             : worktreePending
               ? m(msg("Available once the thread's worktree is set up."))
