@@ -173,7 +173,7 @@ function AddClaudeAccountDialog({
       <WizardPopup size="wide">
         <WizardHeader
           title={instanceId ? name.trim() : gt`Add Claude account`}
-          description={gt`Each account gets its own folder (${{ home: homePath ?? "~/.claude_N" }}) and sign-in. Chat history, settings, skills and plugins are shared with ~/.claude. T3 Code reads its usage to skip accounts at their limit.`}
+          description={gt`Each account gets its own folder (${{ home: homePath ?? "~/.claude_N" }}) and sign-in. Chat history, settings, skills and plugins are shared with ~/.claude. Master Code reads its usage to skip accounts at their limit.`}
         />
         <WizardPanel>
           <div className="grid gap-3">
