@@ -39,14 +39,20 @@ codesign --force --deep --sign "$identity" "$stage/$app_name.app" ||
   { sleep 2; codesign --force --deep --sign "$identity" "$stage/$app_name.app"; }
 codesign --verify --deep --strict "$stage/$app_name.app"
 
-osascript -e "quit app \"$app_name\"" >/dev/null 2>&1 || true
-sleep 3
-rm -rf "$target"
-ditto "$stage/$app_name.app" "$target"
-rm -rf "$stage"
-
 # The build can delete tracked fixtures under .repos; put them back.
 git checkout -- .repos 2>/dev/null || true
 
-open -a "$target"
-echo "Installed $target, signed by $identity."
+# An agent running inside Master Code dies when the app quits, so the swap and
+# relaunch run detached and finish on their own.
+log="$HOME/Library/Logs/mastercode-install.log"
+nohup perl -MPOSIX -e 'POSIX::setsid(); exec @ARGV' sh -c '
+  osascript -e "quit app \"$1\"" >/dev/null 2>&1 || true
+  sleep 3
+  rm -rf "$2"
+  ditto "$3" "$2"
+  rm -rf "$4"
+  open -a "$2"
+  echo "$(date) Installed $2, signed by $5."
+' mastercode-install "$app_name" "$target" "$stage/$app_name.app" "$repo_root/$stage" "$identity" >>"$log" 2>&1 &
+
+echo "Built and signed. Master Code will quit, update, and reopen in a few seconds (log: $log)."
