@@ -125,6 +125,10 @@ export const layer = Layer.effect(
           );
         case "tile-app":
           return yield* toResult(yield* runHelper(["tile-app", targetPid(action.target)]));
+        case "focus-window":
+          return yield* toResult(
+            yield* runHelper(["focus-window", String(action.pid), String(action.windowId)]),
+          );
         case "split":
           return yield* toResult(
             yield* runHelper(["split", targetPid(action.target), action.bundleId]),

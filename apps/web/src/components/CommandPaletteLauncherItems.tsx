@@ -49,7 +49,8 @@ const NO_GROUPS: ReadonlyArray<CommandPaletteGroup> = [];
  */
 export function useCommandPaletteLauncherItems(searching: boolean): {
   readonly searchGroups: ReadonlyArray<CommandPaletteGroup>;
-  readonly openAppsGroup: CommandPaletteGroup | null;
+  /** Shown before any search when the hotkey opened the palette. */
+  readonly openGroups: ReadonlyArray<CommandPaletteGroup>;
 } {
   const gt = useGT();
   const launcher = window.desktopBridge?.launcher;
@@ -80,7 +81,7 @@ export function useCommandPaletteLauncherItems(searching: boolean): {
     };
   }, [launcher]);
 
-  if (!launcher) return { searchGroups: NO_GROUPS, openAppsGroup: null };
+  if (!launcher) return { searchGroups: NO_GROUPS, openGroups: NO_GROUPS };
 
   const target = fromHotkey ? "previous" : "self";
   const run = async (action: DesktopLauncherAction) => {
@@ -111,6 +112,33 @@ export function useCommandPaletteLauncherItems(searching: boolean): {
   for (const app of windows?.apps ?? []) {
     windowCounts.set(app.bundleId, (windowCounts.get(app.bundleId) ?? 0) + app.count);
   }
+
+  const appsById = new Map(apps.map((app) => [app.bundleId, app]));
+  const windowRows: CommandPaletteActionItem[] = (windows?.apps ?? []).flatMap((running) => {
+    const app = appsById.get(running.bundleId);
+    const appName = app?.name ?? running.bundleId;
+    return running.windows
+      .filter((window) => window.id !== 0)
+      .map((window): CommandPaletteActionItem => ({
+        kind: "action",
+        value: `launcher:window:${running.pid}:${window.id}`,
+        searchTerms: [window.title, appName],
+        title: window.title || appName,
+        description: window.minimized ? gt`${{ app: appName }} · Minimized` : appName,
+        icon: app ? (
+          <LauncherAppIcon path={app.path} />
+        ) : (
+          <AppWindowIcon className={ITEM_ICON_CLASS} />
+        ),
+        run: () => run({ kind: "focus-window", pid: running.pid, windowId: window.id }),
+        runLabel: gt({ context: "bring a window to the front, verb" })`Switch`,
+      }));
+  });
+  const openWindowsGroup = (): CommandPaletteGroup => ({
+    value: "launcher-open-windows",
+    label: gt`Open windows`,
+    items: windowRows,
+  });
 
   const appItem = (app: DesktopLauncherApp): CommandPaletteActionItem => {
     const count = windowCounts.get(app.bundleId) ?? 0;
@@ -208,6 +236,7 @@ export function useCommandPaletteLauncherItems(searching: boolean): {
   return {
     searchGroups: searching
       ? [
+          { ...openWindowsGroup(), value: "launcher-windows-list" },
           {
             value: "launcher-apps",
             label: gt({ context: "macOS applications" })`Apps`,
@@ -220,9 +249,11 @@ export function useCommandPaletteLauncherItems(searching: boolean): {
           },
         ]
       : NO_GROUPS,
-    openAppsGroup:
-      fromHotkey && openApps.length > 0
-        ? { value: "launcher-open-apps", label: gt`Open apps`, items: openApps }
-        : null,
+    openGroups: fromHotkey
+      ? [
+          openWindowsGroup(),
+          { value: "launcher-open-apps", label: gt`Open apps`, items: openApps },
+        ].filter((group) => group.items.length > 0)
+      : NO_GROUPS,
   };
 }

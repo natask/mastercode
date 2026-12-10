@@ -1151,14 +1151,16 @@ export const DesktopLauncherAppSchema = Schema.Struct({
 export type DesktopLauncherApp = typeof DesktopLauncherAppSchema.Type;
 
 export const DesktopLauncherWindowsSchema = Schema.Struct({
-  /** Without Accessibility, counts cover on-screen windows only and titles are empty. */
+  /** Without Accessibility, counts cover on-screen windows only and `windows` is empty. */
   trusted: Schema.Boolean,
   apps: Schema.Array(
     Schema.Struct({
       pid: Schema.Int,
       bundleId: Schema.String,
       count: Schema.Int,
-      titles: Schema.Array(Schema.String),
+      windows: Schema.Array(
+        Schema.Struct({ id: Schema.Int, title: Schema.String, minimized: Schema.Boolean }),
+      ),
     }),
   ),
 });
@@ -1208,6 +1210,7 @@ export const DesktopLauncherActionSchema = Schema.Union([
     target: DesktopLauncherTargetSchema,
   }),
   Schema.Struct({ kind: Schema.Literal("tile-app"), target: DesktopLauncherTargetSchema }),
+  Schema.Struct({ kind: Schema.Literal("focus-window"), pid: Schema.Int, windowId: Schema.Int }),
 ]);
 export type DesktopLauncherAction = typeof DesktopLauncherActionSchema.Type;
 
