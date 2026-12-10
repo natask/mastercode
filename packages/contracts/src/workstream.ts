@@ -143,17 +143,6 @@ export const parseWorkstreamTaskTag = (
   return { workstream, task };
 };
 
-/** The task a thread is linked to, from its tags. */
-export const threadWorkstreamTask = (
-  tags: ReadonlyArray<string> | undefined,
-): { readonly workstream: string; readonly task: string } | null => {
-  for (const tag of tags ?? []) {
-    const parsed = parseWorkstreamTaskTag(tag);
-    if (parsed !== null) return parsed;
-  }
-  return null;
-};
-
 export const workstreamSlugFromName = (name: string, max = WORKSTREAM_SLUG_MAX): string =>
   name
     .normalize("NFKD")
