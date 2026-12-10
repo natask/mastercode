@@ -27,6 +27,7 @@ case "${1:-install}" in
   <key>WatchPaths</key><array><string>$repo/.git/refs/heads/main</string><string>$repo/.git/packed-refs</string></array>
   <key>StartInterval</key><integer>300</integer>
   <key>ProcessType</key><string>Background</string>
+  <key>AbandonProcessGroup</key><true/>
   <key>LowPriorityIO</key><true/>
   <key>StandardOutPath</key><string>$log</string>
   <key>StandardErrorPath</key><string>$log</string>
