@@ -1216,6 +1216,16 @@ export type DesktopLauncherResult = typeof DesktopLauncherResultSchema.Type;
 export const SystemSettingsPaneSchema = Schema.Literals(["full-disk-access"]);
 export type SystemSettingsPane = typeof SystemSettingsPaneSchema.Type;
 
+/** Search parameter carrying a try window's per-window settings, as a JSON object of booleans. */
+export const TRY_WINDOW_SETTINGS_PARAM = "window-settings";
+
+export interface DesktopTryWindowInput {
+  /** Boolean client settings that this window alone overrides. */
+  readonly settings: Readonly<Record<string, boolean>>;
+  /** A Vite dev server on this machine; the window then loads it instead of the installed app. */
+  readonly devServerUrl?: string;
+}
+
 export interface DesktopBridge {
   getAppBranding: () => DesktopAppBranding | null;
   getDatabaseMigrationProgress?: () => Promise<DatabaseMigrationProgress | null>;
@@ -1233,6 +1243,8 @@ export interface DesktopBridge {
    * only the main process can spend a notification click's activation token.
    */
   revealWindow: () => Promise<void>;
+  /** Opens a second window to try a setting or a dev build; false when the dev URL is not local. */
+  openTryWindow?: (input: DesktopTryWindowInput) => Promise<boolean>;
   /**
    * The OS locale as a BCP-47 tag, which the renderer cannot read for itself:
    * the packaged app ships only the `en-US` Chromium locale pak, so

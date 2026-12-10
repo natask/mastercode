@@ -15,6 +15,7 @@ export const PROBE_REMOTE_EDITORS_CHANNEL = "desktop:probe-remote-editors";
 export const MENU_ACTION_CHANNEL = "desktop:menu-action";
 export const PASTE_AS_TEXT_CHANNEL = "desktop:paste-as-text";
 export const REVEAL_WINDOW_CHANNEL = "desktop:reveal-window";
+export const OPEN_TRY_WINDOW_CHANNEL = "desktop:open-try-window";
 export const SNAP_SHOT_EVENT_CHANNEL = "desktop:snap-shot-event";
 export const GLOBAL_DICTATION_EVENT_CHANNEL = "desktop:global-dictation-event";
 export const GLOBAL_DICTATION_DELIVER_CHANNEL = "desktop:global-dictation-deliver";

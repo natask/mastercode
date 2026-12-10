@@ -10,6 +10,18 @@ import {
 import { T, useGT, useMessages } from "gt-react";
 
 import { hasCloudPublicConfig } from "~/cloud/publicConfig";
+import {
+  canOpenTryWindow,
+  openDevBuildWindow,
+  openTryWindowWithSetting,
+  readDevServerUrl,
+  TRY_WINDOW_FLAGS,
+  tryWindowOverrideKeys,
+} from "~/tryWindow";
+import { useClientSettings } from "~/hooks/useSettings";
+import { useState } from "react";
+import { Input } from "../ui/input";
+import { toastManager } from "../ui/toast";
 import { useT3ConnectAuthPrompt } from "../clerk/useT3ConnectAuthPrompt";
 import { Button } from "../ui/button";
 import { NumberField, NumberFieldGroup, NumberFieldInput } from "../ui/number-field";
@@ -50,6 +62,12 @@ export function LabsSettingsPanel() {
         <FastWorktreeCheckoutRow />
         <AgentFeedbackRow />
       </SettingsSection>
+      {canOpenTryWindow() ? (
+        <SettingsSection id="try-window" title={gt`Try in a new window`}>
+          <TryWindowSettingRow />
+          <TryWindowDevBuildRow />
+        </SettingsSection>
+      ) : null}
     </SettingsPageContainer>
   );
 }
@@ -471,6 +489,100 @@ function AgentFeedbackRow() {
             ))}
           </SelectPopup>
         </Select>
+      }
+    />
+  );
+}
+
+/** Flips a device setting in a second window only, so a change can be tried without relaunching. */
+function TryWindowSettingRow() {
+  const searchableSetting = useSearchableSetting();
+  const gt = useGT();
+  const m = useMessages();
+  const settings = useClientSettings();
+  const [flagKey, setFlagKey] = useState(TRY_WINDOW_FLAGS[0]!.key);
+  const flag = TRY_WINDOW_FLAGS.find((entry) => entry.key === flagKey) ?? TRY_WINDOW_FLAGS[0]!;
+  const nextValue = !settings[flag.key];
+  const overridden = tryWindowOverrideKeys()
+    .map((key) => TRY_WINDOW_FLAGS.find((entry) => entry.key === key))
+    .filter((entry) => entry !== undefined);
+  return (
+    <SettingsRow
+      {...searchableSetting("try-window-setting")}
+      description={
+        overridden.length > 0
+          ? gt`This window overrides ${{ settings: overridden.map((entry) => m(entry.label)).join(", ") }}. Other windows keep their saved settings. Changing one here saves it for every window.`
+          : gt`Open a second window with one Labs setting flipped. This window and your saved settings stay as they are.`
+      }
+      control={
+        <div className="flex items-center gap-2">
+          <Select
+            value={flag.key}
+            onValueChange={(key) => {
+              if (key !== null) setFlagKey(key);
+            }}
+          >
+            <SelectTrigger size="sm" className="w-44" aria-label={gt`Setting to try`}>
+              <SelectValue>
+                {(key: string | null) =>
+                  m(TRY_WINDOW_FLAGS.find((entry) => entry.key === key)?.label ?? flag.label)
+                }
+              </SelectValue>
+            </SelectTrigger>
+            <SelectPopup align="end" alignItemWithTrigger={false}>
+              {TRY_WINDOW_FLAGS.map((entry) => (
+                <SelectItem key={entry.key} hideIndicator value={entry.key}>
+                  {m(entry.label)}
+                </SelectItem>
+              ))}
+            </SelectPopup>
+          </Select>
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={() => void openTryWindowWithSetting(flag.key, nextValue)}
+          >
+            {nextValue ? gt`Open with it on` : gt`Open with it off`}
+          </Button>
+        </div>
+      }
+    />
+  );
+}
+
+function TryWindowDevBuildRow() {
+  const searchableSetting = useSearchableSetting();
+  const gt = useGT();
+  const [url, setUrl] = useState(readDevServerUrl);
+  const open = async () => {
+    if (await openDevBuildWindow(url)) return;
+    toastManager.add({
+      type: "error",
+      title: gt`Could not open the dev build`,
+      description: gt`Use the address of a dev server on this machine, such as http://127.0.0.1:5733.`,
+    });
+  };
+  return (
+    <SettingsRow
+      {...searchableSetting("try-window-dev-build")}
+      description={gt`Open a window on a web dev server you or an agent started with vp run dev. It uses that server's own data, not this app's. Paste its pairing URL the first time. Desktop changes still need a reinstall.`}
+      control={
+        <div className="flex items-center gap-2">
+          <Input
+            size="sm"
+            className="w-56"
+            value={url}
+            onChange={(event) => setUrl(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === "Enter") void open();
+            }}
+            aria-label={gt`Dev server URL`}
+            spellCheck={false}
+          />
+          <Button size="sm" variant="outline" onClick={() => void open()}>
+            <T>Open</T>
+          </Button>
+        </div>
       }
     />
   );

@@ -560,6 +560,20 @@ const SETTINGS_SEARCH_ITEMS = [
     targetId: "boring-sidebar",
     searchTerms: [msg("beta boring sidebar folder rows multiline branch pull request details")],
   },
+  {
+    id: "try-window-setting",
+    title: msg("Try a setting in a new window"),
+    to: "/settings/labs",
+    searchTerms: [msg("labs beta experiment window flag test preview")],
+    desktopOnly: true,
+  },
+  {
+    id: "try-window-dev-build",
+    title: msg("Open new window from dev build"),
+    to: "/settings/labs",
+    searchTerms: [msg("labs dev server vite worktree window test web changes")],
+    desktopOnly: true,
+  },
 
   {
     id: "tool-call-visibility",

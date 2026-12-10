@@ -9,6 +9,7 @@ import {
 } from "./methods/appleSpeech.ts";
 import { globalDictationDeliver } from "./methods/globalDictation.ts";
 import * as DesktopIpc from "./DesktopIpc.ts";
+import { openTryWindow } from "./methods/tryWindow.ts";
 import * as LauncherIpc from "./methods/launcher.ts";
 import { installNotificationBadge } from "./methods/notificationBadge.ts";
 import { getOpenAtLogin, setOpenAtLogin } from "./methods/openAtLogin.ts";
@@ -189,6 +190,7 @@ export const installDesktopIpcHandlers = Effect.fn("desktop.ipc.installHandlers"
   yield* ipc.handle(globalDictationDeliver);
   yield* ipc.handle(pasteAsText);
   yield* ipc.handle(revealWindow);
+  yield* ipc.handle(openTryWindow);
   yield* ipc.handle(syncHtmlFullscreen);
   yield* ipc.handle(probeRemoteEditors);
   yield* ipc.handle(getUpdateState);

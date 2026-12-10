@@ -87,7 +87,16 @@ import {
   TextSearchIcon,
   UserPlusIcon,
   WorkflowIcon,
+  AppWindowIcon,
 } from "lucide-react";
+import {
+  canOpenTryWindow,
+  openDevBuildWindow,
+  openTryWindowWithSetting,
+  readDevServerUrl,
+  selectTryWindowFlagValues,
+  TRY_WINDOW_FLAGS,
+} from "../tryWindow";
 import { openThreadFind } from "./chat/threadFindStore";
 import { useCommandPaletteLauncherItems } from "./CommandPaletteLauncherItems";
 import { endLauncherSession, keepMasterAfterLauncher } from "../launcher/launcherSession";
@@ -522,6 +531,7 @@ function OpenCommandPaletteDialog(props: {
     setHighlightedItemValue(null);
   }
   const clientSettings = useClientSettings(selectCommandPaletteClientSettings);
+  const tryWindowFlagValues = useClientSettings(selectTryWindowFlagValues);
   const moveWorkspace = useAtomCommand(projectEnvironment.moveThreadWorkspace, {
     reportFailure: false,
   });
@@ -1980,6 +1990,38 @@ function OpenCommandPaletteDialog(props: {
       await navigate({ to: "/settings" });
     },
   });
+
+  if (canOpenTryWindow()) {
+    TRY_WINDOW_FLAGS.forEach((flag, index) => {
+      const nextValue = !tryWindowFlagValues[index];
+      const label = messages(flag.label);
+      const title = nextValue
+        ? gt`Open new window with ${{ setting: label }} on`
+        : gt`Open new window with ${{ setting: label }} off`;
+      actionItems.push({
+        kind: "action",
+        value: `action:try-window:${flag.key}`,
+        searchTerms: [title, "labs", "beta", "window", "try", "experiment"],
+        title,
+        icon: <AppWindowIcon className={ITEM_ICON_CLASS} />,
+        run: async () => {
+          await openTryWindowWithSetting(flag.key, nextValue);
+        },
+      });
+    });
+    actionItems.push({
+      kind: "action",
+      value: "action:try-window:dev-build",
+      searchTerms: ["dev build", "dev server", "vite", "window", "labs", "test"],
+      title: gt`Open new window from dev build`,
+      description: readDevServerUrl(),
+      icon: <AppWindowIcon className={ITEM_ICON_CLASS} />,
+      run: async () => {
+        if (await openDevBuildWindow(readDevServerUrl())) return;
+        await navigate({ to: "/settings/labs", hash: "try-window" });
+      },
+    });
+  }
 
   // Every group, so an archived project's thread still opens its own settings.
   const currentProjectGroup =
