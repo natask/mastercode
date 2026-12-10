@@ -25,7 +25,6 @@ export type ThreadActionMenuId =
   | "mark-unread"
   | "share-guest"
   | "move-workspace"
-  | "move-to-workstream"
   | "continue-elsewhere"
   | "copy"
   | "copy-path"
@@ -131,7 +130,6 @@ export interface ThreadActionMenuState {
   /** The thread's machine offers links, this client may move threads, and no move is under way. */
   readonly canContinueElsewhere?: boolean;
   readonly canMoveWorkspace?: boolean;
-  readonly canLinkWorkstream?: boolean;
   /** A No project thread with its own folder, on a server that can promote it. */
   readonly canTurnIntoProject?: boolean;
 }
@@ -263,15 +261,6 @@ export function buildThreadActionMenuItems(
             label: resolve(msg("Move to project…")),
             icon: "folder",
             disabled: state.isRunning,
-          },
-        ]
-      : []),
-    ...(state.canLinkWorkstream
-      ? [
-          {
-            id: "move-to-workstream" as const,
-            label: resolve(msg("Move to workstream…")),
-            icon: "folder-plus",
           },
         ]
       : []),
