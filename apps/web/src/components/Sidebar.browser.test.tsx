@@ -60,7 +60,7 @@ import { SortableThreadRow } from "./sidebar/SidebarThreadRow";
 import { SidebarProvider } from "./ui/sidebar";
 
 // These cover the flat sidebar; the project-folder default has its own scenarios.
-const FLAT_SIDEBAR_SETTINGS = { ...DEFAULT_CLIENT_SETTINGS, boringSidebarEnabled: false };
+const FLAT_SIDEBAR_SETTINGS = { ...DEFAULT_CLIENT_SETTINGS, folderSidebarEnabled: false };
 
 vi.mock(import("../state/olderSettledShelf"), async (original) => {
   const actual = await original();
@@ -120,7 +120,7 @@ describe("sidebar header new thread", () => {
     stack.defer(() => __setClientSettingsForTests(previousSettings));
     __setClientSettingsForTests({
       ...DEFAULT_CLIENT_SETTINGS,
-      boringSidebarEnabled: scenario.mode === "boring",
+      folderSidebarEnabled: scenario.mode === "boring",
     });
     const projects = [project("active"), project("idle")].slice(0, scenario.count);
     const currentProjectRef = {

@@ -73,7 +73,7 @@ function useConnectedEnvironments(): ReadonlyArray<LabsEnvironment> {
 /** apps/mobile's Labs page: per-machine betas, each machine's own setting deciding. */
 export function LabsScreen() {
   const m = useMessages();
-  const boringSidebarEnabled = useAtomValue(preferencesAtom, (prefs) => prefs.boringSidebarEnabled);
+  const folderSidebarEnabled = useAtomValue(preferencesAtom, (prefs) => prefs.folderSidebarEnabled);
   const environments = useConnectedEnvironments();
   const peerLinks = environments.filter((entry) => entry.config.environment.capabilities.peerLinks);
   const fastCheckout = environments.filter(
@@ -95,8 +95,8 @@ export function LabsScreen() {
       >
         <ToggleRow
           title={m(msg("Boring sidebar (group by project)"))}
-          value={boringSidebarEnabled}
-          onChange={(value) => void savePreferences({ boringSidebarEnabled: value })}
+          value={folderSidebarEnabled}
+          onChange={(value) => void savePreferences({ folderSidebarEnabled: value })}
         />
       </GroupedSection>
       {peerLinks.length === 0 ? null : (

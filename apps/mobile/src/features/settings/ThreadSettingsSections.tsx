@@ -39,8 +39,8 @@ export function SettingsLabsRouteScreen() {
   const insets = useSafeAreaInsets();
   const savePreferences = useAtomCommand(saveMobilePreferences);
   const preferences = useAtomValue(mobilePreferencesAtom);
-  const boringSidebarEnabled =
-    AsyncResult.isSuccess(preferences) && preferences.value.boringSidebarEnabled === true;
+  const folderSidebarEnabled =
+    AsyncResult.isSuccess(preferences) && preferences.value.folderSidebarEnabled === true;
 
   return (
     <SettingsScreen title={gt`Labs`}>
@@ -56,9 +56,9 @@ export function SettingsLabsRouteScreen() {
             <SettingsSwitchRow
               icon="folder"
               label={gt`Boring sidebar (group by project)`}
-              value={boringSidebarEnabled}
+              value={folderSidebarEnabled}
               onValueChange={(value) => {
-                void savePreferences({ boringSidebarEnabled: value });
+                void savePreferences({ folderSidebarEnabled: value });
               }}
             />
           </SettingsSection>

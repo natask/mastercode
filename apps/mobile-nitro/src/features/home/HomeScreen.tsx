@@ -670,11 +670,11 @@ function ChatsContent() {
   const now = useThreadListNow(threads);
   const layoutTime = threadListV2LayoutTime({ threads, now, searchQuery: query });
   const workingShelfEnabled = preferences.workingShelfEnabled;
-  const boringSidebarEnabled = preferences.boringSidebarEnabled;
-  const activeReorderDisabled = workingShelfEnabled || boringSidebarEnabled;
+  const folderSidebarEnabled = preferences.folderSidebarEnabled;
+  const activeReorderDisabled = workingShelfEnabled || folderSidebarEnabled;
   const [showAllFolderKeys, setShowAllFolderKeys] = useState<ReadonlySet<string>>(() => new Set());
   const { projectFolders, folderScopeByKey } = useMemo(() => {
-    if (!boringSidebarEnabled) {
+    if (!folderSidebarEnabled) {
       return { projectFolders: null, folderScopeByKey: new Map<string, HomeProjectScope>() };
     }
     const scopes = buildBoringProjectFolderScopes({
@@ -691,7 +691,7 @@ function ChatsContent() {
       } satisfies ThreadListV2ProjectFolders,
     };
   }, [
-    boringSidebarEnabled,
+    folderSidebarEnabled,
     projectScopes,
     threads,
     projectScope,
@@ -704,8 +704,8 @@ function ChatsContent() {
     threadListInboxReturns.getSnapshot,
   );
   const inbox = useMemo(
-    () => observeInbox(workingShelfEnabled && !boringSidebarEnabled ? threads : null, inboxVersion),
-    [threads, workingShelfEnabled, boringSidebarEnabled, inboxVersion],
+    () => observeInbox(workingShelfEnabled && !folderSidebarEnabled ? threads : null, inboxVersion),
+    [threads, workingShelfEnabled, folderSidebarEnabled, inboxVersion],
   );
   const {
     settlementEnvironmentIds,
@@ -1153,7 +1153,7 @@ function ChatsContent() {
     threads.some((thread) => thread.archivedAt === null) ||
     allPendingTasks.length > 0 ||
     layout.settledCount > 0 ||
-    (boringSidebarEnabled &&
+    (folderSidebarEnabled &&
       (projects.some((project) => project.pinnedAt != null && project.archivedAt == null) ||
         projectScope !== null ||
         (layout.projectFolders?.length ?? 0) > 0));

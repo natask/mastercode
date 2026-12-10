@@ -84,13 +84,13 @@ function BoringSidebarRow() {
       description={gt`Group sidebar threads into project folders, settled threads included. Pinned threads stay on top, and Snoozed stays below the folders.`}
       control={
         <Switch
-          checked={settings.boringSidebarEnabled}
-          onCheckedChange={(checked) => updateSettings({ boringSidebarEnabled: Boolean(checked) })}
+          checked={settings.folderSidebarEnabled}
+          onCheckedChange={(checked) => updateSettings({ folderSidebarEnabled: Boolean(checked) })}
           aria-label={gt`Boring sidebar (group by project)`}
         />
       }
     >
-      {settings.boringSidebarEnabled ? (
+      {settings.folderSidebarEnabled ? (
         <div className="mt-2 mb-2 border-l-2 border-border/60 ps-3">
           <BoringSidebarMultilineRow />
         </div>

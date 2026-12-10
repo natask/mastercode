@@ -11,7 +11,7 @@ export const TRY_WINDOW_FLAGS: ReadonlyArray<{
   readonly key: BooleanClientSettingKey;
   readonly label: string;
 }> = [
-  { key: "boringSidebarEnabled", label: msg("Boring sidebar") },
+  { key: "folderSidebarEnabled", label: msg("Boring sidebar") },
   { key: "boringSidebarMultilineRows", label: msg("Two-line folder rows") },
 ];
 
