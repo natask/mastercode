@@ -16,7 +16,7 @@ quiet="${MASTERCODE_AUTOUPDATE_QUIET:-300}"
 state_dir="$HOME/Library/Application Support/Master App Updater"
 app="/Applications/Master App.app"
 
-export PATH="$HOME/.local/share/vite-plus/js_runtime/node/26.14.0/bin:$HOME/.local/share/vite-plus/package_manager/pnpm/12.26.0/pnpm/bin:$HOME/.local/share/vite-plus/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+export PATH="$HOME/.cargo/bin:$HOME/.local/share/vite-plus/js_runtime/node/26.14.0/bin:$HOME/.local/share/vite-plus/package_manager/pnpm/12.26.0/pnpm/bin:$HOME/.local/share/vite-plus/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 
 mkdir -p "$state_dir"
 log() { echo "$(date '+%Y-%m-%d %H:%M:%S') $*"; }
