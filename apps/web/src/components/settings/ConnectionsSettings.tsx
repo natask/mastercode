@@ -2,6 +2,7 @@ import { errorDisplayMessage, thrownErrorMessage } from "@t3tools/client-runtime
 import { m as resolveMessage } from "~/i18n/messages";
 import { managedCapabilityDenial } from "@t3tools/client-runtime/contract-labels";
 import { SessionPermissions } from "./SessionPermissions";
+import { OpenAtLoginRow } from "./OpenAtLoginRow";
 import { useSearch } from "@tanstack/react-router";
 import { ChevronRightIcon, EllipsisIcon, PencilIcon, PinIcon, PinOffIcon } from "lucide-react";
 import { useAtom, useAtomValue } from "@effect/atom-react";
@@ -1426,6 +1427,7 @@ This forgets its pairing, credentials, and cached threads here. Switch it off in
             {canManageLocalBackend && desktopBridge ? (
               <>
                 {renderNetworkAccessRow()}
+                <OpenAtLoginRow />
                 {renderEndpointRows()}
                 {renderTailscaleRow()}
                 {renderWslRow()}

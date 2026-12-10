@@ -1307,6 +1307,9 @@ export interface DesktopBridge {
     readonly port?: number;
   }) => Promise<DesktopServerExposureState>;
   getAdvertisedEndpoints: () => Promise<readonly AdvertisedEndpoint[]>;
+  /** Whether the app opens at login; null where the OS has no login items Electron can manage. */
+  getOpenAtLogin: () => Promise<boolean | null>;
+  setOpenAtLogin: (openAtLogin: boolean) => Promise<boolean | null>;
   getWslState: () => Promise<DesktopWslState>;
   setWslBackendEnabled: (enabled: boolean) => Promise<DesktopWslState>;
   setWslDistro: (distro: string | null) => Promise<DesktopWslState>;

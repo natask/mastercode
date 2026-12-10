@@ -584,6 +584,21 @@ function ServerSettingsDetail(props: { readonly page: SettingsPage }) {
                       onValueChange={(value) => write({ keepAwakeWhileAgentsWork: value })}
                     />
                   </View>
+                  <View className="border-t border-border-subtle">
+                    <SettingsSwitchRow
+                      icon="sun.max"
+                      label={gt`Always keep awake`}
+                      subtitle={managedSubtitle(
+                        "keepAwakeAlways",
+                        projectSelected
+                          ? gt`Environment-wide setting. Select All projects to change it.`
+                          : gt`Stop the computer from sleeping so this device can always reach it. Closing a laptop lid still sleeps it.`,
+                      )}
+                      value={uniform("keepAwakeAlways")}
+                      disabled={disabledFor("keepAwakeAlways")}
+                      onValueChange={(value) => write({ keepAwakeAlways: value })}
+                    />
+                  </View>
                 </SettingsSection>
               </>
             ) : null}

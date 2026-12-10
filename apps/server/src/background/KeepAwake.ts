@@ -136,6 +136,11 @@ class KeepAwakeInhibitorExited extends Schema.TaggedError<KeepAwakeInhibitorExit
   }
 }
 
+const wantedBy = (value: {
+  readonly keepAwakeAlways: boolean;
+  readonly keepAwakeWhileAgentsWork: boolean;
+}) => ({ always: value.keepAwakeAlways, whileWorking: value.keepAwakeWhileAgentsWork });
+
 export const layer = Layer.effectDiscard(
   Effect.gen(function* () {
     const platform = yield* HostProcess.Platform;
@@ -194,13 +199,10 @@ export const layer = Layer.effectDiscard(
       Effect.gen(function* () {
         const changes = yield* settings.subscribeChanges;
         const current = yield* settings.getSettings.pipe(
-          Effect.map((value) => value.keepAwakeWhileAgentsWork),
-          Effect.orElseSucceed(() => true),
+          Effect.map(wantedBy),
+          Effect.orElseSucceed(() => ({ always: false, whileWorking: true })),
         );
-        return Stream.concat(
-          Stream.succeed(current),
-          Stream.map(changes, (value) => value.keepAwakeWhileAgentsWork),
-        );
+        return Stream.concat(Stream.succeed(current), Stream.map(changes, wantedBy));
       }),
     );
 
@@ -247,7 +249,7 @@ export const layer = Layer.effectDiscard(
 
     yield* forkParked(
       holdWhileWanted(
-        Stream.zipLatestWith(enabled, active, (on, busy) => on && busy),
+        Stream.zipLatestWith(enabled, active, (on, busy) => on.always || (on.whileWorking && busy)),
         hold,
       ).pipe(Effect.catchCause((cause) => Effect.logWarning("keep-awake stopped", { cause }))),
     );

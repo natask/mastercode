@@ -941,6 +941,13 @@ const SETTINGS_SEARCH_ITEMS = [
     searchTerms: [msg("caffeinate sleep prevent stay awake power laptop lid inhibit")],
   },
   {
+    id: "keep-awake-always",
+    title: msg("Always keep awake"),
+    to: "/settings/maintenance",
+    scope: "environment-defaults",
+    searchTerms: [msg("caffeinate sleep prevent stay awake host always on remote phone reachable")],
+  },
+  {
     id: "background-activity",
     title: msg("Background activity"),
     to: "/settings/maintenance",
@@ -1483,6 +1490,15 @@ const SETTINGS_SEARCH_ITEMS = [
     to: "/settings/access",
     targetId: "connections-environment",
     searchTerms: [msg("expose backend remote pairing local machine interfaces host restart")],
+    localBackendManagementOnly: true,
+  },
+  {
+    id: "open-at-login",
+    title: msg("Open at login"),
+    to: "/settings/access",
+    targetId: "connections-environment",
+    searchTerms: [msg("start login startup boot launch automatically restart host always on")],
+    desktopOnly: true,
     localBackendManagementOnly: true,
   },
   {
