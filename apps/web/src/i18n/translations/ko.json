@@ -16669,7 +16669,7 @@
   "c9d2f5556ffe456f": "요청하면 에이전트가 Master App에 관한 짧은 보고서를 보여주고, 승인하면 Master App 팀에 보냅니다.",
   "275435aee393f91c": "에이전트가 직접 겪은 Master App 문제도 보고합니다. 예를 들어 Master App 도구가 실패한 경우입니다.",
   "9d32746c0e493ffb": "베타",
-  "305873990baf4738": "사이드바 스레드를 프로젝트 폴더로 묶습니다. 고정된 스레드는 맨 위에, 다시 알림과 정리됨은 폴더 아래에 유지됩니다.",
+  "dee5f3447e8b7f04": "Group sidebar threads into project folders, settled threads included. Pinned threads stay on top, and Snoozed stays below the folders.",
   "ccc1e5c173b087a2": "단순 사이드바(프로젝트별 그룹화)",
   "d15c3375b72fa1de": "폴더 스레드를 두 줄로 표시합니다. 제목 아래에 모양 설정에서 사이드바 스레드 카드에 배치한 항목이 표시됩니다.",
   "6601877529f4e924": "두 줄 폴더 행",

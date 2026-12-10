@@ -17413,7 +17413,7 @@
   "c9d2f5556ffe456f": "When you ask, agents show you a short report about Master App and send it to the Master App team if you approve.",
   "275435aee393f91c": "Agents also report Master App problems they hit on their own, such as a Master App tool that failed.",
   "9d32746c0e493ffb": "Beta",
-  "305873990baf4738": "Group sidebar threads into project folders. Pinned threads stay on top, and Snoozed and Settled stay below the folders.",
+  "dee5f3447e8b7f04": "Group sidebar threads into project folders, settled threads included. Pinned threads stay on top, and Snoozed stays below the folders.",
   "ccc1e5c173b087a2": "Boring sidebar (group by project)",
   "d15c3375b72fa1de": "Show folder threads on two lines: the title, then the items you place on the sidebar thread card in Appearance.",
   "6601877529f4e924": "Two-line folder rows",

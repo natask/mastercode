@@ -531,10 +531,23 @@ function useSidebarThreads(input: {
     expanded: settledShelfExpanded,
     visibleCount: settledVisibleCount,
   });
+  // Folders list each project's settled threads under its active ones; the shelf keeps the rest.
+  const folderSettledThreads =
+    folderGroups === null
+      ? EMPTY_THREADS
+      : groupSidebarThreadsByProject(
+          folderGroups,
+          settledThreads.filter(olderSettledShelf.isListed),
+          () => false,
+        ).flatMap((folder) => folder.threads);
+  const folderSettledKeys = new Set(folderSettledThreads.map(threadShellKey));
   const shelves = deriveThreadListShelves({
     workingThreads,
     snoozedThreads,
-    settledThreads,
+    settledThreads:
+      folderSettledKeys.size === 0
+        ? settledThreads
+        : settledThreads.filter((thread) => !folderSettledKeys.has(threadShellKey(thread))),
     workingShelfExpanded,
     snoozedShelfExpanded,
     settledShelfExpanded,
@@ -555,7 +568,11 @@ function useSidebarThreads(input: {
   const projectFolders =
     folderGroups === null
       ? null
-      : groupSidebarThreadsByProject(folderGroups, activeThreads, keepEmpty).map((folder) => {
+      : groupSidebarThreadsByProject(
+          folderGroups,
+          [...activeThreads, ...folderSettledThreads],
+          keepEmpty,
+        ).map((folder) => {
           const collapsed = !resolveProjectExpanded(
             projectExpandedById,
             sidebarFolderExpansionKeys(folder.group),
@@ -3879,7 +3896,13 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                             />,
                           );
                           for (const thread of folder.threads) {
-                            items.push(renderThreadRow(thread, "active", folderRow));
+                            items.push(
+                              renderThreadRow(
+                                thread,
+                                sectionByThreadKey.get(threadShellKey(thread)) ?? "active",
+                                folderRow,
+                              ),
+                            );
                           }
                           if (showMore || folder.canShowLess) {
                             items.push(

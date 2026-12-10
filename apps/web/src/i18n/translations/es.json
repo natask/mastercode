@@ -17611,7 +17611,7 @@
   "c9d2f5556ffe456f": "Cuando lo pides, los agentes te muestran un breve informe sobre Master App y lo envían al equipo de Master App si lo apruebas.",
   "275435aee393f91c": "Los agentes también informan por su cuenta de los problemas que encuentran en Master App, como una herramienta de Master App que falla.",
   "9d32746c0e493ffb": "Beta",
-  "305873990baf4738": "Agrupa los hilos de la barra lateral en carpetas de proyecto. Los hilos fijados quedan arriba, y Pospuestos y Resueltos quedan debajo de las carpetas.",
+  "dee5f3447e8b7f04": "Group sidebar threads into project folders, settled threads included. Pinned threads stay on top, and Snoozed stays below the folders.",
   "ccc1e5c173b087a2": "Barra lateral simple (agrupar por proyecto)",
   "d15c3375b72fa1de": "Muestra los hilos de las carpetas en dos líneas: el título y, debajo, los elementos que colocas en la tarjeta de hilo de la barra lateral en Apariencia.",
   "6601877529f4e924": "Filas de carpeta en dos líneas",

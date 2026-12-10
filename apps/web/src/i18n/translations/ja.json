@@ -16768,7 +16768,7 @@
   "c9d2f5556ffe456f": "依頼すると、エージェントが Master App についての短いレポートを表示し、承認した場合に Master App チームへ送信します。",
   "275435aee393f91c": "エージェントが自ら遭遇した Master App の問題も報告します。たとえば、Master App ツールの失敗などです。",
   "9d32746c0e493ffb": "ベータ",
-  "305873990baf4738": "サイドバーのスレッドをプロジェクトフォルダーにまとめます。ピン留めしたスレッドは上部に残り、スヌーズ中と対応済みはフォルダーの下に表示されます。",
+  "dee5f3447e8b7f04": "Group sidebar threads into project folders, settled threads included. Pinned threads stay on top, and Snoozed stays below the folders.",
   "ccc1e5c173b087a2": "シンプルなサイドバー(プロジェクトでグループ化)",
   "d15c3375b72fa1de": "フォルダー内のスレッドを 2 行で表示します。1 行目にタイトル、2 行目に「外観」でサイドバーのスレッドカードに配置した項目を表示します。",
   "6601877529f4e924": "2 行のフォルダー行",

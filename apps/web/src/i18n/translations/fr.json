@@ -17699,7 +17699,7 @@
   "c9d2f5556ffe456f": "À votre demande, les agents vous présentent un court rapport sur Master App et l'envoient à l'équipe Master App si vous l'approuvez.",
   "275435aee393f91c": "Les agents signalent aussi spontanément les problèmes qu'ils rencontrent dans Master App, comme un outil Master App qui échoue.",
   "9d32746c0e493ffb": "Bêta",
-  "305873990baf4738": "Regroupe les fils de la barre latérale dans des dossiers de projet. Les fils épinglés restent en haut, les fils reportés et clos restent sous les dossiers.",
+  "dee5f3447e8b7f04": "Group sidebar threads into project folders, settled threads included. Pinned threads stay on top, and Snoozed stays below the folders.",
   "ccc1e5c173b087a2": "Barre latérale classique (regrouper par projet)",
   "d15c3375b72fa1de": "Afficher les fils des dossiers sur deux lignes : le titre, puis les éléments que vous placez sur la carte de fil de la barre latérale dans Apparence.",
   "6601877529f4e924": "Lignes de dossier sur deux lignes",

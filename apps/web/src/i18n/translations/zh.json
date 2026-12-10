@@ -16379,7 +16379,7 @@
   "c9d2f5556ffe456f": "当你要求时，智能体会向你展示一份关于 Master App 的简短报告，经你批准后发送给 Master App 团队。",
   "275435aee393f91c": "智能体还会主动报告自己遇到的 Master App 问题，例如 Master App 工具运行失败。",
   "9d32746c0e493ffb": "测试版",
-  "305873990baf4738": "按项目文件夹对侧边栏的会话分组。置顶会话保留在顶部，“稍后处理”和“已搞定”分组显示在文件夹下方。",
+  "dee5f3447e8b7f04": "Group sidebar threads into project folders, settled threads included. Pinned threads stay on top, and Snoozed stays below the folders.",
   "ccc1e5c173b087a2": "简洁侧边栏（按项目分组）",
   "d15c3375b72fa1de": "将文件夹中的线程显示为两行：标题，以及你在“外观”中放到侧边栏线程卡片上的项目。",
   "6601877529f4e924": "双行文件夹列表",

@@ -17650,7 +17650,7 @@
   "c9d2f5556ffe456f": "Quando você pede, os agentes mostram um breve relatório sobre o Master App e o enviam para a equipe do Master App se você aprovar.",
   "275435aee393f91c": "Os agentes também relatam por conta própria os problemas que encontram no Master App, como uma ferramenta do Master App que falhou.",
   "9d32746c0e493ffb": "Beta",
-  "305873990baf4738": "Agrupa as threads da barra lateral em pastas de projeto. As threads fixadas ficam no topo, e Adiadas e Concluídas ficam abaixo das pastas.",
+  "dee5f3447e8b7f04": "Group sidebar threads into project folders, settled threads included. Pinned threads stay on top, and Snoozed stays below the folders.",
   "ccc1e5c173b087a2": "Barra lateral sem graça (agrupar por projeto)",
   "d15c3375b72fa1de": "Mostra as threads das pastas em duas linhas: o título e, abaixo, os itens que você coloca no cartão de thread da barra lateral em Aparência.",
   "6601877529f4e924": "Linhas de pasta em duas linhas",
