@@ -20,7 +20,8 @@ import * as DesktopEnvironment from "../app/DesktopEnvironment.ts";
 import * as DesktopWindow from "../window/DesktopWindow.ts";
 
 const LAUNCHER_MENU_ACTION = "open-launcher";
-const LAUNCHER_ACCELERATOR = "Alt+Space";
+// Takes over the Spotlight and Raycast key; Master is the only launcher.
+const LAUNCHER_ACCELERATOR = "Command+Space";
 const ACCESSIBILITY_SETTINGS_URL =
   "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility";
 
