@@ -333,7 +333,6 @@ contextBridge.exposeInMainWorld("desktopBridge", {
       };
     },
     deliver: (input) => ipcRenderer.invoke(IpcChannels.GLOBAL_DICTATION_DELIVER_CHANNEL, input),
-    snapShot: () => ipcRenderer.invoke(IpcChannels.GLOBAL_DICTATION_SNAP_SHOT_CHANNEL),
   },
   onSnapShotEvent: (listener) => {
     const wrappedListener = (_event: Electron.IpcRendererEvent, event: unknown) => {

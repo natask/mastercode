@@ -11855,8 +11855,6 @@
   "aed00530c8bb0c82": ["Add the backend at ", ["origin"], "?"],
   "f27e279e67a9c931": "Backend added",
   "7a8dae29148e27a5": "The environment is saved and will reconnect on app startup.",
-  "55581ab362451920": "Could not send to the Inbox",
-  "8c3e2723f9f971a6": "Sent to the Inbox",
   "737e62481be13763": "Dictation",
   "558601d482b1febd": "The captured window is too large to attach.",
   "93fbb6b070dc4427": "Remove an attachment, then try this capture again.",

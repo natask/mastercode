@@ -1,9 +1,5 @@
-import type {
-  DesktopGlobalDictationEvent,
-  DesktopGlobalDictationSnapShot,
-} from "@t3tools/contracts";
+import type { DesktopGlobalDictationEvent } from "@t3tools/contracts";
 import * as Context from "effect/Context";
-import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
@@ -16,12 +12,9 @@ import * as NodeFS from "node:fs";
 import * as DesktopEnvironment from "../app/DesktopEnvironment.ts";
 import * as ElectronWindow from "../electron/ElectronWindow.ts";
 import { GLOBAL_DICTATION_EVENT_CHANNEL } from "../ipc/channels.ts";
-import { activeWindow, type ActiveWindow } from "../snapShot/ActiveWindow.ts";
-import { captureMacWindowSnapshot } from "../snapShot/MacSnapShot.ts";
 
 /** Restoring the clipboard sooner can race the target app's paste. */
 const CLIPBOARD_RESTORE_DELAY_MS = 600;
-const SNAP_SHOT_MAX_SIZE = { width: 2_560, height: 1_600 };
 
 export class GlobalDictation extends Context.Service<
   GlobalDictation,
@@ -31,8 +24,6 @@ export class GlobalDictation extends Context.Service<
       readonly text: string;
       readonly submit: boolean;
     }) => Effect.Effect<void>;
-    /** Captures the window that had focus when the current recording started. */
-    readonly snapShot: Effect.Effect<typeof DesktopGlobalDictationSnapShot.Type>;
   }
 >()("@t3tools/desktop/dictation/GlobalDictation") {}
 
@@ -64,8 +55,6 @@ export const layer = Layer.effect(
           "master-keys",
         );
     let helper: NodeChildProcess.ChildProcessWithoutNullStreams | undefined;
-    // Looked up as recording starts, before anything can move focus to Master.
-    let startWindow: Promise<ActiveWindow | undefined> = Promise.resolve(undefined);
 
     const send = (event: DesktopGlobalDictationEvent) =>
       runFork(
@@ -87,8 +76,6 @@ export const layer = Layer.effect(
             buffered = lines.pop() ?? "";
             for (const line of lines) {
               const event = HELPER_EVENTS[line.trim()];
-              if (event?.type === "start")
-                startWindow = activeWindow(environment.platform).catch(() => undefined);
               if (event) send(event);
             }
           });
@@ -120,30 +107,6 @@ export const layer = Layer.effect(
         yield* Effect.promise(() => Electron.clipboard.writeText(previous));
     });
 
-    const snapShot = Effect.gen(function* () {
-      const active = yield* Effect.promise(() => startWindow);
-      if (!active || environment.platform !== "darwin") return null;
-      const outputPath = environment.path.join(environment.stateDir, "dictation-snap-shot.png");
-      // Without Screen Recording access the capture fails; the command still goes through.
-      const captured = yield* Effect.promise(() =>
-        captureMacWindowSnapshot(active, outputPath, SNAP_SHOT_MAX_SIZE).then(
-          (value) => Option.some(value),
-          () => Option.none(),
-        ),
-      );
-      yield* Effect.sync(() => NodeFS.rmSync(outputPath, { force: true }));
-      if (Option.isNone(captured)) return null;
-      const { png, source } = captured.value;
-      const capturedAt = DateTime.formatIso(yield* DateTime.now);
-      return {
-        capturedAt,
-        appName: active.owner.name.trim(),
-        windowTitle: source.name.trim(),
-        sizeBytes: png.byteLength,
-        dataUrl: `data:image/png;base64,${png.toString("base64")}`,
-      };
-    }).pipe(Effect.withSpan("GlobalDictation.snapShot"));
-
-    return GlobalDictation.of({ deliver, snapShot });
+    return GlobalDictation.of({ deliver });
   }),
 );
