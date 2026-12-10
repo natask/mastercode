@@ -317,7 +317,7 @@ export const DEFAULT_PREFERENCES: Preferences = {
   pullRequestSavedViews: [],
   issueSavedViews: [],
   workingShelfEnabled: true,
-  folderSidebarEnabled: false,
+  folderSidebarEnabled: true,
   useLastProjectForNewThreads: true,
   lastThreadProject: null,
   navigationTabOrder: [],

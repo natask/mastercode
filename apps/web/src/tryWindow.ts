@@ -10,10 +10,7 @@ type BooleanClientSettingKey = {
 export const TRY_WINDOW_FLAGS: ReadonlyArray<{
   readonly key: BooleanClientSettingKey;
   readonly label: string;
-}> = [
-  { key: "folderSidebarEnabled", label: msg("Boring sidebar") },
-  { key: "boringSidebarMultilineRows", label: msg("Two-line folder rows") },
-];
+}> = [{ key: "boringSidebarMultilineRows", label: msg("Two-line folder rows") }];
 
 const DEFAULT_DEV_SERVER_URL = "http://127.0.0.1:5733";
 const DEV_SERVER_URL_STORAGE_KEY = "t3code:try-window-dev-server-url";

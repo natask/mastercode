@@ -50,7 +50,7 @@ export function LabsSettingsPanel() {
   return (
     <SettingsPageContainer>
       <SettingsSection id="beta" title={gt`Beta`}>
-        <BoringSidebarRow />
+        <BoringSidebarMultilineRow />
         {/* Clerk is only mounted when this build has T3 Connect. */}
         {hasCloudPublicConfig() ? <GuestLinksRowWithSignIn /> : <GuestLinksRow />}
         <LinkedEnvironmentsRow />
@@ -69,33 +69,6 @@ export function LabsSettingsPanel() {
         </SettingsSection>
       ) : null}
     </SettingsPageContainer>
-  );
-}
-
-function BoringSidebarRow() {
-  const searchableSetting = useSearchableSetting();
-  const settings = useScopedSettings();
-  const updateSettings = useUpdateScopedSettings();
-  const gt = useGT();
-  return (
-    <SettingsRow
-      {...searchableSetting("boring-sidebar")}
-      devicePreference
-      description={gt`Group sidebar threads into project folders, settled threads included. Pinned threads stay on top, and Snoozed stays below the folders.`}
-      control={
-        <Switch
-          checked={settings.folderSidebarEnabled}
-          onCheckedChange={(checked) => updateSettings({ folderSidebarEnabled: Boolean(checked) })}
-          aria-label={gt`Boring sidebar (group by project)`}
-        />
-      }
-    >
-      {settings.folderSidebarEnabled ? (
-        <div className="mt-2 mb-2 border-l-2 border-border/60 ps-3">
-          <BoringSidebarMultilineRow />
-        </div>
-      ) : null}
-    </SettingsRow>
   );
 }
 

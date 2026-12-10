@@ -12,7 +12,6 @@ import { msg } from "gt-i18n";
 
 import { useMessages } from "../../i18n/messages.ts";
 import { environmentPresentations } from "../../state/environments.ts";
-import { preferencesAtom, savePreferences } from "../../state/preferences.ts";
 import { appAtomRegistry } from "../../state/registry.ts";
 import { serverEnvironment, useEnvironmentScope } from "../../state/server.ts";
 import { GroupedSection } from "../../ui/Grouped.tsx";
@@ -73,7 +72,6 @@ function useConnectedEnvironments(): ReadonlyArray<LabsEnvironment> {
 /** apps/mobile's Labs page: per-machine betas, each machine's own setting deciding. */
 export function LabsScreen() {
   const m = useMessages();
-  const folderSidebarEnabled = useAtomValue(preferencesAtom, (prefs) => prefs.folderSidebarEnabled);
   const environments = useConnectedEnvironments();
   const peerLinks = environments.filter((entry) => entry.config.environment.capabilities.peerLinks);
   const fastCheckout = environments.filter(
@@ -84,21 +82,6 @@ export function LabsScreen() {
   );
   return (
     <SettingsPage>
-      <GroupedSection
-        key="sidebar"
-        title={m(msg("Sidebar"))}
-        footer={m(
-          msg(
-            "Group sidebar threads into project folders. Pinned threads stay on top, and Snoozed and Settled stay below the folders.",
-          ),
-        )}
-      >
-        <ToggleRow
-          title={m(msg("Boring sidebar (group by project)"))}
-          value={folderSidebarEnabled}
-          onChange={(value) => void savePreferences({ folderSidebarEnabled: value })}
-        />
-      </GroupedSection>
       {peerLinks.length === 0 ? null : (
         <GroupedSection
           key="links"
